@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Steik - Estadísticas de Flashscore",
+  "version": "0.1.0",
+  "description": "Extrae las estadísticas visibles de un partido de Flashscore y las descarga como JSON.",
+  "permissions": ["downloads"],
+  "host_permissions": [
+    "https://*.flashscore.com.ve/*",
+    "https://*.flashscore.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.flashscore.com.ve/*",
+        "https://*.flashscore.com/*"
+      ],
+      "js": ["content/extractor.js", "content/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Extraer estadísticas de Flashscore",
+    "default_popup": "popup/popup.html"
+  }
+}

@@ -14,7 +14,11 @@ export default defineConfig({
   },
   test: {
     environment: "jsdom",
-    include: ["src/**/*.test.{ts,tsx}", "prisma/**/*.test.mjs"],
+    include: [
+      "src/**/*.test.{ts,tsx}",
+      "prisma/**/*.test.mjs",
+      "extensions/**/*.test.mjs",
+    ],
     setupFiles: ["./src/test/setup.ts"],
     coverage: {
       provider: "v8",
