@@ -1,7 +1,7 @@
 export const ROUTES = {
   HOME: "/",
   TEAMS: "/teams",
-  TEAM_DETAIL: (id: string) => `/teams/${id}`,
+  TEAM_DETAIL: (slug: string) => `/teams/${slug}`,
   MATCHES: "/matches",
   MATCH_DETAIL: (id: string) => `/matches/${id}`,
   HISTORY: "/history",

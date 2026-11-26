@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
-import { deleteTeam, getTeamById, updateTeam } from "@/modules/teams/actions";
+import { deleteTeam, getTeamBySlug, updateTeam } from "@/modules/teams/actions";
 
 interface TeamRouteContext {
   params: Promise<{ id: string }>;
 }
 
 export async function GET(_request: NextRequest, { params }: TeamRouteContext) {
-  const { id } = await params;
-  const result = await getTeamById(id);
+  const { id: slug } = await params;
+  const result = await getTeamBySlug(slug);
   return NextResponse.json(result, { status: result.status });
 }
 

@@ -18,9 +18,11 @@ export const ALL_LEAGUES = "ALL";
 
 export interface Team {
   id: string;
+  slug: string;
   name: string;
   league: League;
   logo: string;
+  form: FormResult[];
 }
 
 export const FormResult = {
@@ -43,7 +45,12 @@ export interface TeamStat {
  * Replace with real team data later.
  */
 export const TEAM_STATISTICS: TeamStat[] = [
-  { key: "goalsPerGame", label: "Goles por partido", value: 2.4, percentage: 48 },
+  {
+    key: "goalsPerGame",
+    label: "Goles por partido",
+    value: 2.4,
+    percentage: 48,
+  },
   { key: "shotsOnTarget", label: "Tiros a puerta", value: 5.8, percentage: 58 },
   { key: "fouls", label: "Faltas", value: 12.4, percentage: 62 },
   {

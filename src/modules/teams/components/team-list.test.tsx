@@ -4,8 +4,22 @@ import type { Team } from "@/modules/teams/types";
 import { TeamList } from "./team-list";
 
 const teams: Team[] = [
-  { id: "arsenal", name: "Arsenal", league: { id: "premier-league", name: "Premier League" }, logo: "" },
-  { id: "roma", name: "Roma", league: { id: "serie-a", name: "Serie A" }, logo: "" },
+  {
+    id: "arsenal",
+    slug: "arsenal",
+    name: "Arsenal",
+    league: { id: "premier-league", name: "Premier League" },
+    logo: "",
+    form: [],
+  },
+  {
+    id: "roma",
+    slug: "roma",
+    name: "Roma",
+    league: { id: "serie-a", name: "Serie A" },
+    logo: "",
+    form: [],
+  },
 ];
 
 describe("TeamList", () => {

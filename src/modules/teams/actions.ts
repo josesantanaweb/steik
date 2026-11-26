@@ -4,11 +4,14 @@ import { db, isPrismaError } from "@/lib/db";
 import { parsePaginationParams } from "@/lib/pagination";
 import type { ApiResult, PaginatedResult } from "@/modules/shared/types";
 import { CreateTeamSchema, UpdateTeamSchema } from "./schema";
+import type { FormResult } from "./types";
+import { getTeamForms } from "./utils/get-team-forms";
 
 const teamInclude = { league: true } satisfies Prisma.TeamInclude;
 export type TeamWithLeague = Prisma.TeamGetPayload<{
   include: typeof teamInclude;
 }>;
+export type TeamWithForm = TeamWithLeague & { form: FormResult[] };
 
 async function leagueExists(leagueId: string): Promise<boolean> {
   const league = await db.league.findUnique({
@@ -18,9 +21,35 @@ async function leagueExists(leagueId: string): Promise<boolean> {
   return Boolean(league);
 }
 
+async function getFormsForTeams(
+  teamIds: string[],
+): Promise<Record<string, FormResult[]>> {
+  if (teamIds.length === 0) {
+    return {};
+  }
+
+  const matches = await db.match.findMany({
+    where: {
+      status: "FINISHED",
+      homeScore: { not: null },
+      awayScore: { not: null },
+      OR: [{ homeTeamId: { in: teamIds } }, { awayTeamId: { in: teamIds } }],
+    },
+    select: {
+      homeTeamId: true,
+      awayTeamId: true,
+      homeScore: true,
+      awayScore: true,
+    },
+    orderBy: { kickoff: "desc" },
+  });
+
+  return getTeamForms(teamIds, matches);
+}
+
 export async function getTeams(
   searchParams: URLSearchParams,
-): Promise<ApiResult<PaginatedResult<TeamWithLeague>>> {
+): Promise<ApiResult<PaginatedResult<TeamWithForm>>> {
   const { limit, offset } = parsePaginationParams(searchParams);
   const search = searchParams.get("search")?.trim();
   const leagueId = searchParams.get("leagueId");
@@ -48,11 +77,13 @@ export async function getTeams(
       }),
     ]);
 
+    const forms = await getFormsForTeams(teams.map((team) => team.id));
+
     return {
       success: true,
       status: 200,
       data: {
-        data: teams,
+        data: teams.map((team) => ({ ...team, form: forms[team.id] })),
         total,
         limit,
         offset,
@@ -68,12 +99,12 @@ export async function getTeams(
   }
 }
 
-export async function getTeamById(
-  id: string,
-): Promise<ApiResult<TeamWithLeague>> {
+export async function getTeamBySlug(
+  slug: string,
+): Promise<ApiResult<TeamWithForm>> {
   try {
     const team = await db.team.findUnique({
-      where: { id },
+      where: { slug },
       include: teamInclude,
     });
 
@@ -81,7 +112,13 @@ export async function getTeamById(
       return { success: false, status: 404, message: "Equipo no encontrado" };
     }
 
-    return { success: true, status: 200, data: team };
+    const forms = await getFormsForTeams([team.id]);
+
+    return {
+      success: true,
+      status: 200,
+      data: { ...team, form: forms[team.id] },
+    };
   } catch {
     return {
       success: false,

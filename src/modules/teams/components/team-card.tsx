@@ -6,7 +6,6 @@ import { ChevronRight } from "lucide-react";
 import { ROUTES } from "@/constants";
 import { FavoriteButton } from "@/modules/shared/components/ui";
 import type { Team } from "@/modules/teams/types";
-import { getFakeForm } from "@/modules/teams/utils";
 import { TeamLogo } from "./team-logo";
 import { TeamFormBars } from "./team-form-bars";
 
@@ -24,7 +23,7 @@ export const TeamCard = ({
   return (
     <article className="border-stroke bg-surface relative flex items-center gap-4 rounded-2xl border p-4">
       <Link
-        href={ROUTES.TEAM_DETAIL(team.id)}
+        href={ROUTES.TEAM_DETAIL(team.slug)}
         aria-label={`Ver detalle de ${team.name}`}
         className="absolute inset-0 rounded-2xl focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-canvas focus-visible:outline-none"
       />
@@ -40,10 +39,7 @@ export const TeamCard = ({
         <span className="text-body truncate text-sm">{team.league.name}</span>
       </div>
 
-      <TeamFormBars
-        results={getFakeForm(team.id)}
-        className="pointer-events-none"
-      />
+      <TeamFormBars results={team.form} className="pointer-events-none" />
 
       <FavoriteButton
         name={team.name}

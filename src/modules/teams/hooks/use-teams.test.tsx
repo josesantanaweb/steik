@@ -27,9 +27,11 @@ describe("useTeams", () => {
     vi.mocked(getTeams).mockResolvedValue([
       {
         id: "roma",
+        slug: "roma",
         name: "Roma",
         league: { id: "serie-a", name: "Serie A" },
         logo: "",
+        form: [],
       },
     ]);
 

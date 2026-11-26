@@ -5,9 +5,11 @@ import { TeamDetailCard } from "./team-detail-card";
 
 const team: Team = {
   id: "real-madrid",
+  slug: "real-madrid",
   name: "Real Madrid",
   league: { id: "la-liga", name: "La Liga" },
   logo: "/images/teams/real-madrid.png",
+  form: [],
 };
 
 describe("TeamDetailCard", () => {

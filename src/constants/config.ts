@@ -3,6 +3,7 @@ export const APP_DESCRIPTION = "Registro de apuestas deportivas";
 
 export const PAGINATION_PAGE_SIZE = 10;
 export const CATALOG_PAGE_SIZE = 100;
+export const TEAM_FORM_LENGTH = 5;
 
 export const RELATIVE_DATE_THRESHOLD_DAYS = 7;
 

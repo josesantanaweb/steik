@@ -4,10 +4,12 @@ import type { Team } from "@/modules/teams/types";
 import { TeamCard } from "./team-card";
 
 const team: Team = {
-  id: "arsenal",
+  id: "arsenal-id",
+  slug: "arsenal",
   name: "Arsenal",
   league: { id: "premier-league", name: "Premier League" },
   logo: "/images/teams/arsenal.png",
+  form: [],
 };
 
 describe("TeamCard", () => {
@@ -75,6 +77,6 @@ describe("TeamCard", () => {
       screen.getByRole("button", { name: "Marcar Arsenal como favorito" }),
     );
 
-    expect(onToggleFavorite).toHaveBeenCalledWith("arsenal");
+    expect(onToggleFavorite).toHaveBeenCalledWith("arsenal-id");
   });
 });

@@ -5,21 +5,27 @@ import { filterTeams } from "./filter-teams";
 const teams: Team[] = [
   {
     id: "real-madrid",
+    slug: "real-madrid",
     name: "Real Madrid",
     league: { id: "la-liga", name: "La Liga" },
     logo: "",
+    form: [],
   },
   {
     id: "arsenal",
+    slug: "arsenal",
     name: "Arsenal",
     league: { id: "premier-league", name: "Premier League" },
     logo: "",
+    form: [],
   },
   {
     id: "roma",
+    slug: "roma",
     name: "Roma",
     league: { id: "serie-a", name: "Serie A" },
     logo: "",
+    form: [],
   },
 ];
 
@@ -80,9 +86,11 @@ describe("filterTeams", () => {
         ...teams,
         {
           id: "atletico",
+          slug: "atletico-de-madrid",
           name: "Atlético de Madrid",
           league: { id: "la-liga", name: "La Liga" },
           logo: "",
+          form: [],
         },
       ],
       {

@@ -1,3 +1,3 @@
 export * from "./filter-teams";
-export * from "./get-fake-form";
+export * from "./get-team-forms";
 export * from "./get-team-logo-url";
