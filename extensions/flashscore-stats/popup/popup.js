@@ -6,9 +6,40 @@ const setStatus = (message, isError = false) => {
   status.classList.toggle("error", isError);
 };
 
+const getSummaryMessage = (data) => {
+  const parts = [];
+  const periods = Object.values(data.statistics || {});
+  const totalStatistics = periods.reduce(
+    (total, period) =>
+      total +
+      period.sections.reduce(
+        (periodTotal, section) => periodTotal + section.statistics.length,
+        0,
+      ),
+    0,
+  );
+
+  if (data.summary) {
+    parts.push(`resumen con ${data.summary.incidents.length} incidentes`);
+  }
+  if (periods.length) {
+    parts.push(
+      `${totalStatistics} estadísticas en ${periods.length} período${periods.length === 1 ? "" : "s"}`,
+    );
+  }
+  if (data.playerStatistics) {
+    const categories = Object.keys(data.playerStatistics.categories).length;
+    parts.push(
+      `${data.playerStatistics.totalPlayers} jugadores en ${categories} categoría${categories === 1 ? "" : "s"}`,
+    );
+  }
+
+  return `JSON actualizado: ${parts.join(" · ")}.`;
+};
+
 extractButton.addEventListener("click", async () => {
   extractButton.disabled = true;
-  setStatus("Leyendo las estadísticas visibles…");
+  setStatus("Leyendo la pestaña visible y combinando las capturas…");
 
   try {
     const [tab] = await chrome.tabs.query({
@@ -32,7 +63,7 @@ extractButton.addEventListener("click", async () => {
     }
 
     if (!response?.success) {
-      throw new Error(response?.error || "No se encontraron estadísticas");
+      throw new Error(response?.error || "No se encontraron datos del partido");
     }
 
     const data = response.data;
@@ -40,21 +71,18 @@ extractButton.addEventListener("click", async () => {
     const blob = new Blob([json], { type: "application/json" });
     const objectUrl = URL.createObjectURL(blob);
     const eventId = data.eventId || "partido";
-    const period = data.period || "estadisticas";
 
     try {
       await chrome.downloads.download({
         url: objectUrl,
-        filename: `flashscore-${eventId}-${period}.json`,
+        filename: `flashscore-${eventId}-completo.json`,
         saveAs: true,
       });
     } finally {
       setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
     }
 
-    setStatus(
-      `${data.totalStatistics} estadísticas extraídas de ${data.sections.length} secciones.`,
-    );
+    setStatus(getSummaryMessage(data));
   } catch (error) {
     setStatus(error.message, true);
   } finally {
