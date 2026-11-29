@@ -98,6 +98,118 @@
     "externalId": null
   },
   {
+    "name": "Real Sociedad",
+    "slug": "real-sociedad",
+    "leagueSlug": "la-liga",
+    "logo": "real-sociedad.png",
+    "externalId": null
+  },
+  {
+    "name": "R. Racing Club",
+    "slug": "racing-club",
+    "leagueSlug": "la-liga",
+    "logo": "racing-club.png",
+    "externalId": null
+  },
+  {
+    "name": "Athletic Club",
+    "slug": "athletic-club",
+    "leagueSlug": "la-liga",
+    "logo": "athletic-club.png",
+    "externalId": null
+  },
+  {
+    "name": "Alavés",
+    "slug": "alaves",
+    "leagueSlug": "la-liga",
+    "logo": "alaves.png",
+    "externalId": null
+  },
+  {
+    "name": "Sevilla",
+    "slug": "sevilla",
+    "leagueSlug": "la-liga",
+    "logo": "sevilla.png",
+    "externalId": null
+  },
+  {
+    "name": "Villarreal",
+    "slug": "villarreal",
+    "leagueSlug": "la-liga",
+    "logo": "villarreal.png",
+    "externalId": null
+  },
+  {
+    "name": "Espanyol",
+    "slug": "espanyol",
+    "leagueSlug": "la-liga",
+    "logo": "espanyol.png",
+    "externalId": null
+  },
+  {
+    "name": "Deportivo de A Coruña",
+    "slug": "deportivo-de-a-coruña",
+    "leagueSlug": "la-liga",
+    "logo": "deportivo-de-a-coruña.png",
+    "externalId": null
+  },
+  {
+    "name": "Rayo Vallecano",
+    "slug": "rayo-vallecano",
+    "leagueSlug": "la-liga",
+    "logo": "rayo-vallecano.png",
+    "externalId": null
+  },
+  {
+    "name": "Osasuna",
+    "slug": "osasuna",
+    "leagueSlug": "la-liga",
+    "logo": "osasuna.png",
+    "externalId": null
+  },
+  {
+    "name": "Celta de Vigo",
+    "slug": "celta-de-vigo",
+    "leagueSlug": "la-liga",
+    "logo": "celta-de-vigo.png",
+    "externalId": null
+  },
+  {
+    "name": "Levante",
+    "slug": "levante",
+    "leagueSlug": "la-liga",
+    "logo": "levante.png",
+    "externalId": null
+  },
+  {
+    "name": "Valencia",
+    "slug": "valencia",
+    "leagueSlug": "la-liga",
+    "logo": "valencia.png",
+    "externalId": null
+  },
+  {
+    "name": "Getafe",
+    "slug": "getafe",
+    "leagueSlug": "la-liga",
+    "logo": "getafe.png",
+    "externalId": null
+  },
+  {
+    "name": "Elche",
+    "slug": "elche",
+    "leagueSlug": "la-liga",
+    "logo": "elche.png",
+    "externalId": null
+  },
+  {
+    "name": "Málaga",
+    "slug": "malaga",
+    "leagueSlug": "la-liga",
+    "logo": "malaga.png",
+    "externalId": null
+  },
+  {
     "name": "Roma",
     "slug": "roma",
     "leagueSlug": "serie-a",
