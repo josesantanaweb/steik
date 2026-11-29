@@ -1,13 +1,16 @@
 {
   "manifest_version": 3,
   "name": "Steik - Estadísticas de Flashscore",
-  "version": "0.2.0",
-  "description": "Combina el resumen, las estadísticas del partido y de sus jugadores en un único JSON.",
-  "permissions": ["downloads", "storage"],
+  "version": "0.3.2",
+  "description": "Recorre automáticamente el partido y descarga sus estadísticas en un único JSON.",
+  "permissions": ["downloads", "storage", "tabs"],
   "host_permissions": [
     "https://*.flashscore.com.ve/*",
     "https://*.flashscore.com/*"
   ],
+  "background": {
+    "service_worker": "background.js"
+  },
   "content_scripts": [
     {
       "matches": [

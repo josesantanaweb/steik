@@ -251,6 +251,11 @@ describe("extractMatchSummary", () => {
       raw: "24.11.2026 16:00",
       local: "2026-11-24T16:00:00",
     });
+    expect(result.league).toEqual({
+      name: "Champions League",
+      slug: "champions-league",
+      url: "https://www.flashscore.com.ve/futbol/europa/champions-league/",
+    });
     expect(result.competition).toBeUndefined();
     expect(result.summary.matchInfo).toEqual({
       referee: { name: "Eskas E.", country: "Nor" },
@@ -405,13 +410,14 @@ describe("extractMatchPage and mergeMatchData", () => {
     expect(summary.captureType).toBe("SUMMARY");
     expect(statistics.captureType).toBe("STATISTICS");
     expect(players.captureType).toBe("PLAYERS");
+    expect(merged.league).toMatchObject({
+      name: "Champions League",
+      slug: "champions-league",
+    });
     expect(merged.summary.incidents).toHaveLength(3);
     expect(Object.keys(merged.statistics)).toEqual(["general", "1er-tiempo"]);
     expect(merged.playerStatistics.totalPlayers).toBe(2);
-    expect(Object.keys(merged.playerStatistics.categories)).toEqual([
-      "principales",
-      "pases",
-    ]);
+    expect(merged.playerStatistics.categories).toBeUndefined();
     expect(merged.playerStatistics.players).toHaveLength(2);
     expect(Object.keys(merged.playerStatistics.players[0].statistics)).toEqual([
       "PASSES_ACCURATE",

@@ -31,6 +31,13 @@ enum MatchTeamSide {
   AWAY
 }
 
+enum MatchIncidentPlayerRole {
+  MAIN
+  ASSIST
+  IN
+  OUT
+}
+
 enum MarketType {
   FULL_TIME_RESULT
   DOUBLE_CHANCE
@@ -74,7 +81,6 @@ model Team {
   slug            String             @unique
   logo            String?
   externalId      String?            @unique
-  externalUrl     String?
   leagueId        String
   league          League             @relation(fields: [leagueId], references: [id], onDelete: Restrict)
   homeMatches     Match[]            @relation("HomeTeam")
@@ -82,6 +88,7 @@ model Team {
   statistics      TeamStatistics[]
   matchPlayers    MatchPlayer[]
   matchStatistics MatchStatistic[]
+  incidents       MatchIncident[]
   favoritedBy     UserFavoriteTeam[]
   createdAt       DateTime           @default(now())
   updatedAt       DateTime           @updatedAt
@@ -90,30 +97,32 @@ model Team {
 }
 
 model Match {
-  id             String               @id @default(uuid())
-  externalId     String?              @unique
-  kickoff        DateTime
-  status         MatchStatus          @default(SCHEDULED)
-  season         String
-  round          String?
-  homeScore      Int?
-  awayScore      Int?
-  refereeName    String?
-  refereeCountry String?
-  venueName      String?
-  venueCity      String?
-  leagueId       String
-  homeTeamId     String
-  awayTeamId     String
-  league         League               @relation(fields: [leagueId], references: [id], onDelete: Restrict)
-  homeTeam       Team                 @relation("HomeTeam", fields: [homeTeamId], references: [id], onDelete: Restrict)
-  awayTeam       Team                 @relation("AwayTeam", fields: [awayTeamId], references: [id], onDelete: Restrict)
-  markets        MatchMarket[]
-  players        MatchPlayer[]
-  playerCaptures MatchPlayerCapture[]
-  statistics     MatchStatistic[]
-  createdAt      DateTime             @default(now())
-  updatedAt      DateTime             @updatedAt
+  id                String           @id @default(uuid())
+  externalId        String?          @unique
+  kickoff           DateTime
+  status            MatchStatus      @default(SCHEDULED)
+  season            String
+  round             String?
+  homeScore         Int?
+  awayScore         Int?
+  homeHalfTimeScore Int?
+  awayHalfTimeScore Int?
+  refereeName       String?
+  refereeCountry    String?
+  venueName         String?
+  venueCity         String?
+  leagueId          String
+  homeTeamId        String
+  awayTeamId        String
+  league            League           @relation(fields: [leagueId], references: [id], onDelete: Restrict)
+  homeTeam          Team             @relation("HomeTeam", fields: [homeTeamId], references: [id], onDelete: Restrict)
+  awayTeam          Team             @relation("AwayTeam", fields: [awayTeamId], references: [id], onDelete: Restrict)
+  markets           MatchMarket[]
+  players           MatchPlayer[]
+  statistics        MatchStatistic[]
+  incidents         MatchIncident[]
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
 
   @@unique([leagueId, homeTeamId, awayTeamId, kickoff])
   @@index([leagueId, kickoff])
@@ -123,12 +132,13 @@ model Match {
 }
 
 model Player {
-  id           String        @id @default(uuid())
-  externalId   String        @unique
+  id           String                @id @default(uuid())
+  externalId   String                @unique
   name         String
   matchPlayers MatchPlayer[]
-  createdAt    DateTime      @default(now())
-  updatedAt    DateTime      @updatedAt
+  incidents    MatchIncidentPlayer[]
+  createdAt    DateTime              @default(now())
+  updatedAt    DateTime              @updatedAt
 }
 
 model MatchPlayer {
@@ -168,16 +178,36 @@ model MatchPlayerStatistic {
   @@index([key])
 }
 
-model MatchPlayerCapture {
-  id          String   @id @default(uuid())
+model MatchIncident {
+  id          String                @id @default(uuid())
   matchId     String
-  category    String
-  extractedAt DateTime
-  match       Match    @relation(fields: [matchId], references: [id], onDelete: Cascade)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  teamId      String?
+  minute      Int?
+  addedMinute Int?
+  period      String
+  type        String
+  description String?
+  match       Match                 @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  team        Team?                 @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  players     MatchIncidentPlayer[]
+  createdAt   DateTime              @default(now())
+  updatedAt   DateTime              @updatedAt
 
-  @@unique([matchId, category])
+  @@index([matchId])
+  @@index([teamId])
+}
+
+model MatchIncidentPlayer {
+  id         String                  @id @default(uuid())
+  incidentId String
+  playerId   String
+  role       MatchIncidentPlayerRole
+  incident   MatchIncident           @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+  player     Player                  @relation(fields: [playerId], references: [id], onDelete: Restrict)
+  createdAt  DateTime                @default(now())
+
+  @@unique([incidentId, playerId, role])
+  @@index([playerId])
 }
 
 model MatchStatistic {

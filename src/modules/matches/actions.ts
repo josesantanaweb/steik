@@ -1,5 +1,5 @@
 import "server-only";
-import { MatchStatus, type Prisma } from "@prisma/client";
+import { MatchStatus, type Prisma, type Team } from "@prisma/client";
 import { z } from "zod";
 import { db, isPrismaError } from "@/lib/db";
 import { parsePaginationParams } from "@/lib/pagination";
@@ -11,9 +11,47 @@ const matchInclude = {
   homeTeam: true,
   awayTeam: true,
 } satisfies Prisma.MatchInclude;
+
+const matchDetailsInclude = {
+  ...matchInclude,
+  statistics: {
+    orderBy: [{ period: "asc" }, { key: "asc" }],
+  },
+  players: {
+    include: {
+      player: true,
+      team: true,
+      statistics: { orderBy: { key: "asc" } },
+    },
+    orderBy: { side: "asc" },
+  },
+  incidents: {
+    include: {
+      team: true,
+      players: {
+        include: { player: true },
+        orderBy: { role: "asc" },
+      },
+    },
+    orderBy: [{ minute: "asc" }, { addedMinute: "asc" }],
+  },
+  markets: {
+    include: {
+      market: true,
+      options: { orderBy: { sortOrder: "asc" } },
+    },
+  },
+} satisfies Prisma.MatchInclude;
+
 export type MatchWithRelations = Prisma.MatchGetPayload<{
   include: typeof matchInclude;
 }>;
+export type MatchWithDetails = Prisma.MatchGetPayload<{
+  include: typeof matchDetailsInclude;
+}>;
+export type TeamMatchesResult = PaginatedResult<MatchWithDetails> & {
+  team: Team;
+};
 
 async function validateMatchRelations(
   leagueId: string,
@@ -135,13 +173,63 @@ export async function getMatches(
   }
 }
 
+export async function getTeamMatches(
+  teamReference: string,
+  searchParams: URLSearchParams,
+): Promise<ApiResult<TeamMatchesResult>> {
+  const { limit, offset } = parsePaginationParams(searchParams);
+
+  try {
+    const team = await db.team.findFirst({
+      where: { OR: [{ id: teamReference }, { slug: teamReference }] },
+    });
+
+    if (!team) {
+      return { success: false, status: 404, message: "Equipo no encontrado" };
+    }
+
+    const where: Prisma.MatchWhereInput = {
+      OR: [{ homeTeamId: team.id }, { awayTeamId: team.id }],
+    };
+    const [total, matches] = await db.$transaction([
+      db.match.count({ where }),
+      db.match.findMany({
+        where,
+        include: matchDetailsInclude,
+        orderBy: { kickoff: "desc" },
+        skip: offset,
+        take: limit,
+      }),
+    ]);
+
+    return {
+      success: true,
+      status: 200,
+      data: {
+        team,
+        data: matches,
+        total,
+        limit,
+        offset,
+        nextPage: offset + limit < total ? offset + limit : null,
+      },
+    };
+  } catch {
+    return {
+      success: false,
+      status: 500,
+      message: "Error al obtener los partidos del equipo",
+    };
+  }
+}
+
 export async function getMatchById(
   id: string,
-): Promise<ApiResult<MatchWithRelations>> {
+): Promise<ApiResult<MatchWithDetails>> {
   try {
     const match = await db.match.findUnique({
       where: { id },
-      include: matchInclude,
+      include: matchDetailsInclude,
     });
 
     if (!match) {

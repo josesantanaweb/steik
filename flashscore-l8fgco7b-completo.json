@@ -1,0 +1,4058 @@
+{
+  "eventId": "l8fgco7b",
+  "extractedAt": "2026-11-29T22:20:22.286Z",
+  "schemaVersion": 2,
+  "league": {
+    "name": "LaLiga EA Sports",
+    "slug": "laliga-ea-sports",
+    "url": "https://www.flashscore.com.ve/futbol/espana/laliga-ea-sports/"
+  },
+  "score": {
+    "raw": "1-2",
+    "home": 1,
+    "away": 2
+  },
+  "source": "flashscore",
+  "startTime": {
+    "raw": "22.08.2026 15:30",
+    "local": "2026-08-22T15:30:00"
+  },
+  "status": "Finalizado",
+  "teams": {
+    "home": {
+      "externalId": "QFfPdh1J",
+      "name": "Espanyol",
+      "slug": "rcd-espanyol",
+      "logo": "https://static.flashscore.com/res/image/data/SObn7xDr-Msjm1Bq4.png"
+    },
+    "away": {
+      "externalId": "W8mj7MDD",
+      "name": "Real Madrid",
+      "slug": "real-madrid",
+      "logo": "https://static.flashscore.com/res/image/data/A7kHoxZA-ttfpEDUq.png"
+    }
+  },
+  "url": "https://www.flashscore.com.ve/partido/futbol/rcd-espanyol-QFfPdh1J/real-madrid-W8mj7MDD/resumen/estadisticas-jugadores/principales/?mid=l8fgco7b",
+  "statistics": {
+    "1er-tiempo": {
+      "extractedAt": "2026-11-29T22:20:18.966Z",
+      "period": "1er-tiempo",
+      "sections": [
+        {
+          "name": "Estadísticas principales",
+          "statistics": [
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "61%",
+                "unit": "percent",
+                "value": 61
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "39%",
+                "unit": "percent",
+                "value": 39
+              },
+              "key": "posesion",
+              "name": "Posesión"
+            },
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "1",
+                "unit": "number",
+                "value": 1
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "1",
+                "unit": "number",
+                "value": 1
+              },
+              "key": "tarjetas-amarillas",
+              "name": "Tarjetas amarillas"
+            }
+          ]
+        },
+        {
+          "name": "Remates",
+          "statistics": [
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "0.56",
+                "unit": "number",
+                "value": 0.56
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "0.97",
+                "unit": "number",
+                "value": 0.97
+              },
+              "key": "goles-esperados-xg",
+              "name": "Goles esperados (xG)"
+            },
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "8",
+                "unit": "number",
+                "value": 8
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "7",
+                "unit": "number",
+                "value": 7
+              },
+              "key": "remates-totales",
+              "name": "Remates totales"
+            },
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "5",
+                "unit": "number",
+                "value": 5
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "3",
+                "unit": "number",
+                "value": 3
+              },
+              "key": "remates-a-puerta",
+              "name": "Remates a puerta"
+            },
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "2",
+                "unit": "number",
+                "value": 2
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "3",
+                "unit": "number",
+                "value": 3
+              },
+              "key": "remates-fuera",
+              "name": "Remates fuera"
+            }
+          ]
+        },
+        {
+          "name": "Ataque",
+          "statistics": [
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "1",
+                "unit": "number",
+                "value": 1
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "2",
+                "unit": "number",
+                "value": 2
+              },
+              "key": "grandes-ocasiones",
+              "name": "Grandes ocasiones"
+            },
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "3",
+                "unit": "number",
+                "value": 3
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "0",
+                "unit": "number",
+                "value": 0
+              },
+              "key": "corneres",
+              "name": "Córneres"
+            }
+          ]
+        },
+        {
+          "name": "Pases",
+          "statistics": [
+            {
+              "away": {
+                "attempts": 286,
+                "completed": 270,
+                "raw": "94% (270/286)",
+                "unit": "percent",
+                "value": 94
+              },
+              "home": {
+                "attempts": 181,
+                "completed": 157,
+                "raw": "87% (157/181)",
+                "unit": "percent",
+                "value": 87
+              },
+              "key": "pases",
+              "name": "Pases"
+            },
+            {
+              "away": {
+                "attempts": 8,
+                "completed": 2,
+                "raw": "25% (2/8)",
+                "unit": "percent",
+                "value": 25
+              },
+              "home": {
+                "attempts": 5,
+                "completed": 0,
+                "raw": "0% (0/5)",
+                "unit": "percent",
+                "value": 0
+              },
+              "key": "centros",
+              "name": "Centros"
+            },
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "0.62",
+                "unit": "number",
+                "value": 0.62
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "0.39",
+                "unit": "number",
+                "value": 0.39
+              },
+              "key": "asistencias-esperadas-xa",
+              "name": "Asistencias esperadas (xA)"
+            },
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "7",
+                "unit": "number",
+                "value": 7
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "10",
+                "unit": "number",
+                "value": 10
+              },
+              "key": "saques-de-banda",
+              "name": "Saques de banda"
+            }
+          ]
+        },
+        {
+          "name": "Defensa",
+          "statistics": [
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "4",
+                "unit": "number",
+                "value": 4
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "8",
+                "unit": "number",
+                "value": 8
+              },
+              "key": "faltas",
+              "name": "Faltas"
+            },
+            {
+              "away": {
+                "attempts": 14,
+                "completed": 10,
+                "raw": "71% (10/14)",
+                "unit": "percent",
+                "value": 71
+              },
+              "home": {
+                "attempts": 9,
+                "completed": 5,
+                "raw": "56% (5/9)",
+                "unit": "percent",
+                "value": 56
+              },
+              "key": "entradas",
+              "name": "Entradas"
+            },
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "29",
+                "unit": "number",
+                "value": 29
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "17",
+                "unit": "number",
+                "value": 17
+              },
+              "key": "duelos-ganados",
+              "name": "Duelos ganados"
+            },
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "8",
+                "unit": "number",
+                "value": 8
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "9",
+                "unit": "number",
+                "value": 9
+              },
+              "key": "despejes",
+              "name": "Despejes"
+            },
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "0",
+                "unit": "number",
+                "value": 0
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "1",
+                "unit": "number",
+                "value": 1
+              },
+              "key": "intercepciones",
+              "name": "Intercepciones"
+            }
+          ]
+        },
+        {
+          "name": "Paradas",
+          "statistics": [
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "2",
+                "unit": "number",
+                "value": 2
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "4",
+                "unit": "number",
+                "value": 4
+              },
+              "key": "paradas",
+              "name": "Paradas"
+            },
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "4",
+                "unit": "number",
+                "value": 4
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "4",
+                "unit": "number",
+                "value": 4
+              },
+              "key": "saques-de-puerta",
+              "name": "Saques de puerta"
+            }
+          ]
+        }
+      ]
+    },
+    "2do-tiempo": {
+      "extractedAt": "2026-11-29T22:20:20.333Z",
+      "period": "2do-tiempo",
+      "sections": [
+        {
+          "name": "Estadísticas principales",
+          "statistics": [
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "64%",
+                "unit": "percent",
+                "value": 64
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "36%",
+                "unit": "percent",
+                "value": 36
+              },
+              "key": "posesion",
+              "name": "Posesión"
+            },
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "0",
+                "unit": "number",
+                "value": 0
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "4",
+                "unit": "number",
+                "value": 4
+              },
+              "key": "tarjetas-amarillas",
+              "name": "Tarjetas amarillas"
+            }
+          ]
+        },
+        {
+          "name": "Remates",
+          "statistics": [
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "2.14",
+                "unit": "number",
+                "value": 2.14
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "0.08",
+                "unit": "number",
+                "value": 0.08
+              },
+              "key": "goles-esperados-xg",
+              "name": "Goles esperados (xG)"
+            },
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "13",
+                "unit": "number",
+                "value": 13
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "1",
+                "unit": "number",
+                "value": 1
+              },
+              "key": "remates-totales",
+              "name": "Remates totales"
+            },
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "3",
+                "unit": "number",
+                "value": 3
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "0",
+                "unit": "number",
+                "value": 0
+              },
+              "key": "remates-a-puerta",
+              "name": "Remates a puerta"
+            },
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "5",
+                "unit": "number",
+                "value": 5
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "1",
+                "unit": "number",
+                "value": 1
+              },
+              "key": "remates-fuera",
+              "name": "Remates fuera"
+            }
+          ]
+        },
+        {
+          "name": "Ataque",
+          "statistics": [
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "2",
+                "unit": "number",
+                "value": 2
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "0",
+                "unit": "number",
+                "value": 0
+              },
+              "key": "grandes-ocasiones",
+              "name": "Grandes ocasiones"
+            },
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "5",
+                "unit": "number",
+                "value": 5
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "0",
+                "unit": "number",
+                "value": 0
+              },
+              "key": "corneres",
+              "name": "Córneres"
+            }
+          ]
+        },
+        {
+          "name": "Pases",
+          "statistics": [
+            {
+              "away": {
+                "attempts": 266,
+                "completed": 238,
+                "raw": "89% (238/266)",
+                "unit": "percent",
+                "value": 89
+              },
+              "home": {
+                "attempts": 145,
+                "completed": 116,
+                "raw": "80% (116/145)",
+                "unit": "percent",
+                "value": 80
+              },
+              "key": "pases",
+              "name": "Pases"
+            },
+            {
+              "away": {
+                "attempts": 12,
+                "completed": 5,
+                "raw": "42% (5/12)",
+                "unit": "percent",
+                "value": 42
+              },
+              "home": {
+                "attempts": 7,
+                "completed": 1,
+                "raw": "14% (1/7)",
+                "unit": "percent",
+                "value": 14
+              },
+              "key": "centros",
+              "name": "Centros"
+            },
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "0.63",
+                "unit": "number",
+                "value": 0.63
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "0.13",
+                "unit": "number",
+                "value": 0.13
+              },
+              "key": "asistencias-esperadas-xa",
+              "name": "Asistencias esperadas (xA)"
+            },
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "13",
+                "unit": "number",
+                "value": 13
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "10",
+                "unit": "number",
+                "value": 10
+              },
+              "key": "saques-de-banda",
+              "name": "Saques de banda"
+            }
+          ]
+        },
+        {
+          "name": "Defensa",
+          "statistics": [
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "3",
+                "unit": "number",
+                "value": 3
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "11",
+                "unit": "number",
+                "value": 11
+              },
+              "key": "faltas",
+              "name": "Faltas"
+            },
+            {
+              "away": {
+                "attempts": 7,
+                "completed": 6,
+                "raw": "86% (6/7)",
+                "unit": "percent",
+                "value": 86
+              },
+              "home": {
+                "attempts": 12,
+                "completed": 8,
+                "raw": "67% (8/12)",
+                "unit": "percent",
+                "value": 67
+              },
+              "key": "entradas",
+              "name": "Entradas"
+            },
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "36",
+                "unit": "number",
+                "value": 36
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "21",
+                "unit": "number",
+                "value": 21
+              },
+              "key": "duelos-ganados",
+              "name": "Duelos ganados"
+            },
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "10",
+                "unit": "number",
+                "value": 10
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "17",
+                "unit": "number",
+                "value": 17
+              },
+              "key": "despejes",
+              "name": "Despejes"
+            },
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "5",
+                "unit": "number",
+                "value": 5
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "2",
+                "unit": "number",
+                "value": 2
+              },
+              "key": "intercepciones",
+              "name": "Intercepciones"
+            }
+          ]
+        },
+        {
+          "name": "Paradas",
+          "statistics": [
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "0",
+                "unit": "number",
+                "value": 0
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "2",
+                "unit": "number",
+                "value": 2
+              },
+              "key": "paradas",
+              "name": "Paradas"
+            },
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "2",
+                "unit": "number",
+                "value": 2
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "6",
+                "unit": "number",
+                "value": 6
+              },
+              "key": "saques-de-puerta",
+              "name": "Saques de puerta"
+            }
+          ]
+        }
+      ]
+    },
+    "general": {
+      "extractedAt": "2026-11-29T22:20:17.574Z",
+      "period": "general",
+      "sections": [
+        {
+          "name": "Estadísticas principales",
+          "statistics": [
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "63%",
+                "unit": "percent",
+                "value": 63
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "37%",
+                "unit": "percent",
+                "value": 37
+              },
+              "key": "posesion",
+              "name": "Posesión"
+            },
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "1",
+                "unit": "number",
+                "value": 1
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "5",
+                "unit": "number",
+                "value": 5
+              },
+              "key": "tarjetas-amarillas",
+              "name": "Tarjetas amarillas"
+            }
+          ]
+        },
+        {
+          "name": "Remates",
+          "statistics": [
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "2.70",
+                "unit": "number",
+                "value": 2.7
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "1.05",
+                "unit": "number",
+                "value": 1.05
+              },
+              "key": "goles-esperados-xg",
+              "name": "Goles esperados (xG)"
+            },
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "21",
+                "unit": "number",
+                "value": 21
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "8",
+                "unit": "number",
+                "value": 8
+              },
+              "key": "remates-totales",
+              "name": "Remates totales"
+            },
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "8",
+                "unit": "number",
+                "value": 8
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "3",
+                "unit": "number",
+                "value": 3
+              },
+              "key": "remates-a-puerta",
+              "name": "Remates a puerta"
+            },
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "7",
+                "unit": "number",
+                "value": 7
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "4",
+                "unit": "number",
+                "value": 4
+              },
+              "key": "remates-fuera",
+              "name": "Remates fuera"
+            }
+          ]
+        },
+        {
+          "name": "Ataque",
+          "statistics": [
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "3",
+                "unit": "number",
+                "value": 3
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "2",
+                "unit": "number",
+                "value": 2
+              },
+              "key": "grandes-ocasiones",
+              "name": "Grandes ocasiones"
+            },
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "8",
+                "unit": "number",
+                "value": 8
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "0",
+                "unit": "number",
+                "value": 0
+              },
+              "key": "corneres",
+              "name": "Córneres"
+            }
+          ]
+        },
+        {
+          "name": "Pases",
+          "statistics": [
+            {
+              "away": {
+                "attempts": 552,
+                "completed": 508,
+                "raw": "92% (508/552)",
+                "unit": "percent",
+                "value": 92
+              },
+              "home": {
+                "attempts": 326,
+                "completed": 273,
+                "raw": "84% (273/326)",
+                "unit": "percent",
+                "value": 84
+              },
+              "key": "pases",
+              "name": "Pases"
+            },
+            {
+              "away": {
+                "attempts": 20,
+                "completed": 7,
+                "raw": "35% (7/20)",
+                "unit": "percent",
+                "value": 35
+              },
+              "home": {
+                "attempts": 12,
+                "completed": 1,
+                "raw": "8% (1/12)",
+                "unit": "percent",
+                "value": 8
+              },
+              "key": "centros",
+              "name": "Centros"
+            },
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "1.25",
+                "unit": "number",
+                "value": 1.25
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "0.52",
+                "unit": "number",
+                "value": 0.52
+              },
+              "key": "asistencias-esperadas-xa",
+              "name": "Asistencias esperadas (xA)"
+            },
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "20",
+                "unit": "number",
+                "value": 20
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "20",
+                "unit": "number",
+                "value": 20
+              },
+              "key": "saques-de-banda",
+              "name": "Saques de banda"
+            }
+          ]
+        },
+        {
+          "name": "Defensa",
+          "statistics": [
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "7",
+                "unit": "number",
+                "value": 7
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "19",
+                "unit": "number",
+                "value": 19
+              },
+              "key": "faltas",
+              "name": "Faltas"
+            },
+            {
+              "away": {
+                "attempts": 21,
+                "completed": 16,
+                "raw": "76% (16/21)",
+                "unit": "percent",
+                "value": 76
+              },
+              "home": {
+                "attempts": 21,
+                "completed": 13,
+                "raw": "62% (13/21)",
+                "unit": "percent",
+                "value": 62
+              },
+              "key": "entradas",
+              "name": "Entradas"
+            },
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "65",
+                "unit": "number",
+                "value": 65
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "38",
+                "unit": "number",
+                "value": 38
+              },
+              "key": "duelos-ganados",
+              "name": "Duelos ganados"
+            },
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "18",
+                "unit": "number",
+                "value": 18
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "26",
+                "unit": "number",
+                "value": 26
+              },
+              "key": "despejes",
+              "name": "Despejes"
+            },
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "5",
+                "unit": "number",
+                "value": 5
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "3",
+                "unit": "number",
+                "value": 3
+              },
+              "key": "intercepciones",
+              "name": "Intercepciones"
+            }
+          ]
+        },
+        {
+          "name": "Paradas",
+          "statistics": [
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "2",
+                "unit": "number",
+                "value": 2
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "6",
+                "unit": "number",
+                "value": 6
+              },
+              "key": "paradas",
+              "name": "Paradas"
+            },
+            {
+              "away": {
+                "attempts": null,
+                "completed": null,
+                "raw": "6",
+                "unit": "number",
+                "value": 6
+              },
+              "home": {
+                "attempts": null,
+                "completed": null,
+                "raw": "10",
+                "unit": "number",
+                "value": 10
+              },
+              "key": "saques-de-puerta",
+              "name": "Saques de puerta"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "summary": {
+    "extractedAt": "2026-11-29T22:20:16.088Z",
+    "incidents": [
+      {
+        "addedMinute": null,
+        "description": "¡Al fondo de la red! Arda Güler envió un centro en una jugada a balón parado y Jude Bellingham (Real Madrid) cabeceó a gol al borde del área pequeña, mandando el balón junto al poste izquierdo. 0:1 en el marcador.",
+        "minute": 9,
+        "period": "FIRST_HALF",
+        "periodName": "1er Tiempo",
+        "players": [
+          {
+            "externalId": "QNvlPm7s",
+            "name": "Bellingham J.",
+            "role": "MAIN",
+            "slug": "bellingham-jude"
+          },
+          {
+            "externalId": "CUU9qDpb",
+            "name": "Güler A.",
+            "role": "ASSIST",
+            "slug": "guler-arda"
+          }
+        ],
+        "reason": null,
+        "score": {
+          "away": 1,
+          "home": 0,
+          "raw": "0 - 1"
+        },
+        "side": "AWAY",
+        "type": "GOAL"
+      },
+      {
+        "addedMinute": null,
+        "description": "Alex Calatrava (RCD Espanyol) recibe un pase en una gran posición dentro del área y anota con un sensacional disparo por la escuadra izquierda.",
+        "minute": 30,
+        "period": "FIRST_HALF",
+        "periodName": "1er Tiempo",
+        "players": [
+          {
+            "externalId": "b13gbSqm",
+            "name": "Calatrava A.",
+            "role": "MAIN",
+            "slug": "calatrava-alex"
+          },
+          {
+            "externalId": "8QF1BiDA",
+            "name": "Hernández J.",
+            "role": "ASSIST",
+            "slug": "hernandez-javier"
+          }
+        ],
+        "reason": null,
+        "score": {
+          "away": 1,
+          "home": 1,
+          "raw": "1 - 1"
+        },
+        "side": "HOME",
+        "type": "GOAL"
+      },
+      {
+        "addedMinute": null,
+        "description": "¡Vinicius Junior (Real Madrid) ve la tarjeta amarilla! Su entrada no fue tan dura, pero probablemente sus protestas no gustaron a José María Sánchez Martínez.",
+        "minute": 32,
+        "period": "FIRST_HALF",
+        "periodName": "1er Tiempo",
+        "players": [
+          {
+            "externalId": "CbwQ4Mws",
+            "name": "Vinicius Junior",
+            "role": "MAIN",
+            "slug": "vinicius-junior"
+          }
+        ],
+        "reason": "Conducta antideportiva",
+        "score": null,
+        "side": "AWAY",
+        "type": "YELLOW_CARD"
+      },
+      {
+        "addedMinute": null,
+        "description": "Alex Calatrava (RCD Espanyol) discute con el árbitro y le termina costando una tarjeta amarilla.",
+        "minute": 32,
+        "period": "FIRST_HALF",
+        "periodName": "1er Tiempo",
+        "players": [
+          {
+            "externalId": "b13gbSqm",
+            "name": "Calatrava A.",
+            "role": "MAIN",
+            "slug": "calatrava-alex"
+          }
+        ],
+        "reason": "Conducta antideportiva",
+        "score": null,
+        "side": "HOME",
+        "type": "YELLOW_CARD"
+      },
+      {
+        "addedMinute": null,
+        "description": "José María Sánchez Martínez le muestra tarjeta amarilla a Clemens Riedel (RCD Espanyol), que no puede sorprenderse porque su entrada ha sido muy dura.",
+        "minute": 59,
+        "period": "SECOND_HALF",
+        "periodName": "2do Tiempo",
+        "players": [
+          {
+            "externalId": "E9apS1Bg",
+            "name": "Riedel C.",
+            "role": "MAIN",
+            "slug": "riedel-clemens"
+          }
+        ],
+        "reason": "Derribar a un rival",
+        "score": null,
+        "side": "HOME",
+        "type": "YELLOW_CARD"
+      },
+      {
+        "addedMinute": null,
+        "description": "Marc Cucurella (Real Madrid) entra en el campo en sustitución de Álvaro Carreras.",
+        "minute": 64,
+        "period": "SECOND_HALF",
+        "periodName": "2do Tiempo",
+        "players": [
+          {
+            "externalId": "QTynbZd3",
+            "name": "Cucurella M.",
+            "role": "IN",
+            "slug": "cucurella-marc"
+          },
+          {
+            "externalId": "ALGEzlma",
+            "name": "Carreras A.",
+            "role": "OUT",
+            "slug": "fernandez-alvaro"
+          }
+        ],
+        "reason": null,
+        "score": null,
+        "side": "AWAY",
+        "type": "SUBSTITUTION"
+      },
+      {
+        "addedMinute": null,
+        "description": "Jose Mourinho hace un cambio. Arda Güler es sustituido por Yan Diomandé (Real Madrid).",
+        "minute": 64,
+        "period": "SECOND_HALF",
+        "periodName": "2do Tiempo",
+        "players": [
+          {
+            "externalId": "0p2ORrJi",
+            "name": "Diomandé Y.",
+            "role": "IN",
+            "slug": "diomande-yan"
+          },
+          {
+            "externalId": "CUU9qDpb",
+            "name": "Güler A.",
+            "role": "OUT",
+            "slug": "guler-arda"
+          }
+        ],
+        "reason": null,
+        "score": null,
+        "side": "AWAY",
+        "type": "SUBSTITUTION"
+      },
+      {
+        "addedMinute": null,
+        "description": "Llega un cambio. Se retirará del terreno de juego Clemens Riedel. Manolo Gonzalez da las últimas instrucciones a Vanja Drkusic (RCD Espanyol).",
+        "minute": 66,
+        "period": "SECOND_HALF",
+        "periodName": "2do Tiempo",
+        "players": [
+          {
+            "externalId": "fFYXarAC",
+            "name": "Drkusic V.",
+            "role": "IN",
+            "slug": "drkusic-vanja"
+          },
+          {
+            "externalId": "E9apS1Bg",
+            "name": "Riedel C.",
+            "role": "OUT",
+            "slug": "riedel-clemens"
+          }
+        ],
+        "reason": null,
+        "score": null,
+        "side": "HOME",
+        "type": "SUBSTITUTION"
+      },
+      {
+        "addedMinute": null,
+        "description": "A punto de efectuarse una sustitución. Rafel Bauzà (RCD Espanyol) entra en lugar de Alex Calatrava.",
+        "minute": 66,
+        "period": "SECOND_HALF",
+        "periodName": "2do Tiempo",
+        "players": [
+          {
+            "externalId": "jcshWJpG",
+            "name": "Bauzà R.",
+            "role": "IN",
+            "slug": "bauza-rafel"
+          },
+          {
+            "externalId": "b13gbSqm",
+            "name": "Calatrava A.",
+            "role": "OUT",
+            "slug": "calatrava-alex"
+          }
+        ],
+        "reason": null,
+        "score": null,
+        "side": "HOME",
+        "type": "SUBSTITUTION"
+      },
+      {
+        "addedMinute": null,
+        "description": "Manolo Gonzalez decide hacer un cambio para dinamizar el juego de su equipo. Urko González sale del terreno de juego y es sustituido por Pol Lozano (RCD Espanyol).",
+        "minute": 75,
+        "period": "SECOND_HALF",
+        "periodName": "2do Tiempo",
+        "players": [
+          {
+            "externalId": "6o8Nnmm1",
+            "name": "Lozano P.",
+            "role": "IN",
+            "slug": "lozano-pol"
+          },
+          {
+            "externalId": "OvykMeki",
+            "name": "González U.",
+            "role": "OUT",
+            "slug": "gonzalez-urko"
+          }
+        ],
+        "reason": null,
+        "score": null,
+        "side": "HOME",
+        "type": "SUBSTITUTION"
+      },
+      {
+        "addedMinute": null,
+        "description": "Pere Milla (RCD Espanyol) entra en sustitución de Javier Hernández.",
+        "minute": 75,
+        "period": "SECOND_HALF",
+        "periodName": "2do Tiempo",
+        "players": [
+          {
+            "externalId": "EsMMVFh3",
+            "name": "Milla P.",
+            "role": "IN",
+            "slug": "milla-pere"
+          },
+          {
+            "externalId": "8QF1BiDA",
+            "name": "Hernández J.",
+            "role": "OUT",
+            "slug": "hernandez-javier"
+          }
+        ],
+        "reason": null,
+        "score": null,
+        "side": "HOME",
+        "type": "SUBSTITUTION"
+      },
+      {
+        "addedMinute": null,
+        "description": "Cambio. Denzel Dumfries es sustituido por Trent Alexander-Arnold (Real Madrid).",
+        "minute": 80,
+        "period": "SECOND_HALF",
+        "periodName": "2do Tiempo",
+        "players": [
+          {
+            "externalId": "CEVJy6Bc",
+            "name": "Alexander-Arnold T.",
+            "role": "IN",
+            "slug": "alexander-arnold-trent"
+          },
+          {
+            "externalId": "QR0j1ejk",
+            "name": "Dumfries D.",
+            "role": "OUT",
+            "slug": "dumfries-denzel"
+          }
+        ],
+        "reason": null,
+        "score": null,
+        "side": "AWAY",
+        "type": "SUBSTITUTION"
+      },
+      {
+        "addedMinute": null,
+        "description": "Jose Mourinho ha decidido realizar un cambio. Eduardo Camavinga (Real Madrid) sustituye a Bernardo Silva.",
+        "minute": 80,
+        "period": "SECOND_HALF",
+        "periodName": "2do Tiempo",
+        "players": [
+          {
+            "externalId": "6ekYsPfO",
+            "name": "Camavinga E.",
+            "role": "IN",
+            "slug": "camavinga-eduardo"
+          },
+          {
+            "externalId": "lUg03qcR",
+            "name": "Silva B.",
+            "role": "OUT",
+            "slug": "silva-bernardo"
+          }
+        ],
+        "reason": null,
+        "score": null,
+        "side": "AWAY",
+        "type": "SUBSTITUTION"
+      },
+      {
+        "addedMinute": null,
+        "description": "El árbitro autoriza un cambio. Jude Bellingham es sustituido por Carlos Espí (Real Madrid).",
+        "minute": 80,
+        "period": "SECOND_HALF",
+        "periodName": "2do Tiempo",
+        "players": [
+          {
+            "externalId": "WURwLTen",
+            "name": "Espí C.",
+            "role": "IN",
+            "slug": "espi-carlos"
+          },
+          {
+            "externalId": "QNvlPm7s",
+            "name": "Bellingham J.",
+            "role": "OUT",
+            "slug": "bellingham-jude"
+          }
+        ],
+        "reason": null,
+        "score": null,
+        "side": "AWAY",
+        "type": "SUBSTITUTION"
+      },
+      {
+        "addedMinute": null,
+        "description": "Edu Expósito (RCD Espanyol) ha debido decir algo que no ha gustado a José María Sánchez Martínez, y le saca tarjeta amarilla.",
+        "minute": 84,
+        "period": "SECOND_HALF",
+        "periodName": "2do Tiempo",
+        "players": [
+          {
+            "externalId": "SChm1pCo",
+            "name": "Edu Expósito",
+            "role": "MAIN",
+            "slug": "exposito-edu"
+          }
+        ],
+        "reason": "Conducta antideportiva",
+        "score": null,
+        "side": "HOME",
+        "type": "YELLOW_CARD"
+      },
+      {
+        "addedMinute": null,
+        "description": "Sustitución. Sale Edu Expósito y entra Jofre (RCD Espanyol).",
+        "minute": 88,
+        "period": "SECOND_HALF",
+        "periodName": "2do Tiempo",
+        "players": [
+          {
+            "externalId": "KSNZwPAG",
+            "name": "Jofre",
+            "role": "IN",
+            "slug": "carreras-jofe"
+          },
+          {
+            "externalId": "SChm1pCo",
+            "name": "Edu Expósito",
+            "role": "OUT",
+            "slug": "exposito-edu"
+          }
+        ],
+        "reason": null,
+        "score": null,
+        "side": "HOME",
+        "type": "SUBSTITUTION"
+      },
+      {
+        "addedMinute": null,
+        "description": "Carlos Espí (Real Madrid) recibe un buen pase dentro del área, y pone el balón fuera del alcance del portero. ¡Qué brillante definición!",
+        "minute": 90,
+        "period": "SECOND_HALF",
+        "periodName": "2do Tiempo",
+        "players": [
+          {
+            "externalId": "WURwLTen",
+            "name": "Espí C.",
+            "role": "MAIN",
+            "slug": "espi-carlos"
+          }
+        ],
+        "reason": null,
+        "score": {
+          "away": 2,
+          "home": 1,
+          "raw": "1 - 2"
+        },
+        "side": "AWAY",
+        "type": "GOAL"
+      },
+      {
+        "addedMinute": 1,
+        "description": "Pere Milla (RCD Espanyol) se gana una tarjeta amarilla.",
+        "minute": 90,
+        "period": "SECOND_HALF",
+        "periodName": "2do Tiempo",
+        "players": [
+          {
+            "externalId": "EsMMVFh3",
+            "name": "Milla P.",
+            "role": "MAIN",
+            "slug": "milla-pere"
+          }
+        ],
+        "reason": "Conducta antideportiva",
+        "score": null,
+        "side": "HOME",
+        "type": "YELLOW_CARD"
+      },
+      {
+        "addedMinute": 4,
+        "description": "Pol Lozano (RCD Espanyol) es amonestado con tarjeta amarilla.",
+        "minute": 90,
+        "period": "SECOND_HALF",
+        "periodName": "2do Tiempo",
+        "players": [
+          {
+            "externalId": "6o8Nnmm1",
+            "name": "Lozano P.",
+            "role": "MAIN",
+            "slug": "lozano-pol"
+          }
+        ],
+        "reason": "Conducta antideportiva",
+        "score": null,
+        "side": "HOME",
+        "type": "YELLOW_CARD"
+      }
+    ],
+    "matchInfo": {
+      "referee": {
+        "country": "Esp",
+        "name": "Sánchez Martínez J. M."
+      },
+      "venue": {
+        "city": "Cornellá de Llobregat",
+        "name": "RCDE Stadium"
+      }
+    },
+    "periods": [
+      {
+        "key": "FIRST_HALF",
+        "name": "1er Tiempo",
+        "score": {
+          "away": 1,
+          "home": 1,
+          "raw": "1 - 1"
+        }
+      },
+      {
+        "key": "SECOND_HALF",
+        "name": "2do Tiempo",
+        "score": {
+          "away": 1,
+          "home": 0,
+          "raw": "0 - 1"
+        }
+      }
+    ]
+  },
+  "playerStatistics": {
+    "players": [
+      {
+        "externalId": "CUU9qDpb",
+        "name": "Güler A.",
+        "position": "Extremo",
+        "photo": "https://static.flashscore.com/res/image/data/0tJdlPeM-AZdVhcs5.png",
+        "team": {
+          "externalId": "W8mj7MDD",
+          "side": "AWAY"
+        },
+        "statistics": {
+          "SHOTS_TOTAL": {
+            "key": "SHOTS_TOTAL",
+            "name": "Remates totales",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "EXPECTED_GOALS": {
+            "key": "EXPECTED_GOALS",
+            "name": "Goles esperados (xG)",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "PASSES_ACCURATE": {
+            "key": "PASSES_ACCURATE",
+            "name": "Pases completados",
+            "raw": "38/41 (93%)",
+            "value": 93,
+            "unit": "percent",
+            "completed": 38,
+            "attempts": 41
+          },
+          "TOUCHES_TOTAL": {
+            "key": "TOUCHES_TOTAL",
+            "name": "Toques",
+            "raw": "62",
+            "value": 62,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "TOUCHES_BOX_OPPOSITE": {
+            "key": "TOUCHES_BOX_OPPOSITE",
+            "name": "Toques en el área rival",
+            "raw": "1",
+            "value": 1,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "DRIBBLES_WON": {
+            "key": "DRIBBLES_WON",
+            "name": "Regates exitosos",
+            "raw": "1/2 (50%)",
+            "value": 50,
+            "unit": "percent",
+            "completed": 1,
+            "attempts": 2
+          },
+          "DUELS_TOTAL": {
+            "key": "DUELS_TOTAL",
+            "name": "Duelos",
+            "raw": "8",
+            "value": 8,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          }
+        }
+      },
+      {
+        "externalId": "QJlbDbQe",
+        "name": "Konaté I.",
+        "position": "Central",
+        "photo": "https://static.flashscore.com/res/image/data/Ie0tPsEa-IREZE1eG.png",
+        "team": {
+          "externalId": "W8mj7MDD",
+          "side": "AWAY"
+        },
+        "statistics": {
+          "SHOTS_TOTAL": {
+            "key": "SHOTS_TOTAL",
+            "name": "Remates totales",
+            "raw": "1",
+            "value": 1,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "EXPECTED_GOALS": {
+            "key": "EXPECTED_GOALS",
+            "name": "Goles esperados (xG)",
+            "raw": "0.02",
+            "value": 0.02,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "PASSES_ACCURATE": {
+            "key": "PASSES_ACCURATE",
+            "name": "Pases completados",
+            "raw": "73/75 (97%)",
+            "value": 97,
+            "unit": "percent",
+            "completed": 73,
+            "attempts": 75
+          },
+          "TOUCHES_TOTAL": {
+            "key": "TOUCHES_TOTAL",
+            "name": "Toques",
+            "raw": "89",
+            "value": 89,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "TOUCHES_BOX_OPPOSITE": {
+            "key": "TOUCHES_BOX_OPPOSITE",
+            "name": "Toques en el área rival",
+            "raw": "1",
+            "value": 1,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "DRIBBLES_WON": {
+            "key": "DRIBBLES_WON",
+            "name": "Regates exitosos",
+            "raw": "0/1 (0%)",
+            "value": 0,
+            "unit": "percent",
+            "completed": 0,
+            "attempts": 1
+          },
+          "DUELS_TOTAL": {
+            "key": "DUELS_TOTAL",
+            "name": "Duelos",
+            "raw": "11",
+            "value": 11,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          }
+        }
+      },
+      {
+        "externalId": "nscfER6B",
+        "name": "Valverde F.",
+        "position": "Centrocampista",
+        "photo": "https://static.flashscore.com/res/image/data/tnXZ2de5-CjXNaxnS.png",
+        "team": {
+          "externalId": "W8mj7MDD",
+          "side": "AWAY"
+        },
+        "statistics": {
+          "SHOTS_TOTAL": {
+            "key": "SHOTS_TOTAL",
+            "name": "Remates totales",
+            "raw": "1",
+            "value": 1,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "EXPECTED_GOALS": {
+            "key": "EXPECTED_GOALS",
+            "name": "Goles esperados (xG)",
+            "raw": "0.05",
+            "value": 0.05,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "PASSES_ACCURATE": {
+            "key": "PASSES_ACCURATE",
+            "name": "Pases completados",
+            "raw": "64/66 (97%)",
+            "value": 97,
+            "unit": "percent",
+            "completed": 64,
+            "attempts": 66
+          },
+          "TOUCHES_TOTAL": {
+            "key": "TOUCHES_TOTAL",
+            "name": "Toques",
+            "raw": "79",
+            "value": 79,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "TOUCHES_BOX_OPPOSITE": {
+            "key": "TOUCHES_BOX_OPPOSITE",
+            "name": "Toques en el área rival",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "DRIBBLES_WON": {
+            "key": "DRIBBLES_WON",
+            "name": "Regates exitosos",
+            "raw": "1/2 (50%)",
+            "value": 50,
+            "unit": "percent",
+            "completed": 1,
+            "attempts": 2
+          },
+          "DUELS_TOTAL": {
+            "key": "DUELS_TOTAL",
+            "name": "Duelos",
+            "raw": "7",
+            "value": 7,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          }
+        }
+      },
+      {
+        "externalId": "QNvlPm7s",
+        "name": "Bellingham J.",
+        "position": "Centrocampista ofensivo",
+        "photo": "https://static.flashscore.com/res/image/data/2Ntf6Ril-GWsV1GQd.png",
+        "team": {
+          "externalId": "W8mj7MDD",
+          "side": "AWAY"
+        },
+        "statistics": {
+          "SHOTS_TOTAL": {
+            "key": "SHOTS_TOTAL",
+            "name": "Remates totales",
+            "raw": "2",
+            "value": 2,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "EXPECTED_GOALS": {
+            "key": "EXPECTED_GOALS",
+            "name": "Goles esperados (xG)",
+            "raw": "0.13",
+            "value": 0.13,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "PASSES_ACCURATE": {
+            "key": "PASSES_ACCURATE",
+            "name": "Pases completados",
+            "raw": "37/39 (95%)",
+            "value": 95,
+            "unit": "percent",
+            "completed": 37,
+            "attempts": 39
+          },
+          "TOUCHES_TOTAL": {
+            "key": "TOUCHES_TOTAL",
+            "name": "Toques",
+            "raw": "60",
+            "value": 60,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "TOUCHES_BOX_OPPOSITE": {
+            "key": "TOUCHES_BOX_OPPOSITE",
+            "name": "Toques en el área rival",
+            "raw": "4",
+            "value": 4,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "DRIBBLES_WON": {
+            "key": "DRIBBLES_WON",
+            "name": "Regates exitosos",
+            "raw": "3/5 (60%)",
+            "value": 60,
+            "unit": "percent",
+            "completed": 3,
+            "attempts": 5
+          },
+          "DUELS_TOTAL": {
+            "key": "DUELS_TOTAL",
+            "name": "Duelos",
+            "raw": "15",
+            "value": 15,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          }
+        }
+      },
+      {
+        "externalId": "Wn6E2SED",
+        "name": "Mbappé K.",
+        "position": "Delantero",
+        "photo": "https://static.flashscore.com/res/image/data/W6bb7hg5-f99eqBWC.png",
+        "team": {
+          "externalId": "W8mj7MDD",
+          "side": "AWAY"
+        },
+        "statistics": {
+          "SHOTS_TOTAL": {
+            "key": "SHOTS_TOTAL",
+            "name": "Remates totales",
+            "raw": "10",
+            "value": 10,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "EXPECTED_GOALS": {
+            "key": "EXPECTED_GOALS",
+            "name": "Goles esperados (xG)",
+            "raw": "1.53",
+            "value": 1.53,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "PASSES_ACCURATE": {
+            "key": "PASSES_ACCURATE",
+            "name": "Pases completados",
+            "raw": "32/39 (82%)",
+            "value": 82,
+            "unit": "percent",
+            "completed": 32,
+            "attempts": 39
+          },
+          "TOUCHES_TOTAL": {
+            "key": "TOUCHES_TOTAL",
+            "name": "Toques",
+            "raw": "66",
+            "value": 66,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "TOUCHES_BOX_OPPOSITE": {
+            "key": "TOUCHES_BOX_OPPOSITE",
+            "name": "Toques en el área rival",
+            "raw": "10",
+            "value": 10,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "DRIBBLES_WON": {
+            "key": "DRIBBLES_WON",
+            "name": "Regates exitosos",
+            "raw": "3/4 (75%)",
+            "value": 75,
+            "unit": "percent",
+            "completed": 3,
+            "attempts": 4
+          },
+          "DUELS_TOTAL": {
+            "key": "DUELS_TOTAL",
+            "name": "Duelos",
+            "raw": "8",
+            "value": 8,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          }
+        }
+      },
+      {
+        "externalId": "2V3qUZAd",
+        "name": "Huijsen D.",
+        "position": "Central",
+        "photo": "https://static.flashscore.com/res/image/data/SQw8tuDr-xAftwxII.png",
+        "team": {
+          "externalId": "W8mj7MDD",
+          "side": "AWAY"
+        },
+        "statistics": {
+          "SHOTS_TOTAL": {
+            "key": "SHOTS_TOTAL",
+            "name": "Remates totales",
+            "raw": "1",
+            "value": 1,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "EXPECTED_GOALS": {
+            "key": "EXPECTED_GOALS",
+            "name": "Goles esperados (xG)",
+            "raw": "0.08",
+            "value": 0.08,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "PASSES_ACCURATE": {
+            "key": "PASSES_ACCURATE",
+            "name": "Pases completados",
+            "raw": "74/76 (97%)",
+            "value": 97,
+            "unit": "percent",
+            "completed": 74,
+            "attempts": 76
+          },
+          "TOUCHES_TOTAL": {
+            "key": "TOUCHES_TOTAL",
+            "name": "Toques",
+            "raw": "85",
+            "value": 85,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "TOUCHES_BOX_OPPOSITE": {
+            "key": "TOUCHES_BOX_OPPOSITE",
+            "name": "Toques en el área rival",
+            "raw": "1",
+            "value": 1,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "DRIBBLES_WON": {
+            "key": "DRIBBLES_WON",
+            "name": "Regates exitosos",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "DUELS_TOTAL": {
+            "key": "DUELS_TOTAL",
+            "name": "Duelos",
+            "raw": "7",
+            "value": 7,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          }
+        }
+      },
+      {
+        "externalId": "CbwQ4Mws",
+        "name": "Vinicius Junior",
+        "position": "Extremo",
+        "photo": "https://static.flashscore.com/res/image/data/IsuGFDyB-S6g4zMmJ.png",
+        "team": {
+          "externalId": "W8mj7MDD",
+          "side": "AWAY"
+        },
+        "statistics": {
+          "SHOTS_TOTAL": {
+            "key": "SHOTS_TOTAL",
+            "name": "Remates totales",
+            "raw": "1",
+            "value": 1,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "EXPECTED_GOALS": {
+            "key": "EXPECTED_GOALS",
+            "name": "Goles esperados (xG)",
+            "raw": "0.04",
+            "value": 0.04,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "PASSES_ACCURATE": {
+            "key": "PASSES_ACCURATE",
+            "name": "Pases completados",
+            "raw": "9/13 (69%)",
+            "value": 69,
+            "unit": "percent",
+            "completed": 9,
+            "attempts": 13
+          },
+          "TOUCHES_TOTAL": {
+            "key": "TOUCHES_TOTAL",
+            "name": "Toques",
+            "raw": "37",
+            "value": 37,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "TOUCHES_BOX_OPPOSITE": {
+            "key": "TOUCHES_BOX_OPPOSITE",
+            "name": "Toques en el área rival",
+            "raw": "7",
+            "value": 7,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "DRIBBLES_WON": {
+            "key": "DRIBBLES_WON",
+            "name": "Regates exitosos",
+            "raw": "3/7 (43%)",
+            "value": 43,
+            "unit": "percent",
+            "completed": 3,
+            "attempts": 7
+          },
+          "DUELS_TOTAL": {
+            "key": "DUELS_TOTAL",
+            "name": "Duelos",
+            "raw": "16",
+            "value": 16,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          }
+        }
+      },
+      {
+        "externalId": "b13gbSqm",
+        "name": "Calatrava A.",
+        "position": "Extremo",
+        "photo": "https://static.flashscore.com/res/image/data/nuY1aoXg-C0A7GNHI.png",
+        "team": {
+          "externalId": "QFfPdh1J",
+          "side": "HOME"
+        },
+        "statistics": {
+          "SHOTS_TOTAL": {
+            "key": "SHOTS_TOTAL",
+            "name": "Remates totales",
+            "raw": "2",
+            "value": 2,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "EXPECTED_GOALS": {
+            "key": "EXPECTED_GOALS",
+            "name": "Goles esperados (xG)",
+            "raw": "0.36",
+            "value": 0.36,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "PASSES_ACCURATE": {
+            "key": "PASSES_ACCURATE",
+            "name": "Pases completados",
+            "raw": "15/23 (65%)",
+            "value": 65,
+            "unit": "percent",
+            "completed": 15,
+            "attempts": 23
+          },
+          "TOUCHES_TOTAL": {
+            "key": "TOUCHES_TOTAL",
+            "name": "Toques",
+            "raw": "33",
+            "value": 33,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "TOUCHES_BOX_OPPOSITE": {
+            "key": "TOUCHES_BOX_OPPOSITE",
+            "name": "Toques en el área rival",
+            "raw": "3",
+            "value": 3,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "DRIBBLES_WON": {
+            "key": "DRIBBLES_WON",
+            "name": "Regates exitosos",
+            "raw": "1/1 (100%)",
+            "value": 100,
+            "unit": "percent",
+            "completed": 1,
+            "attempts": 1
+          },
+          "DUELS_TOTAL": {
+            "key": "DUELS_TOTAL",
+            "name": "Duelos",
+            "raw": "9",
+            "value": 9,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          }
+        }
+      },
+      {
+        "externalId": "8QF1BiDA",
+        "name": "Hernández J.",
+        "position": "Delantero",
+        "photo": "https://static.flashscore.com/res/image/data/4h2fMae5-hKs1Pq54.png",
+        "team": {
+          "externalId": "QFfPdh1J",
+          "side": "HOME"
+        },
+        "statistics": {
+          "SHOTS_TOTAL": {
+            "key": "SHOTS_TOTAL",
+            "name": "Remates totales",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "EXPECTED_GOALS": {
+            "key": "EXPECTED_GOALS",
+            "name": "Goles esperados (xG)",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "PASSES_ACCURATE": {
+            "key": "PASSES_ACCURATE",
+            "name": "Pases completados",
+            "raw": "15/16 (94%)",
+            "value": 94,
+            "unit": "percent",
+            "completed": 15,
+            "attempts": 16
+          },
+          "TOUCHES_TOTAL": {
+            "key": "TOUCHES_TOTAL",
+            "name": "Toques",
+            "raw": "31",
+            "value": 31,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "TOUCHES_BOX_OPPOSITE": {
+            "key": "TOUCHES_BOX_OPPOSITE",
+            "name": "Toques en el área rival",
+            "raw": "2",
+            "value": 2,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "DRIBBLES_WON": {
+            "key": "DRIBBLES_WON",
+            "name": "Regates exitosos",
+            "raw": "1/2 (50%)",
+            "value": 50,
+            "unit": "percent",
+            "completed": 1,
+            "attempts": 2
+          },
+          "DUELS_TOTAL": {
+            "key": "DUELS_TOTAL",
+            "name": "Duelos",
+            "raw": "13",
+            "value": 13,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          }
+        }
+      },
+      {
+        "externalId": "ALGEzlma",
+        "name": "Carreras A.",
+        "position": "Defensa",
+        "photo": "https://static.flashscore.com/res/image/data/nwH3UoXg-tAylHQKI.png",
+        "team": {
+          "externalId": "W8mj7MDD",
+          "side": "AWAY"
+        },
+        "statistics": {
+          "SHOTS_TOTAL": {
+            "key": "SHOTS_TOTAL",
+            "name": "Remates totales",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "EXPECTED_GOALS": {
+            "key": "EXPECTED_GOALS",
+            "name": "Goles esperados (xG)",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "PASSES_ACCURATE": {
+            "key": "PASSES_ACCURATE",
+            "name": "Pases completados",
+            "raw": "32/34 (94%)",
+            "value": 94,
+            "unit": "percent",
+            "completed": 32,
+            "attempts": 34
+          },
+          "TOUCHES_TOTAL": {
+            "key": "TOUCHES_TOTAL",
+            "name": "Toques",
+            "raw": "47",
+            "value": 47,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "TOUCHES_BOX_OPPOSITE": {
+            "key": "TOUCHES_BOX_OPPOSITE",
+            "name": "Toques en el área rival",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "DRIBBLES_WON": {
+            "key": "DRIBBLES_WON",
+            "name": "Regates exitosos",
+            "raw": "1/1 (100%)",
+            "value": 100,
+            "unit": "percent",
+            "completed": 1,
+            "attempts": 1
+          },
+          "DUELS_TOTAL": {
+            "key": "DUELS_TOTAL",
+            "name": "Duelos",
+            "raw": "4",
+            "value": 4,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          }
+        }
+      },
+      {
+        "externalId": "pO8Jn4Xm",
+        "name": "Dmitrovic M.",
+        "position": "Portero",
+        "photo": "https://static.flashscore.com/res/image/data/W0ZLBzDa-CYiMq2Fo.png",
+        "team": {
+          "externalId": "QFfPdh1J",
+          "side": "HOME"
+        },
+        "statistics": {
+          "SHOTS_TOTAL": {
+            "key": "SHOTS_TOTAL",
+            "name": "Remates totales",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "EXPECTED_GOALS": {
+            "key": "EXPECTED_GOALS",
+            "name": "Goles esperados (xG)",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "PASSES_ACCURATE": {
+            "key": "PASSES_ACCURATE",
+            "name": "Pases completados",
+            "raw": "9/21 (43%)",
+            "value": 43,
+            "unit": "percent",
+            "completed": 9,
+            "attempts": 21
+          },
+          "TOUCHES_TOTAL": {
+            "key": "TOUCHES_TOTAL",
+            "name": "Toques",
+            "raw": "33",
+            "value": 33,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "TOUCHES_BOX_OPPOSITE": {
+            "key": "TOUCHES_BOX_OPPOSITE",
+            "name": "Toques en el área rival",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "DRIBBLES_WON": {
+            "key": "DRIBBLES_WON",
+            "name": "Regates exitosos",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "DUELS_TOTAL": {
+            "key": "DUELS_TOTAL",
+            "name": "Duelos",
+            "raw": "1",
+            "value": 1,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          }
+        }
+      },
+      {
+        "externalId": "0p2ORrJi",
+        "name": "Diomandé Y.",
+        "position": "Delantero",
+        "photo": "https://static.flashscore.com/res/image/data/bXKjHAWg-4YoV3qAQ.png",
+        "team": {
+          "externalId": "W8mj7MDD",
+          "side": "AWAY"
+        },
+        "statistics": {
+          "SHOTS_TOTAL": {
+            "key": "SHOTS_TOTAL",
+            "name": "Remates totales",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "EXPECTED_GOALS": {
+            "key": "EXPECTED_GOALS",
+            "name": "Goles esperados (xG)",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "PASSES_ACCURATE": {
+            "key": "PASSES_ACCURATE",
+            "name": "Pases completados",
+            "raw": "10/11 (91%)",
+            "value": 91,
+            "unit": "percent",
+            "completed": 10,
+            "attempts": 11
+          },
+          "TOUCHES_TOTAL": {
+            "key": "TOUCHES_TOTAL",
+            "name": "Toques",
+            "raw": "20",
+            "value": 20,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "TOUCHES_BOX_OPPOSITE": {
+            "key": "TOUCHES_BOX_OPPOSITE",
+            "name": "Toques en el área rival",
+            "raw": "4",
+            "value": 4,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "DRIBBLES_WON": {
+            "key": "DRIBBLES_WON",
+            "name": "Regates exitosos",
+            "raw": "1/3 (33%)",
+            "value": 33,
+            "unit": "percent",
+            "completed": 1,
+            "attempts": 3
+          },
+          "DUELS_TOTAL": {
+            "key": "DUELS_TOTAL",
+            "name": "Duelos",
+            "raw": "3",
+            "value": 3,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          }
+        }
+      },
+      {
+        "externalId": "QTynbZd3",
+        "name": "Cucurella M.",
+        "position": "Defensa",
+        "photo": "https://static.flashscore.com/res/image/data/O2SxLvDr-SrL9t31b.png",
+        "team": {
+          "externalId": "W8mj7MDD",
+          "side": "AWAY"
+        },
+        "statistics": {
+          "SHOTS_TOTAL": {
+            "key": "SHOTS_TOTAL",
+            "name": "Remates totales",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "EXPECTED_GOALS": {
+            "key": "EXPECTED_GOALS",
+            "name": "Goles esperados (xG)",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "PASSES_ACCURATE": {
+            "key": "PASSES_ACCURATE",
+            "name": "Pases completados",
+            "raw": "19/21 (90%)",
+            "value": 90,
+            "unit": "percent",
+            "completed": 19,
+            "attempts": 21
+          },
+          "TOUCHES_TOTAL": {
+            "key": "TOUCHES_TOTAL",
+            "name": "Toques",
+            "raw": "27",
+            "value": 27,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "TOUCHES_BOX_OPPOSITE": {
+            "key": "TOUCHES_BOX_OPPOSITE",
+            "name": "Toques en el área rival",
+            "raw": "1",
+            "value": 1,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "DRIBBLES_WON": {
+            "key": "DRIBBLES_WON",
+            "name": "Regates exitosos",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "DUELS_TOTAL": {
+            "key": "DUELS_TOTAL",
+            "name": "Duelos",
+            "raw": "2",
+            "value": 2,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          }
+        }
+      },
+      {
+        "externalId": "QR0j1ejk",
+        "name": "Dumfries D.",
+        "position": "Defensa",
+        "photo": "https://static.flashscore.com/res/image/data/trP5CBe5-zD2Tu89m.png",
+        "team": {
+          "externalId": "W8mj7MDD",
+          "side": "AWAY"
+        },
+        "statistics": {
+          "SHOTS_TOTAL": {
+            "key": "SHOTS_TOTAL",
+            "name": "Remates totales",
+            "raw": "4",
+            "value": 4,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "EXPECTED_GOALS": {
+            "key": "EXPECTED_GOALS",
+            "name": "Goles esperados (xG)",
+            "raw": "0.17",
+            "value": 0.17,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "PASSES_ACCURATE": {
+            "key": "PASSES_ACCURATE",
+            "name": "Pases completados",
+            "raw": "27/31 (87%)",
+            "value": 87,
+            "unit": "percent",
+            "completed": 27,
+            "attempts": 31
+          },
+          "TOUCHES_TOTAL": {
+            "key": "TOUCHES_TOTAL",
+            "name": "Toques",
+            "raw": "53",
+            "value": 53,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "TOUCHES_BOX_OPPOSITE": {
+            "key": "TOUCHES_BOX_OPPOSITE",
+            "name": "Toques en el área rival",
+            "raw": "4",
+            "value": 4,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "DRIBBLES_WON": {
+            "key": "DRIBBLES_WON",
+            "name": "Regates exitosos",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "DUELS_TOTAL": {
+            "key": "DUELS_TOTAL",
+            "name": "Duelos",
+            "raw": "6",
+            "value": 6,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          }
+        }
+      },
+      {
+        "externalId": "lUg03qcR",
+        "name": "Silva B.",
+        "position": "Centrocampista",
+        "photo": "https://static.flashscore.com/res/image/data/Ec2A4yEa-xvQN7iHt.png",
+        "team": {
+          "externalId": "W8mj7MDD",
+          "side": "AWAY"
+        },
+        "statistics": {
+          "SHOTS_TOTAL": {
+            "key": "SHOTS_TOTAL",
+            "name": "Remates totales",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "EXPECTED_GOALS": {
+            "key": "EXPECTED_GOALS",
+            "name": "Goles esperados (xG)",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "PASSES_ACCURATE": {
+            "key": "PASSES_ACCURATE",
+            "name": "Pases completados",
+            "raw": "52/55 (95%)",
+            "value": 95,
+            "unit": "percent",
+            "completed": 52,
+            "attempts": 55
+          },
+          "TOUCHES_TOTAL": {
+            "key": "TOUCHES_TOTAL",
+            "name": "Toques",
+            "raw": "68",
+            "value": 68,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "TOUCHES_BOX_OPPOSITE": {
+            "key": "TOUCHES_BOX_OPPOSITE",
+            "name": "Toques en el área rival",
+            "raw": "1",
+            "value": 1,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "DRIBBLES_WON": {
+            "key": "DRIBBLES_WON",
+            "name": "Regates exitosos",
+            "raw": "1/3 (33%)",
+            "value": 33,
+            "unit": "percent",
+            "completed": 1,
+            "attempts": 3
+          },
+          "DUELS_TOTAL": {
+            "key": "DUELS_TOTAL",
+            "name": "Duelos",
+            "raw": "10",
+            "value": 10,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          }
+        }
+      },
+      {
+        "externalId": "jcshWJpG",
+        "name": "Bauzà R.",
+        "position": "Centrocampista",
+        "photo": "https://static.flashscore.com/res/image/data/6FNSZizB-CphFa1Qq.png",
+        "team": {
+          "externalId": "QFfPdh1J",
+          "side": "HOME"
+        },
+        "statistics": {
+          "SHOTS_TOTAL": {
+            "key": "SHOTS_TOTAL",
+            "name": "Remates totales",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "EXPECTED_GOALS": {
+            "key": "EXPECTED_GOALS",
+            "name": "Goles esperados (xG)",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "PASSES_ACCURATE": {
+            "key": "PASSES_ACCURATE",
+            "name": "Pases completados",
+            "raw": "9/9 (100%)",
+            "value": 100,
+            "unit": "percent",
+            "completed": 9,
+            "attempts": 9
+          },
+          "TOUCHES_TOTAL": {
+            "key": "TOUCHES_TOTAL",
+            "name": "Toques",
+            "raw": "19",
+            "value": 19,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "TOUCHES_BOX_OPPOSITE": {
+            "key": "TOUCHES_BOX_OPPOSITE",
+            "name": "Toques en el área rival",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "DRIBBLES_WON": {
+            "key": "DRIBBLES_WON",
+            "name": "Regates exitosos",
+            "raw": "0/1 (0%)",
+            "value": 0,
+            "unit": "percent",
+            "completed": 0,
+            "attempts": 1
+          },
+          "DUELS_TOTAL": {
+            "key": "DUELS_TOTAL",
+            "name": "Duelos",
+            "raw": "7",
+            "value": 7,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          }
+        }
+      },
+      {
+        "externalId": "MVExOq3n",
+        "name": "Courtois T.",
+        "position": "Portero",
+        "photo": "https://static.flashscore.com/res/image/data/EiDH4sEa-dU7aPElr.png",
+        "team": {
+          "externalId": "W8mj7MDD",
+          "side": "AWAY"
+        },
+        "statistics": {
+          "SHOTS_TOTAL": {
+            "key": "SHOTS_TOTAL",
+            "name": "Remates totales",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "EXPECTED_GOALS": {
+            "key": "EXPECTED_GOALS",
+            "name": "Goles esperados (xG)",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "PASSES_ACCURATE": {
+            "key": "PASSES_ACCURATE",
+            "name": "Pases completados",
+            "raw": "19/24 (79%)",
+            "value": 79,
+            "unit": "percent",
+            "completed": 19,
+            "attempts": 24
+          },
+          "TOUCHES_TOTAL": {
+            "key": "TOUCHES_TOTAL",
+            "name": "Toques",
+            "raw": "29",
+            "value": 29,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "TOUCHES_BOX_OPPOSITE": {
+            "key": "TOUCHES_BOX_OPPOSITE",
+            "name": "Toques en el área rival",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "DRIBBLES_WON": {
+            "key": "DRIBBLES_WON",
+            "name": "Regates exitosos",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "DUELS_TOTAL": {
+            "key": "DUELS_TOTAL",
+            "name": "Duelos",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          }
+        }
+      },
+      {
+        "externalId": "6o8Nnmm1",
+        "name": "Lozano P.",
+        "position": "Centrocampista",
+        "photo": "https://static.flashscore.com/res/image/data/Cz9eCaFa-0tXJ5gD5.png",
+        "team": {
+          "externalId": "QFfPdh1J",
+          "side": "HOME"
+        },
+        "statistics": {
+          "SHOTS_TOTAL": {
+            "key": "SHOTS_TOTAL",
+            "name": "Remates totales",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "EXPECTED_GOALS": {
+            "key": "EXPECTED_GOALS",
+            "name": "Goles esperados (xG)",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "PASSES_ACCURATE": {
+            "key": "PASSES_ACCURATE",
+            "name": "Pases completados",
+            "raw": "6/7 (86%)",
+            "value": 86,
+            "unit": "percent",
+            "completed": 6,
+            "attempts": 7
+          },
+          "TOUCHES_TOTAL": {
+            "key": "TOUCHES_TOTAL",
+            "name": "Toques",
+            "raw": "9",
+            "value": 9,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "TOUCHES_BOX_OPPOSITE": {
+            "key": "TOUCHES_BOX_OPPOSITE",
+            "name": "Toques en el área rival",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "DRIBBLES_WON": {
+            "key": "DRIBBLES_WON",
+            "name": "Regates exitosos",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "DUELS_TOTAL": {
+            "key": "DUELS_TOTAL",
+            "name": "Duelos",
+            "raw": "2",
+            "value": 2,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          }
+        }
+      },
+      {
+        "externalId": "r3iKl0i3",
+        "name": "Núñez U.",
+        "position": "Central",
+        "photo": "https://static.flashscore.com/res/image/data/KhAco0h5-Ayrj9Ewl.png",
+        "team": {
+          "externalId": "QFfPdh1J",
+          "side": "HOME"
+        },
+        "statistics": {
+          "SHOTS_TOTAL": {
+            "key": "SHOTS_TOTAL",
+            "name": "Remates totales",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "EXPECTED_GOALS": {
+            "key": "EXPECTED_GOALS",
+            "name": "Goles esperados (xG)",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "PASSES_ACCURATE": {
+            "key": "PASSES_ACCURATE",
+            "name": "Pases completados",
+            "raw": "37/39 (95%)",
+            "value": 95,
+            "unit": "percent",
+            "completed": 37,
+            "attempts": 39
+          },
+          "TOUCHES_TOTAL": {
+            "key": "TOUCHES_TOTAL",
+            "name": "Toques",
+            "raw": "51",
+            "value": 51,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "TOUCHES_BOX_OPPOSITE": {
+            "key": "TOUCHES_BOX_OPPOSITE",
+            "name": "Toques en el área rival",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "DRIBBLES_WON": {
+            "key": "DRIBBLES_WON",
+            "name": "Regates exitosos",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "DUELS_TOTAL": {
+            "key": "DUELS_TOTAL",
+            "name": "Duelos",
+            "raw": "2",
+            "value": 2,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          }
+        }
+      },
+      {
+        "externalId": "fFYXarAC",
+        "name": "Drkusic V.",
+        "position": "Defensa",
+        "photo": "https://static.flashscore.com/res/image/data/fuzh3pyB-f5kuDXI8.png",
+        "team": {
+          "externalId": "QFfPdh1J",
+          "side": "HOME"
+        },
+        "statistics": {
+          "SHOTS_TOTAL": {
+            "key": "SHOTS_TOTAL",
+            "name": "Remates totales",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "EXPECTED_GOALS": {
+            "key": "EXPECTED_GOALS",
+            "name": "Goles esperados (xG)",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "PASSES_ACCURATE": {
+            "key": "PASSES_ACCURATE",
+            "name": "Pases completados",
+            "raw": "7/9 (78%)",
+            "value": 78,
+            "unit": "percent",
+            "completed": 7,
+            "attempts": 9
+          },
+          "TOUCHES_TOTAL": {
+            "key": "TOUCHES_TOTAL",
+            "name": "Toques",
+            "raw": "16",
+            "value": 16,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "TOUCHES_BOX_OPPOSITE": {
+            "key": "TOUCHES_BOX_OPPOSITE",
+            "name": "Toques en el área rival",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "DRIBBLES_WON": {
+            "key": "DRIBBLES_WON",
+            "name": "Regates exitosos",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "DUELS_TOTAL": {
+            "key": "DUELS_TOTAL",
+            "name": "Duelos",
+            "raw": "3",
+            "value": 3,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          }
+        }
+      },
+      {
+        "externalId": "SChm1pCo",
+        "name": "Edu Expósito",
+        "position": "Centrocampista",
+        "photo": "https://static.flashscore.com/res/image/data/I1H5bowS-YgBtcIa3.png",
+        "team": {
+          "externalId": "QFfPdh1J",
+          "side": "HOME"
+        },
+        "statistics": {
+          "SHOTS_TOTAL": {
+            "key": "SHOTS_TOTAL",
+            "name": "Remates totales",
+            "raw": "3",
+            "value": 3,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "EXPECTED_GOALS": {
+            "key": "EXPECTED_GOALS",
+            "name": "Goles esperados (xG)",
+            "raw": "0.06",
+            "value": 0.06,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "PASSES_ACCURATE": {
+            "key": "PASSES_ACCURATE",
+            "name": "Pases completados",
+            "raw": "40/47 (85%)",
+            "value": 85,
+            "unit": "percent",
+            "completed": 40,
+            "attempts": 47
+          },
+          "TOUCHES_TOTAL": {
+            "key": "TOUCHES_TOTAL",
+            "name": "Toques",
+            "raw": "69",
+            "value": 69,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "TOUCHES_BOX_OPPOSITE": {
+            "key": "TOUCHES_BOX_OPPOSITE",
+            "name": "Toques en el área rival",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "DRIBBLES_WON": {
+            "key": "DRIBBLES_WON",
+            "name": "Regates exitosos",
+            "raw": "3/4 (75%)",
+            "value": 75,
+            "unit": "percent",
+            "completed": 3,
+            "attempts": 4
+          },
+          "DUELS_TOTAL": {
+            "key": "DUELS_TOTAL",
+            "name": "Duelos",
+            "raw": "13",
+            "value": 13,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          }
+        }
+      },
+      {
+        "externalId": "l2dekgrS",
+        "name": "Fernández R.",
+        "position": "Delantero",
+        "photo": "https://static.flashscore.com/res/image/data/v7UFLZkl-IV8pGjdL.png",
+        "team": {
+          "externalId": "QFfPdh1J",
+          "side": "HOME"
+        },
+        "statistics": {
+          "SHOTS_TOTAL": {
+            "key": "SHOTS_TOTAL",
+            "name": "Remates totales",
+            "raw": "2",
+            "value": 2,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "EXPECTED_GOALS": {
+            "key": "EXPECTED_GOALS",
+            "name": "Goles esperados (xG)",
+            "raw": "0.62",
+            "value": 0.62,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "PASSES_ACCURATE": {
+            "key": "PASSES_ACCURATE",
+            "name": "Pases completados",
+            "raw": "8/10 (80%)",
+            "value": 80,
+            "unit": "percent",
+            "completed": 8,
+            "attempts": 10
+          },
+          "TOUCHES_TOTAL": {
+            "key": "TOUCHES_TOTAL",
+            "name": "Toques",
+            "raw": "22",
+            "value": 22,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "TOUCHES_BOX_OPPOSITE": {
+            "key": "TOUCHES_BOX_OPPOSITE",
+            "name": "Toques en el área rival",
+            "raw": "4",
+            "value": 4,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "DRIBBLES_WON": {
+            "key": "DRIBBLES_WON",
+            "name": "Regates exitosos",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "DUELS_TOTAL": {
+            "key": "DUELS_TOTAL",
+            "name": "Duelos",
+            "raw": "11",
+            "value": 11,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          }
+        }
+      },
+      {
+        "externalId": "EsMMVFh3",
+        "name": "Milla P.",
+        "position": "Delantero",
+        "photo": "https://static.flashscore.com/res/image/data/Kx4EwvdM-69UkuL6H.png",
+        "team": {
+          "externalId": "QFfPdh1J",
+          "side": "HOME"
+        },
+        "statistics": {
+          "SHOTS_TOTAL": {
+            "key": "SHOTS_TOTAL",
+            "name": "Remates totales",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "EXPECTED_GOALS": {
+            "key": "EXPECTED_GOALS",
+            "name": "Goles esperados (xG)",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "PASSES_ACCURATE": {
+            "key": "PASSES_ACCURATE",
+            "name": "Pases completados",
+            "raw": "5/5 (100%)",
+            "value": 100,
+            "unit": "percent",
+            "completed": 5,
+            "attempts": 5
+          },
+          "TOUCHES_TOTAL": {
+            "key": "TOUCHES_TOTAL",
+            "name": "Toques",
+            "raw": "7",
+            "value": 7,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "TOUCHES_BOX_OPPOSITE": {
+            "key": "TOUCHES_BOX_OPPOSITE",
+            "name": "Toques en el área rival",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "DRIBBLES_WON": {
+            "key": "DRIBBLES_WON",
+            "name": "Regates exitosos",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "DUELS_TOTAL": {
+            "key": "DUELS_TOTAL",
+            "name": "Duelos",
+            "raw": "3",
+            "value": 3,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          }
+        }
+      },
+      {
+        "externalId": "UaMNSbfd",
+        "name": "Hinojo R.",
+        "position": "Defensa",
+        "photo": "https://static.flashscore.com/res/image/data/Wx7p8zil-jRyB3j7N.png",
+        "team": {
+          "externalId": "QFfPdh1J",
+          "side": "HOME"
+        },
+        "statistics": {
+          "SHOTS_TOTAL": {
+            "key": "SHOTS_TOTAL",
+            "name": "Remates totales",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "EXPECTED_GOALS": {
+            "key": "EXPECTED_GOALS",
+            "name": "Goles esperados (xG)",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "PASSES_ACCURATE": {
+            "key": "PASSES_ACCURATE",
+            "name": "Pases completados",
+            "raw": "35/42 (83%)",
+            "value": 83,
+            "unit": "percent",
+            "completed": 35,
+            "attempts": 42
+          },
+          "TOUCHES_TOTAL": {
+            "key": "TOUCHES_TOTAL",
+            "name": "Toques",
+            "raw": "52",
+            "value": 52,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "TOUCHES_BOX_OPPOSITE": {
+            "key": "TOUCHES_BOX_OPPOSITE",
+            "name": "Toques en el área rival",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "DRIBBLES_WON": {
+            "key": "DRIBBLES_WON",
+            "name": "Regates exitosos",
+            "raw": "0/2 (0%)",
+            "value": 0,
+            "unit": "percent",
+            "completed": 0,
+            "attempts": 2
+          },
+          "DUELS_TOTAL": {
+            "key": "DUELS_TOTAL",
+            "name": "Duelos",
+            "raw": "9",
+            "value": 9,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          }
+        }
+      },
+      {
+        "externalId": "OvykMeki",
+        "name": "González U.",
+        "position": "Centrocampista",
+        "photo": "https://static.flashscore.com/res/image/data/QTy4aqFa-vHy9e688.png",
+        "team": {
+          "externalId": "QFfPdh1J",
+          "side": "HOME"
+        },
+        "statistics": {
+          "SHOTS_TOTAL": {
+            "key": "SHOTS_TOTAL",
+            "name": "Remates totales",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "EXPECTED_GOALS": {
+            "key": "EXPECTED_GOALS",
+            "name": "Goles esperados (xG)",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "PASSES_ACCURATE": {
+            "key": "PASSES_ACCURATE",
+            "name": "Pases completados",
+            "raw": "28/28 (100%)",
+            "value": 100,
+            "unit": "percent",
+            "completed": 28,
+            "attempts": 28
+          },
+          "TOUCHES_TOTAL": {
+            "key": "TOUCHES_TOTAL",
+            "name": "Toques",
+            "raw": "36",
+            "value": 36,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "TOUCHES_BOX_OPPOSITE": {
+            "key": "TOUCHES_BOX_OPPOSITE",
+            "name": "Toques en el área rival",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "DRIBBLES_WON": {
+            "key": "DRIBBLES_WON",
+            "name": "Regates exitosos",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "DUELS_TOTAL": {
+            "key": "DUELS_TOTAL",
+            "name": "Duelos",
+            "raw": "6",
+            "value": 6,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          }
+        }
+      },
+      {
+        "externalId": "E9apS1Bg",
+        "name": "Riedel C.",
+        "position": "Central",
+        "photo": "https://static.flashscore.com/res/image/data/4IqNBxCr-ptyCYse7.png",
+        "team": {
+          "externalId": "QFfPdh1J",
+          "side": "HOME"
+        },
+        "statistics": {
+          "SHOTS_TOTAL": {
+            "key": "SHOTS_TOTAL",
+            "name": "Remates totales",
+            "raw": "1",
+            "value": 1,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "EXPECTED_GOALS": {
+            "key": "EXPECTED_GOALS",
+            "name": "Goles esperados (xG)",
+            "raw": "0.02",
+            "value": 0.02,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "PASSES_ACCURATE": {
+            "key": "PASSES_ACCURATE",
+            "name": "Pases completados",
+            "raw": "22/26 (85%)",
+            "value": 85,
+            "unit": "percent",
+            "completed": 22,
+            "attempts": 26
+          },
+          "TOUCHES_TOTAL": {
+            "key": "TOUCHES_TOTAL",
+            "name": "Toques",
+            "raw": "34",
+            "value": 34,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "TOUCHES_BOX_OPPOSITE": {
+            "key": "TOUCHES_BOX_OPPOSITE",
+            "name": "Toques en el área rival",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "DRIBBLES_WON": {
+            "key": "DRIBBLES_WON",
+            "name": "Regates exitosos",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "DUELS_TOTAL": {
+            "key": "DUELS_TOTAL",
+            "name": "Duelos",
+            "raw": "7",
+            "value": 7,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          }
+        }
+      },
+      {
+        "externalId": "z9FaGS78",
+        "name": "El Hilali O.",
+        "position": "Defensa",
+        "photo": "https://static.flashscore.com/res/image/data/CxjSd5cM-Iy8VLiNg.png",
+        "team": {
+          "externalId": "QFfPdh1J",
+          "side": "HOME"
+        },
+        "statistics": {
+          "SHOTS_TOTAL": {
+            "key": "SHOTS_TOTAL",
+            "name": "Remates totales",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "EXPECTED_GOALS": {
+            "key": "EXPECTED_GOALS",
+            "name": "Goles esperados (xG)",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "PASSES_ACCURATE": {
+            "key": "PASSES_ACCURATE",
+            "name": "Pases completados",
+            "raw": "17/19 (89%)",
+            "value": 89,
+            "unit": "percent",
+            "completed": 17,
+            "attempts": 19
+          },
+          "TOUCHES_TOTAL": {
+            "key": "TOUCHES_TOTAL",
+            "name": "Toques",
+            "raw": "51",
+            "value": 51,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "TOUCHES_BOX_OPPOSITE": {
+            "key": "TOUCHES_BOX_OPPOSITE",
+            "name": "Toques en el área rival",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "DRIBBLES_WON": {
+            "key": "DRIBBLES_WON",
+            "name": "Regates exitosos",
+            "raw": "0/1 (0%)",
+            "value": 0,
+            "unit": "percent",
+            "completed": 0,
+            "attempts": 1
+          },
+          "DUELS_TOTAL": {
+            "key": "DUELS_TOTAL",
+            "name": "Duelos",
+            "raw": "8",
+            "value": 8,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          }
+        }
+      },
+      {
+        "externalId": "8plzNuNt",
+        "name": "Dolan T.",
+        "position": "Extremo",
+        "photo": "https://static.flashscore.com/res/image/data/IyS4htcM-ARn192lr.png",
+        "team": {
+          "externalId": "QFfPdh1J",
+          "side": "HOME"
+        },
+        "statistics": {
+          "SHOTS_TOTAL": {
+            "key": "SHOTS_TOTAL",
+            "name": "Remates totales",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "EXPECTED_GOALS": {
+            "key": "EXPECTED_GOALS",
+            "name": "Goles esperados (xG)",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "PASSES_ACCURATE": {
+            "key": "PASSES_ACCURATE",
+            "name": "Pases completados",
+            "raw": "18/21 (86%)",
+            "value": 86,
+            "unit": "percent",
+            "completed": 18,
+            "attempts": 21
+          },
+          "TOUCHES_TOTAL": {
+            "key": "TOUCHES_TOTAL",
+            "name": "Toques",
+            "raw": "39",
+            "value": 39,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "TOUCHES_BOX_OPPOSITE": {
+            "key": "TOUCHES_BOX_OPPOSITE",
+            "name": "Toques en el área rival",
+            "raw": "1",
+            "value": 1,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "DRIBBLES_WON": {
+            "key": "DRIBBLES_WON",
+            "name": "Regates exitosos",
+            "raw": "0/2 (0%)",
+            "value": 0,
+            "unit": "percent",
+            "completed": 0,
+            "attempts": 2
+          },
+          "DUELS_TOTAL": {
+            "key": "DUELS_TOTAL",
+            "name": "Duelos",
+            "raw": "8",
+            "value": 8,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          }
+        }
+      },
+      {
+        "externalId": "CEVJy6Bc",
+        "name": "Alexander-Arnold T.",
+        "position": "Defensa",
+        "photo": "https://static.flashscore.com/res/image/data/Q1iwjlzB-v7b9ByNi.png",
+        "team": {
+          "externalId": "W8mj7MDD",
+          "side": "AWAY"
+        },
+        "statistics": {
+          "SHOTS_TOTAL": {
+            "key": "SHOTS_TOTAL",
+            "name": "Remates totales",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "EXPECTED_GOALS": {
+            "key": "EXPECTED_GOALS",
+            "name": "Goles esperados (xG)",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "PASSES_ACCURATE": {
+            "key": "PASSES_ACCURATE",
+            "name": "Pases completados",
+            "raw": "7/11 (64%)",
+            "value": 64,
+            "unit": "percent",
+            "completed": 7,
+            "attempts": 11
+          },
+          "TOUCHES_TOTAL": {
+            "key": "TOUCHES_TOTAL",
+            "name": "Toques",
+            "raw": "15",
+            "value": 15,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "TOUCHES_BOX_OPPOSITE": {
+            "key": "TOUCHES_BOX_OPPOSITE",
+            "name": "Toques en el área rival",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "DRIBBLES_WON": {
+            "key": "DRIBBLES_WON",
+            "name": "Regates exitosos",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "DUELS_TOTAL": {
+            "key": "DUELS_TOTAL",
+            "name": "Duelos",
+            "raw": "2",
+            "value": 2,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          }
+        }
+      },
+      {
+        "externalId": "6ekYsPfO",
+        "name": "Camavinga E.",
+        "position": "Centrocampista",
+        "photo": "https://static.flashscore.com/res/image/data/v1u10IyB-KCI7DrYu.png",
+        "team": {
+          "externalId": "W8mj7MDD",
+          "side": "AWAY"
+        },
+        "statistics": {
+          "SHOTS_TOTAL": {
+            "key": "SHOTS_TOTAL",
+            "name": "Remates totales",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "EXPECTED_GOALS": {
+            "key": "EXPECTED_GOALS",
+            "name": "Goles esperados (xG)",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "PASSES_ACCURATE": {
+            "key": "PASSES_ACCURATE",
+            "name": "Pases completados",
+            "raw": "13/13 (100%)",
+            "value": 100,
+            "unit": "percent",
+            "completed": 13,
+            "attempts": 13
+          },
+          "TOUCHES_TOTAL": {
+            "key": "TOUCHES_TOTAL",
+            "name": "Toques",
+            "raw": "15",
+            "value": 15,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "TOUCHES_BOX_OPPOSITE": {
+            "key": "TOUCHES_BOX_OPPOSITE",
+            "name": "Toques en el área rival",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "DRIBBLES_WON": {
+            "key": "DRIBBLES_WON",
+            "name": "Regates exitosos",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "DUELS_TOTAL": {
+            "key": "DUELS_TOTAL",
+            "name": "Duelos",
+            "raw": "2",
+            "value": 2,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          }
+        }
+      },
+      {
+        "externalId": "WURwLTen",
+        "name": "Espí C.",
+        "position": "Delantero",
+        "photo": "https://static.flashscore.com/res/image/data/lnT3IRXg-MLtV8w9k.png",
+        "team": {
+          "externalId": "W8mj7MDD",
+          "side": "AWAY"
+        },
+        "statistics": {
+          "SHOTS_TOTAL": {
+            "key": "SHOTS_TOTAL",
+            "name": "Remates totales",
+            "raw": "1",
+            "value": 1,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "EXPECTED_GOALS": {
+            "key": "EXPECTED_GOALS",
+            "name": "Goles esperados (xG)",
+            "raw": "0.75",
+            "value": 0.75,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "PASSES_ACCURATE": {
+            "key": "PASSES_ACCURATE",
+            "name": "Pases completados",
+            "raw": "2/3 (67%)",
+            "value": 67,
+            "unit": "percent",
+            "completed": 2,
+            "attempts": 3
+          },
+          "TOUCHES_TOTAL": {
+            "key": "TOUCHES_TOTAL",
+            "name": "Toques",
+            "raw": "9",
+            "value": 9,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "TOUCHES_BOX_OPPOSITE": {
+            "key": "TOUCHES_BOX_OPPOSITE",
+            "name": "Toques en el área rival",
+            "raw": "3",
+            "value": 3,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "DRIBBLES_WON": {
+            "key": "DRIBBLES_WON",
+            "name": "Regates exitosos",
+            "raw": "1/1 (100%)",
+            "value": 100,
+            "unit": "percent",
+            "completed": 1,
+            "attempts": 1
+          },
+          "DUELS_TOTAL": {
+            "key": "DUELS_TOTAL",
+            "name": "Duelos",
+            "raw": "2",
+            "value": 2,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          }
+        }
+      },
+      {
+        "externalId": "KSNZwPAG",
+        "name": "Jofre",
+        "position": "Delantero",
+        "photo": "https://static.flashscore.com/res/image/data/2709vTDa-Iy0qNICG.png",
+        "team": {
+          "externalId": "QFfPdh1J",
+          "side": "HOME"
+        },
+        "statistics": {
+          "SHOTS_TOTAL": {
+            "key": "SHOTS_TOTAL",
+            "name": "Remates totales",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "EXPECTED_GOALS": {
+            "key": "EXPECTED_GOALS",
+            "name": "Goles esperados (xG)",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "PASSES_ACCURATE": {
+            "key": "PASSES_ACCURATE",
+            "name": "Pases completados",
+            "raw": "2/4 (50%)",
+            "value": 50,
+            "unit": "percent",
+            "completed": 2,
+            "attempts": 4
+          },
+          "TOUCHES_TOTAL": {
+            "key": "TOUCHES_TOTAL",
+            "name": "Toques",
+            "raw": "6",
+            "value": 6,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          },
+          "TOUCHES_BOX_OPPOSITE": {
+            "key": "TOUCHES_BOX_OPPOSITE",
+            "name": "Toques en el área rival",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "DRIBBLES_WON": {
+            "key": "DRIBBLES_WON",
+            "name": "Regates exitosos",
+            "raw": "-",
+            "value": null,
+            "unit": null,
+            "completed": null,
+            "attempts": null
+          },
+          "DUELS_TOTAL": {
+            "key": "DUELS_TOTAL",
+            "name": "Duelos",
+            "raw": "1",
+            "value": 1,
+            "unit": "number",
+            "completed": null,
+            "attempts": null
+          }
+        }
+      }
+    ],
+    "totalPlayers": 32,
+    "extractedAt": "2026-11-29T22:20:22.286Z"
+  }
+}

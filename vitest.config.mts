@@ -18,6 +18,7 @@ export default defineConfig({
       "src/**/*.test.{ts,tsx}",
       "prisma/**/*.test.mjs",
       "extensions/**/*.test.mjs",
+      "scripts/**/*.test.mjs",
     ],
     setupFiles: ["./src/test/setup.ts"],
     coverage: {

@@ -28,64 +28,70 @@ const getSummaryMessage = (data) => {
     );
   }
   if (data.playerStatistics) {
-    const categories = Object.keys(data.playerStatistics.categories).length;
-    parts.push(
-      `${data.playerStatistics.totalPlayers} jugadores en ${categories} categoría${categories === 1 ? "" : "s"}`,
-    );
+    parts.push(`${data.playerStatistics.totalPlayers} jugadores`);
   }
 
-  return `JSON actualizado: ${parts.join(" · ")}.`;
+  return `JSON generado: ${parts.join(" · ")}.`;
+};
+
+const renderJob = (job) => {
+  const isRunning = ["starting", "running", "downloading"].includes(
+    job?.status,
+  );
+  extractButton.disabled = isRunning;
+  extractButton.textContent = isRunning
+    ? "Capturando…"
+    : "Extraer todo y descargar JSON";
+
+  if (!job || job.status === "idle") return;
+
+  if (job.status === "starting") {
+    setStatus("Preparando la captura automática…");
+  } else if (job.status === "running") {
+    setStatus(
+      `${job.stepLabel} (${job.stepIndex + 1}/${job.totalSteps}). No cambies de vista en esta pestaña.`,
+    );
+  } else if (job.status === "downloading") {
+    setStatus("Las cinco capturas están listas. Generando el JSON…");
+  } else if (job.status === "completed") {
+    setStatus(`Captura completa. ${getSummaryMessage(job.data)}`);
+  } else if (job.status === "error") {
+    setStatus(job.error, true);
+  }
+};
+
+const refreshStatus = async () => {
+  try {
+    const response = await chrome.runtime.sendMessage({
+      type: "STEIK_GET_FLASHSCORE_EXPORT_STATUS",
+    });
+    if (response?.success) renderJob(response.job);
+  } catch (error) {
+    setStatus(error.message, true);
+  }
 };
 
 extractButton.addEventListener("click", async () => {
   extractButton.disabled = true;
-  setStatus("Leyendo la pestaña visible y combinando las capturas…");
+  setStatus("Iniciando la captura automática…");
 
   try {
-    const [tab] = await chrome.tabs.query({
-      active: true,
-      currentWindow: true,
+    const response = await chrome.runtime.sendMessage({
+      type: "STEIK_START_FLASHSCORE_EXPORT",
     });
 
-    if (!tab?.id) {
-      throw new Error("No se encontró la pestaña activa");
-    }
-
-    let response;
-    try {
-      response = await chrome.tabs.sendMessage(tab.id, {
-        type: "STEIK_EXTRACT_FLASHSCORE_STATS",
-      });
-    } catch {
-      throw new Error(
-        "Recarga la pestaña de Flashscore después de instalar la extensión y vuelve a intentarlo",
-      );
-    }
-
     if (!response?.success) {
-      throw new Error(response?.error || "No se encontraron datos del partido");
+      throw new Error(response?.error || "No se pudo iniciar la captura");
     }
 
-    const data = response.data;
-    const json = JSON.stringify(data, null, 2);
-    const blob = new Blob([json], { type: "application/json" });
-    const objectUrl = URL.createObjectURL(blob);
-    const eventId = data.eventId || "partido";
-
-    try {
-      await chrome.downloads.download({
-        url: objectUrl,
-        filename: `flashscore-${eventId}-completo.json`,
-        saveAs: true,
-      });
-    } finally {
-      setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
-    }
-
-    setStatus(getSummaryMessage(data));
+    renderJob(response.job);
+    await refreshStatus();
   } catch (error) {
     setStatus(error.message, true);
-  } finally {
     extractButton.disabled = false;
+    extractButton.textContent = "Extraer todo y descargar JSON";
   }
 });
+
+refreshStatus();
+setInterval(refreshStatus, 500);

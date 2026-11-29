@@ -4,6 +4,7 @@ import {
   deleteMatch,
   getMatchById,
   getMatches,
+  getTeamMatches,
   updateMatch,
 } from "./actions";
 
@@ -15,6 +16,7 @@ const mocks = vi.hoisted(() => ({
   matchUpdate: vi.fn(),
   matchDelete: vi.fn(),
   leagueFindUnique: vi.fn(),
+  teamFindFirst: vi.fn(),
   teamFindMany: vi.fn(),
   transaction: vi.fn(),
 }));
@@ -30,7 +32,10 @@ vi.mock("@/lib/db", () => ({
       delete: mocks.matchDelete,
     },
     league: { findUnique: mocks.leagueFindUnique },
-    team: { findMany: mocks.teamFindMany },
+    team: {
+      findFirst: mocks.teamFindFirst,
+      findMany: mocks.teamFindMany,
+    },
     $transaction: mocks.transaction,
   },
   isPrismaError: (error: unknown) =>
@@ -99,12 +104,70 @@ describe("matches actions", () => {
     });
   });
 
+  it("lists complete matches for a team id or slug", async () => {
+    const team = {
+      id: homeTeamId,
+      name: "Real Madrid",
+      slug: "real-madrid",
+    };
+    mocks.teamFindFirst.mockResolvedValue(team);
+    mocks.transaction.mockResolvedValue([1, [match]]);
+
+    const result = await getTeamMatches(
+      "real-madrid",
+      new URLSearchParams({ limit: "5" }),
+    );
+
+    expect(mocks.teamFindFirst).toHaveBeenCalledWith({
+      where: { OR: [{ id: "real-madrid" }, { slug: "real-madrid" }] },
+    });
+    expect(mocks.matchFindMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { OR: [{ homeTeamId }, { awayTeamId: homeTeamId }] },
+        orderBy: { kickoff: "desc" },
+        take: 5,
+      }),
+    );
+    expect(mocks.matchFindMany.mock.calls[0][0].include).toEqual(
+      expect.objectContaining({
+        statistics: expect.any(Object),
+        players: expect.any(Object),
+        incidents: expect.any(Object),
+      }),
+    );
+    expect(result).toMatchObject({
+      success: true,
+      status: 200,
+      data: { team, data: [match], total: 1, limit: 5 },
+    });
+  });
+
+  it("returns not found when listing matches for an unknown team", async () => {
+    mocks.teamFindFirst.mockResolvedValue(null);
+
+    const result = await getTeamMatches("unknown", new URLSearchParams());
+
+    expect(result).toMatchObject({ success: false, status: 404 });
+    expect(mocks.transaction).not.toHaveBeenCalled();
+  });
+
   it("gets a match with its relations", async () => {
     mocks.matchFindUnique.mockResolvedValue(match);
 
     const result = await getMatchById(match.id);
 
     expect(result).toMatchObject({ success: true, status: 200, data: match });
+    const include = mocks.matchFindUnique.mock.calls[0][0].include;
+    expect(include).toEqual(
+      expect.objectContaining({
+        statistics: expect.any(Object),
+        players: expect.any(Object),
+        incidents: expect.any(Object),
+        markets: expect.any(Object),
+      }),
+    );
+    expect(include.incidents.include.players.include.player).toBe(true);
+    expect(include.statistics.include).toBeUndefined();
   });
 
   it("rejects a match with the same home and away team", async () => {

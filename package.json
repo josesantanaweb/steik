@@ -15,7 +15,8 @@
     "prisma:migrate": "prisma migrate dev",
     "prisma:migrate:deploy": "prisma migrate deploy",
     "prisma:db:push": "prisma db push",
-    "prisma:seed": "prisma db seed"
+    "prisma:seed": "prisma db seed",
+    "flashscore:import": "node scripts/flashscore/cli.mjs"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.8.0",

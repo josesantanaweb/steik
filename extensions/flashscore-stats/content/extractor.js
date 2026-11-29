@@ -151,7 +151,26 @@
     return periods[key] || key.toUpperCase().replace(/-/g, "_");
   };
 
-  function extractTeam(detail, side, pageUrl) {
+  function extractLeague(doc, pageUrl) {
+    const links = [
+      ...doc.querySelectorAll(
+        '[data-testid="wcl-breadcrumbsItem"] a[itemprop="item"]',
+      ),
+    ];
+    const link = links.at(-1);
+    const name = cleanText(link).split(" - ")[0]?.trim();
+    const href = link?.getAttribute("href");
+
+    if (!name || !href) return null;
+
+    return {
+      name,
+      slug: href.match(/\/futbol\/[^/]+\/([^/]+)\/?$/)?.[1] || slugify(name),
+      url: absoluteUrl(href, pageUrl),
+    };
+  }
+
+  function extractTeam(detail, side) {
     const container = detail.querySelector(`.duelParticipant__${side}`);
     const nameElement = container?.querySelector(
       "a.participant__participantName, .participant__participantName",
@@ -165,7 +184,6 @@
       externalId: match?.[2] || null,
       name: cleanText(nameElement),
       slug: match?.[1] || null,
-      url: absoluteUrl(link, pageUrl),
       logo: container?.querySelector("img.participant__image")?.src || null,
     };
   }
@@ -185,9 +203,10 @@
       eventId,
       url: pageUrl,
       extractedAt: new Date().toISOString(),
+      league: extractLeague(doc, pageUrl),
       teams: {
-        home: extractTeam(detail, "home", pageUrl),
-        away: extractTeam(detail, "away", pageUrl),
+        home: extractTeam(detail, "home"),
+        away: extractTeam(detail, "away"),
       },
       score: parseScore(
         cleanText(detail.querySelector(".detailScore__wrapper")),
@@ -553,7 +572,6 @@
     return {
       players,
       totalPlayers: Math.max(previous.totalPlayers, current.totalPlayers),
-      categories: { ...previous.categories, ...current.categories },
       extractedAt: current.extractedAt,
     };
   }
@@ -573,7 +591,6 @@
           playerStatistics: {
             players: capture.players,
             totalPlayers: capture.totalPlayers,
-            categories: { [capture.category]: capture.extractedAt },
             extractedAt: capture.extractedAt,
           },
         },
@@ -609,6 +626,7 @@
       eventId: data.eventId,
       extractedAt: data.extractedAt,
       schemaVersion: data.schemaVersion,
+      league: data.league,
       score: data.score,
       source: data.source,
       startTime: data.startTime,
@@ -660,7 +678,6 @@
           ),
         })),
         totalPlayers: data.playerStatistics.totalPlayers,
-        categories: data.playerStatistics.categories,
         extractedAt: data.playerStatistics.extractedAt,
       };
     }
@@ -684,6 +701,7 @@
     return cleanMatchData({
       ...cleanPrevious,
       ...cleanCurrent,
+      league: cleanCurrent.league || cleanPrevious.league,
       summary: cleanCurrent.summary || cleanPrevious.summary,
       statistics: {
         ...cleanPrevious.statistics,
