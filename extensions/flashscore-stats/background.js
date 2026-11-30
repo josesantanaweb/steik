@@ -16,6 +16,13 @@
   const CAPTURE_STEPS = [
     { id: "summary", label: "Resumen", path: "" },
     {
+      id: "lineups",
+      label: "Alineaciones",
+      path: "resumen/alineaciones/",
+      optional: true,
+      timeoutMs: 5000,
+    },
+    {
       id: "general",
       label: "Estadísticas del partido",
       path: "resumen/estadisticas/general/",
@@ -60,7 +67,11 @@
       return { ...step, url: stepUrl.href };
     });
 
-    return { eventId, originalUrl: url.href, steps };
+    const oddsUrl = new URL(url.origin);
+    oddsUrl.pathname = `${matchBase}/cuotas/cuotas-1x2/tiempo-regular/`;
+    oddsUrl.searchParams.set("mid", eventId);
+
+    return { eventId, originalUrl: url.href, oddsUrl: oddsUrl.href, steps };
   }
 
   function waitForTabNavigation(
@@ -141,10 +152,17 @@
         const response = await chromeApi.tabs.sendMessage(job.tabId, {
           type: "STEIK_EXTRACT_FLASHSCORE_STATS",
           waitForData: true,
-          timeoutMs: EXTRACTION_TIMEOUT_MS,
+          timeoutMs: step.timeoutMs || EXTRACTION_TIMEOUT_MS,
         });
 
         if (!response?.success) {
+          if (step.optional) {
+            job.warnings = [
+              ...(job.warnings || []),
+              response?.error || `No se pudieron extraer ${step.label}`,
+            ];
+            continue;
+          }
           throw new Error(
             response?.error || `No se pudieron extraer ${step.label}`,
           );

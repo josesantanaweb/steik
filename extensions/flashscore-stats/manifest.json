@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Steik - Estadísticas de Flashscore",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "description": "Recorre automáticamente el partido y descarga sus estadísticas en un único JSON.",
   "permissions": ["downloads", "storage", "tabs"],
   "host_permissions": [

@@ -16,7 +16,8 @@
     "prisma:migrate:deploy": "prisma migrate deploy",
     "prisma:db:push": "prisma db push",
     "prisma:seed": "prisma db seed",
-    "flashscore:import": "node scripts/flashscore/cli.mjs"
+    "flashscore:import": "node scripts/flashscore/cli.mjs",
+    "flashscore:scrape": "node scripts/flashscore/scrape-cli.mjs"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.8.0",
@@ -55,6 +56,7 @@
     "prettier": "^3.8.4",
     "prettier-plugin-tailwindcss": "^0.8.0",
     "prisma": "^7.8.0",
+    "puppeteer-core": "^25.19.0",
     "sharp": "^0.35.4",
     "tailwindcss": "^4",
     "typescript": "^5",

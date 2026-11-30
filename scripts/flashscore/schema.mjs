@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { SUPPORTED_FLASHSCORE_SCHEMA_VERSION } from "./constants.mjs";
+import { COMPATIBLE_FLASHSCORE_SCHEMA_VERSIONS } from "./constants.mjs";
 
 const requiredText = z.string().trim().min(1);
 const nullableText = z.string().trim().min(1).nullable();
@@ -61,6 +61,66 @@ const playerSchema = z.object({
   statistics: z.record(metricSchema),
 });
 
+const lineupSchema = z.object({
+  side: z.enum(["HOME", "AWAY"]),
+  formation: nullableText,
+  players: z.array(
+    z.object({
+      externalId: requiredText,
+      name: requiredText,
+      role: z.enum(["STARTER", "SUBSTITUTE", "ABSENT"]),
+      shirtNumber: nullableCount,
+      isCaptain: z.boolean(),
+      isGoalkeeper: z.boolean(),
+      lineupOrder: z.number().int().nonnegative(),
+      absenceReason: z
+        .enum(["INJURY", "SUSPENSION", "ILLNESS", "OTHER", "UNKNOWN"])
+        .nullable(),
+      absenceDetail: nullableText,
+    }),
+  ),
+});
+
+const oddsMarketSchema = z.object({
+  key: requiredText,
+  type: z.enum([
+    "FULL_TIME_RESULT",
+    "DOUBLE_CHANCE",
+    "TOTAL_GOALS",
+    "ASIAN_HANDICAP",
+    "BOTH_TEAMS_SCORE",
+    "EUROPEAN_HANDICAP",
+    "DRAW_NO_BET",
+    "CORRECT_SCORE",
+    "HALF_TIME_FULL_TIME",
+    "ODD_EVEN",
+  ]),
+  name: requiredText,
+  period: z.enum(["FULL_TIME", "FIRST_HALF", "SECOND_HALF"]),
+  line: nullableText,
+  eventStatus: requiredText,
+  capturedAt: isoDate,
+  options: z.array(
+    z.object({
+      code: requiredText,
+      label: requiredText,
+      sortOrder: z.number().int().nonnegative(),
+    }),
+  ),
+  quotes: z.array(
+    z.object({
+      bookmaker: z.object({
+        externalId: requiredText,
+        name: requiredText,
+        logo: nullableUrl,
+      }),
+      optionCode: requiredText,
+      odds: z.number().finite().positive(),
+      status: z.enum(["ACTIVE", "WITHDRAWN"]),
+    }),
+  ),
+});
+
 const matchInfoSchema = z.object({
   referee: z.object({ name: nullableText, country: nullableText }).nullable(),
   venue: z.object({ name: nullableText, city: nullableText }).nullable(),
@@ -85,7 +145,13 @@ const incidentSchema = z.object({
 export const FlashscoreMatchSchema = z
   .object({
     source: z.literal("flashscore"),
-    schemaVersion: z.literal(SUPPORTED_FLASHSCORE_SCHEMA_VERSION),
+    schemaVersion: z
+      .number()
+      .int()
+      .refine(
+        (version) => COMPATIBLE_FLASHSCORE_SCHEMA_VERSIONS.includes(version),
+        "La versión del JSON de Flashscore no es compatible",
+      ),
     eventId: requiredText,
     url: z.string().url(),
     extractedAt: isoDate,
@@ -96,6 +162,7 @@ export const FlashscoreMatchSchema = z
     teams: z.object({ home: teamSchema, away: teamSchema }),
     score: scoreSchema,
     status: requiredText,
+    round: nullableText.optional(),
     startTime: z.object({ raw: requiredText, local: requiredText }),
     summary: z
       .object({
@@ -108,6 +175,14 @@ export const FlashscoreMatchSchema = z
       })
       .optional(),
     statistics: z.record(matchPeriodSchema).optional(),
+    oddsMarkets: z.array(oddsMarketSchema).optional(),
+    lineups: z
+      .object({
+        extractedAt: isoDate,
+        home: lineupSchema.nullable(),
+        away: lineupSchema.nullable(),
+      })
+      .optional(),
     playerStatistics: z
       .object({
         players: z.array(playerSchema),
@@ -148,6 +223,44 @@ export const FlashscoreMatchSchema = z
         });
       }
     }
+
+    const marketKeys = new Set();
+    data.oddsMarkets?.forEach((market, marketIndex) => {
+      if (marketKeys.has(market.key)) {
+        context.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["oddsMarkets", marketIndex, "key"],
+          message: "El mercado aparece más de una vez",
+        });
+      }
+      marketKeys.add(market.key);
+      const optionCodes = new Set(market.options.map((option) => option.code));
+      const quoteKeys = new Set();
+      market.quotes.forEach((quote, quoteIndex) => {
+        if (!optionCodes.has(quote.optionCode)) {
+          context.addIssue({
+            code: z.ZodIssueCode.custom,
+            path: [
+              "oddsMarkets",
+              marketIndex,
+              "quotes",
+              quoteIndex,
+              "optionCode",
+            ],
+            message: "La cuota pertenece a una opción que no existe",
+          });
+        }
+        const quoteKey = `${quote.bookmaker.externalId}:${quote.optionCode}`;
+        if (quoteKeys.has(quoteKey)) {
+          context.addIssue({
+            code: z.ZodIssueCode.custom,
+            path: ["oddsMarkets", marketIndex, "quotes", quoteIndex],
+            message: "La casa y la opción aparecen más de una vez",
+          });
+        }
+        quoteKeys.add(quoteKey);
+      });
+    });
 
     const players = data.playerStatistics?.players;
     if (!players || !data.playerStatistics) return;

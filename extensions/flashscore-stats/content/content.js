@@ -1,36 +1,12 @@
-const validateCapture = ({ captureType, data }) => {
-  if (captureType === "STATISTICS") {
-    const period = Object.values(data.statistics)[0];
-    const totalStatistics =
-      period?.sections.reduce(
-        (total, section) => total + section.statistics.length,
-        0,
-      ) || 0;
-    if (totalStatistics === 0) {
-      return "No encontré estadísticas. Abre la pestaña Estadísticas y espera a que cargue la tabla.";
-    }
-  }
-
-  if (captureType === "PLAYERS" && data.playerStatistics.totalPlayers === 0) {
-    return "No encontré jugadores. Abre Estadísticas de jugador y espera a que cargue la tabla.";
-  }
-
-  if (
-    captureType === "SUMMARY" &&
-    (!data.teams.home.name || !data.teams.away.name)
-  ) {
-    return "No encontré el resumen del partido. Recarga la página y vuelve a intentarlo.";
-  }
-
-  return null;
-};
-
 const captureAndStore = async () => {
   const capture = globalThis.SteikFlashscoreExtractor.extractMatchPage(
     document,
     window.location.href,
   );
-  const validationError = validateCapture(capture);
+  const validationError = globalThis.SteikFlashscoreExtractor.validateCapture(
+    capture,
+    document,
+  );
 
   if (validationError) {
     return { validationError };

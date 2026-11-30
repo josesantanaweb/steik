@@ -39,6 +39,14 @@ const matchDetailsInclude = {
     include: {
       market: true,
       options: { orderBy: { sortOrder: "asc" } },
+      oddsSnapshot: {
+        include: {
+          quotes: {
+            include: { bookmaker: true },
+            orderBy: [{ bookmaker: { name: "asc" } }, { optionId: "asc" }],
+          },
+        },
+      },
     },
   },
 } satisfies Prisma.MatchInclude;

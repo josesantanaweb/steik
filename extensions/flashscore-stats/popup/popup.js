@@ -30,6 +30,13 @@ const getSummaryMessage = (data) => {
   if (data.playerStatistics) {
     parts.push(`${data.playerStatistics.totalPlayers} jugadores`);
   }
+  if (data.lineups) {
+    const lineupPlayers = [data.lineups.home, data.lineups.away].reduce(
+      (total, lineup) => total + (lineup?.players.length || 0),
+      0,
+    );
+    parts.push(`alineaciones con ${lineupPlayers} registros`);
+  }
 
   return `JSON generado: ${parts.join(" · ")}.`;
 };
@@ -52,7 +59,7 @@ const renderJob = (job) => {
       `${job.stepLabel} (${job.stepIndex + 1}/${job.totalSteps}). No cambies de vista en esta pestaña.`,
     );
   } else if (job.status === "downloading") {
-    setStatus("Las cinco capturas están listas. Generando el JSON…");
+    setStatus("Las capturas obligatorias están listas. Generando el JSON…");
   } else if (job.status === "completed") {
     setStatus(`Captura completa. ${getSummaryMessage(job.data)}`);
   } else if (job.status === "error") {

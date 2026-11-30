@@ -17,6 +17,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 | `pnpm prisma:db:push` | Sync Prisma schema → PostgreSQL (no migrations) |
 | `pnpm prisma:migrate` | Create/apply a migration in development |
 | `pnpm flashscore:import -- <json>` | Import a Flashscore match JSON; league and season are inferred, timezone defaults to America/Caracas |
+| `pnpm flashscore:scrape -- <urls.json>` | Scrape a batch of Flashscore match URLs with Chrome; add `--import` to persist each match |
 
 ---
 

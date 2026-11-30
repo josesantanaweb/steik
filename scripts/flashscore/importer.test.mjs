@@ -75,6 +75,46 @@ function createDbMock() {
     matchPlayerStatistic: {
       createMany: vi.fn(({ data }) => Promise.resolve({ count: data.length })),
     },
+    market: {
+      upsert: vi.fn(({ where }) =>
+        Promise.resolve({ id: `market-${where.type}` }),
+      ),
+    },
+    matchMarket: {
+      deleteMany: vi.fn().mockResolvedValue({ count: 1 }),
+      create: vi.fn(({ data }) =>
+        Promise.resolve({ id: `match-market-${data.key}` }),
+      ),
+    },
+    matchMarketOption: {
+      create: vi.fn(({ data }) =>
+        Promise.resolve({ id: `option-${data.code}` }),
+      ),
+    },
+    matchOddsSnapshot: {
+      create: vi.fn(({ data }) =>
+        Promise.resolve({ id: `snapshot-${data.matchMarketId}` }),
+      ),
+    },
+    matchOddsQuote: {
+      createMany: vi.fn(({ data }) => Promise.resolve({ count: data.length })),
+    },
+    bookmaker: {
+      upsert: vi.fn(({ where }) =>
+        Promise.resolve({ id: `bookmaker-${where.externalId}` }),
+      ),
+    },
+    matchLineup: {
+      upsert: vi.fn(({ where }) =>
+        Promise.resolve({
+          id: `lineup-${where.matchId_teamId.teamId}`,
+        }),
+      ),
+    },
+    matchLineupPlayer: {
+      deleteMany: vi.fn().mockResolvedValue({ count: 1 }),
+      createMany: vi.fn(({ data }) => Promise.resolve({ count: data.length })),
+    },
     player: {
       upsert: vi.fn(({ where }) =>
         Promise.resolve({ id: `player-${where.externalId}` }),
@@ -91,12 +131,10 @@ function createDbMock() {
 describe("importFlashscoreMatch", () => {
   it("imports match metadata, team statistics and players", async () => {
     const { db, transaction } = createDbMock();
+    const payload = createFlashscorePayload();
+    payload.round = "Jornada 99";
 
-    const result = await importFlashscoreMatch(
-      db,
-      createFlashscorePayload(),
-      options,
-    );
+    const result = await importFlashscoreMatch(db, payload, options);
 
     expect(result).toEqual({
       matchId: "match-id",
@@ -106,6 +144,11 @@ describe("importFlashscoreMatch", () => {
       teamStatistics: 2,
       players: 1,
       statistics: 2,
+      lineups: 0,
+      lineupPlayers: 0,
+      oddsMarkets: 0,
+      oddsQuotes: 0,
+      bookmakers: 0,
       incidents: 2,
       incidentPlayers: 4,
     });
@@ -116,6 +159,7 @@ describe("importFlashscoreMatch", () => {
           kickoff: new Date("2025-11-26T20:00:00.000Z"),
           status: "FINISHED",
           season: "2025-2026",
+          round: "Jornada 5",
           homeHalfTimeScore: 0,
           awayHalfTimeScore: 1,
           refereeName: "Árbitro Principal",
@@ -156,10 +200,12 @@ describe("importFlashscoreMatch", () => {
     );
   });
 
-  it("uses the JSON league, automatic season and Caracas time zone", async () => {
+  it("uses the JSON league, round, automatic season and Caracas time zone", async () => {
     const { db, transaction } = createDbMock();
+    const payload = createFlashscorePayload();
+    payload.round = "Jornada 7";
 
-    await importFlashscoreMatch(db, createFlashscorePayload());
+    await importFlashscoreMatch(db, payload);
 
     expect(transaction.league.findFirst).toHaveBeenCalledWith({
       where: {
@@ -173,6 +219,7 @@ describe("importFlashscoreMatch", () => {
     expect(transaction.match.upsert.mock.calls[0][0].create).toEqual(
       expect.objectContaining({
         season: "2025-2026",
+        round: "Jornada 7",
         kickoff: new Date("2025-11-27T01:00:00.000Z"),
       }),
     );
@@ -241,6 +288,134 @@ describe("importFlashscoreMatch", () => {
     }
   });
 
+  it("imports final odds for every bookmaker and option", async () => {
+    const { db, transaction } = createDbMock();
+    const payload = createFlashscorePayload();
+    payload.schemaVersion = 4;
+    payload.oddsMarkets = [
+      {
+        key: "FULL_TIME_RESULT:FULL_TIME:main",
+        type: "FULL_TIME_RESULT",
+        name: "1X2",
+        period: "FULL_TIME",
+        line: null,
+        eventStatus: "FINISHED",
+        capturedAt: "2025-11-27T09:20:00.000Z",
+        options: [
+          { code: "HOME", label: "1", sortOrder: 0 },
+          { code: "AWAY", label: "2", sortOrder: 1 },
+        ],
+        quotes: [
+          {
+            bookmaker: {
+              externalId: "749",
+              name: "Casa",
+              logo: "https://static.flashscore.com/749.png",
+            },
+            optionCode: "HOME",
+            odds: 7,
+            status: "ACTIVE",
+          },
+          {
+            bookmaker: {
+              externalId: "749",
+              name: "Casa",
+              logo: "https://static.flashscore.com/749.png",
+            },
+            optionCode: "AWAY",
+            odds: 1.41,
+            status: "WITHDRAWN",
+          },
+        ],
+      },
+    ];
+
+    const result = await importFlashscoreMatch(db, payload, options);
+
+    expect(result).toMatchObject({
+      oddsMarkets: 1,
+      oddsQuotes: 2,
+      bookmakers: 1,
+    });
+    expect(transaction.matchMarket.deleteMany).toHaveBeenCalledWith({
+      where: { matchId: "match-id" },
+    });
+    expect(transaction.matchMarket.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({ status: "CLOSED", line: null }),
+    });
+    expect(transaction.matchOddsQuote.createMany).toHaveBeenCalledWith({
+      data: [
+        expect.objectContaining({
+          bookmakerId: "bookmaker-749",
+          optionId: "option-HOME",
+          odds: 7,
+          status: "ACTIVE",
+        }),
+        expect.objectContaining({
+          optionId: "option-AWAY",
+          odds: 1.41,
+          status: "WITHDRAWN",
+        }),
+      ],
+    });
+  });
+
+  it("imports lineups without deleting player participation", async () => {
+    const { db, transaction } = createDbMock();
+    const payload = createFlashscorePayload();
+    payload.schemaVersion = 3;
+    payload.lineups = {
+      extractedAt: "2025-11-27T09:15:00.000Z",
+      home: {
+        side: "HOME",
+        formation: "4-3-3",
+        players: [
+          {
+            externalId: "lineup-player-1",
+            name: "Jugador Ausente",
+            role: "ABSENT",
+            shirtNumber: null,
+            isCaptain: false,
+            isGoalkeeper: false,
+            lineupOrder: 0,
+            absenceReason: "SUSPENSION",
+            absenceDetail: "Tarjeta roja",
+          },
+        ],
+      },
+      away: null,
+    };
+
+    const result = await importFlashscoreMatch(db, payload, options);
+
+    expect(result).toMatchObject({ lineups: 1, lineupPlayers: 1 });
+    expect(transaction.matchLineup.upsert).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: {
+          matchId_teamId: { matchId: "match-id", teamId: "home-team-id" },
+        },
+      }),
+    );
+    expect(transaction.matchLineupPlayer.createMany).toHaveBeenCalledWith({
+      data: [
+        expect.objectContaining({
+          playerId: "player-lineup-player-1",
+          absenceReason: "SUSPENSION",
+          absenceDetail: "Tarjeta roja",
+        }),
+      ],
+    });
+    expect(
+      transaction.player.upsert.mock.calls.find(
+        ([call]) => call.where.externalId === "lineup-player-1",
+      )[0].update,
+    ).toEqual({});
+    expect(transaction.matchPlayer.deleteMany).toHaveBeenCalledTimes(1);
+    expect(transaction.matchPlayerStatistic.createMany).toHaveBeenCalledTimes(
+      1,
+    );
+  });
+
   it("replaces imported scopes when the same JSON is imported again", async () => {
     const { db, transaction } = createDbMock();
     const payload = createFlashscorePayload();
@@ -270,6 +445,9 @@ describe("importFlashscoreMatch", () => {
     expect(transaction.matchStatistic.deleteMany).not.toHaveBeenCalled();
     expect(transaction.matchPlayer.deleteMany).not.toHaveBeenCalled();
     expect(transaction.matchIncident.deleteMany).not.toHaveBeenCalled();
+    expect(transaction.matchLineup.upsert).not.toHaveBeenCalled();
+    expect(transaction.matchLineupPlayer.deleteMany).not.toHaveBeenCalled();
+    expect(transaction.matchMarket.deleteMany).not.toHaveBeenCalled();
     expect(transaction.match.upsert.mock.calls[0][0].update).not.toHaveProperty(
       "refereeName",
     );

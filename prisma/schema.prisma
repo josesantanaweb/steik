@@ -38,6 +38,20 @@ enum MatchIncidentPlayerRole {
   OUT
 }
 
+enum LineupPlayerRole {
+  STARTER
+  SUBSTITUTE
+  ABSENT
+}
+
+enum AbsenceReason {
+  INJURY
+  SUSPENSION
+  ILLNESS
+  OTHER
+  UNKNOWN
+}
+
 enum MarketType {
   FULL_TIME_RESULT
   DOUBLE_CHANCE
@@ -45,6 +59,13 @@ enum MarketType {
   TOTAL_GOALS
   HOME_TEAM_TOTAL_GOALS
   AWAY_TEAM_TOTAL_GOALS
+  ASIAN_HANDICAP
+  BOTH_TEAMS_SCORE
+  EUROPEAN_HANDICAP
+  DRAW_NO_BET
+  CORRECT_SCORE
+  HALF_TIME_FULL_TIME
+  ODD_EVEN
 }
 
 enum MarketPeriod {
@@ -59,6 +80,11 @@ enum MarketStatus {
   CLOSED
   SETTLED
   CANCELLED
+}
+
+enum OddsQuoteStatus {
+  ACTIVE
+  WITHDRAWN
 }
 
 model League {
@@ -89,6 +115,7 @@ model Team {
   matchPlayers    MatchPlayer[]
   matchStatistics MatchStatistic[]
   incidents       MatchIncident[]
+  lineups         MatchLineup[]
   favoritedBy     UserFavoriteTeam[]
   createdAt       DateTime           @default(now())
   updatedAt       DateTime           @updatedAt
@@ -121,6 +148,7 @@ model Match {
   players           MatchPlayer[]
   statistics        MatchStatistic[]
   incidents         MatchIncident[]
+  lineups           MatchLineup[]
   createdAt         DateTime         @default(now())
   updatedAt         DateTime         @updatedAt
 
@@ -132,13 +160,14 @@ model Match {
 }
 
 model Player {
-  id           String                @id @default(uuid())
-  externalId   String                @unique
-  name         String
-  matchPlayers MatchPlayer[]
-  incidents    MatchIncidentPlayer[]
-  createdAt    DateTime              @default(now())
-  updatedAt    DateTime              @updatedAt
+  id            String                @id @default(uuid())
+  externalId    String                @unique
+  name          String
+  matchPlayers  MatchPlayer[]
+  lineupEntries MatchLineupPlayer[]
+  incidents     MatchIncidentPlayer[]
+  createdAt     DateTime              @default(now())
+  updatedAt     DateTime              @updatedAt
 }
 
 model MatchPlayer {
@@ -159,6 +188,43 @@ model MatchPlayer {
   @@unique([matchId, playerId])
   @@index([playerId])
   @@index([teamId])
+}
+
+model MatchLineup {
+  id          String              @id @default(uuid())
+  matchId     String
+  teamId      String
+  side        MatchTeamSide
+  formation   String?
+  extractedAt DateTime
+  match       Match               @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  team        Team                @relation(fields: [teamId], references: [id], onDelete: Restrict)
+  players     MatchLineupPlayer[]
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+
+  @@unique([matchId, teamId])
+  @@index([teamId])
+}
+
+model MatchLineupPlayer {
+  id            String           @id @default(uuid())
+  lineupId      String
+  playerId      String
+  role          LineupPlayerRole
+  shirtNumber   Int?
+  isCaptain     Boolean          @default(false)
+  isGoalkeeper  Boolean          @default(false)
+  lineupOrder   Int
+  absenceReason AbsenceReason?
+  absenceDetail String?
+  lineup        MatchLineup      @relation(fields: [lineupId], references: [id], onDelete: Cascade)
+  player        Player           @relation(fields: [playerId], references: [id], onDelete: Restrict)
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  @@unique([lineupId, playerId])
+  @@index([playerId])
 }
 
 model MatchPlayerStatistic {
@@ -230,6 +296,16 @@ model MatchStatistic {
   @@index([teamId, key])
 }
 
+model Bookmaker {
+  id         String           @id @default(uuid())
+  externalId String           @unique
+  name       String
+  logo       String?
+  quotes     MatchOddsQuote[]
+  createdAt  DateTime         @default(now())
+  updatedAt  DateTime         @updatedAt
+}
+
 model Market {
   id           String        @id @default(uuid())
   type         MarketType    @unique
@@ -238,36 +314,66 @@ model Market {
 }
 
 model MatchMarket {
-  id        String              @id @default(uuid())
-  key       String
-  line      Decimal?            @db.Decimal(5, 2)
-  period    MarketPeriod        @default(FULL_TIME)
-  status    MarketStatus        @default(OPEN)
-  matchId   String
-  marketId  String
-  match     Match               @relation(fields: [matchId], references: [id], onDelete: Cascade)
-  market    Market              @relation(fields: [marketId], references: [id], onDelete: Restrict)
-  options   MatchMarketOption[]
-  createdAt DateTime            @default(now())
-  updatedAt DateTime            @updatedAt
+  id           String              @id @default(uuid())
+  key          String
+  line         String?
+  period       MarketPeriod        @default(FULL_TIME)
+  status       MarketStatus        @default(OPEN)
+  matchId      String
+  marketId     String
+  match        Match               @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  market       Market              @relation(fields: [marketId], references: [id], onDelete: Restrict)
+  options      MatchMarketOption[]
+  oddsSnapshot MatchOddsSnapshot?
+  createdAt    DateTime            @default(now())
+  updatedAt    DateTime            @updatedAt
 
   @@unique([matchId, key])
   @@index([marketId])
 }
 
 model MatchMarketOption {
-  id            String      @id @default(uuid())
+  id            String           @id @default(uuid())
   code          String
   label         String
-  odds          Decimal     @db.Decimal(6, 2)
-  sortOrder     Int         @default(0)
-  isActive      Boolean     @default(true)
+  sortOrder     Int              @default(0)
+  isActive      Boolean          @default(true)
   matchMarketId String
-  matchMarket   MatchMarket @relation(fields: [matchMarketId], references: [id], onDelete: Cascade)
-  createdAt     DateTime    @default(now())
-  updatedAt     DateTime    @updatedAt
+  matchMarket   MatchMarket      @relation(fields: [matchMarketId], references: [id], onDelete: Cascade)
+  quotes        MatchOddsQuote[]
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
 
   @@unique([matchMarketId, code])
+}
+
+model MatchOddsSnapshot {
+  id            String           @id @default(uuid())
+  matchMarketId String           @unique
+  capturedAt    DateTime
+  eventStatus   String
+  matchMarket   MatchMarket      @relation(fields: [matchMarketId], references: [id], onDelete: Cascade)
+  quotes        MatchOddsQuote[]
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+}
+
+model MatchOddsQuote {
+  id          String            @id @default(uuid())
+  snapshotId  String
+  bookmakerId String
+  optionId    String
+  odds        Decimal           @db.Decimal(8, 2)
+  status      OddsQuoteStatus
+  snapshot    MatchOddsSnapshot @relation(fields: [snapshotId], references: [id], onDelete: Cascade)
+  bookmaker   Bookmaker         @relation(fields: [bookmakerId], references: [id], onDelete: Restrict)
+  option      MatchMarketOption @relation(fields: [optionId], references: [id], onDelete: Cascade)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  @@unique([snapshotId, bookmakerId, optionId])
+  @@index([bookmakerId])
+  @@index([optionId])
 }
 
 model TeamStatistics {

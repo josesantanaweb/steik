@@ -60,6 +60,7 @@ function normalizeOptions(options, data) {
     timeZone: options.timeZone?.trim() || DEFAULT_TIME_ZONE,
     season:
       options.season?.trim() || getSeasonFromLocalDate(data.startTime.local),
+    round: options.round?.trim() || data.round || undefined,
   };
 }
 
@@ -248,6 +249,64 @@ async function importTeamStatistics(db, matchId, periods, teams) {
   return count;
 }
 
+async function importLineups(db, matchId, lineups, teams) {
+  let lineupCount = 0;
+  let playerCount = 0;
+
+  for (const side of ["HOME", "AWAY"]) {
+    const source = lineups[side.toLowerCase()];
+    if (!source) continue;
+    if (source.side !== side) {
+      throw new Error(`La alineación ${side} tiene un side inconsistente`);
+    }
+
+    const lineup = await db.matchLineup.upsert({
+      where: { matchId_teamId: { matchId, teamId: teams[side].id } },
+      create: {
+        matchId,
+        teamId: teams[side].id,
+        side,
+        formation: source.formation,
+        extractedAt: lineups.extractedAt,
+      },
+      update: {
+        side,
+        formation: source.formation,
+        extractedAt: lineups.extractedAt,
+      },
+    });
+    await db.matchLineupPlayer.deleteMany({ where: { lineupId: lineup.id } });
+
+    const rows = [];
+    for (const player of source.players) {
+      const savedPlayer = await db.player.upsert({
+        where: { externalId: player.externalId },
+        create: { externalId: player.externalId, name: player.name },
+        update: {},
+      });
+      rows.push({
+        lineupId: lineup.id,
+        playerId: savedPlayer.id,
+        role: player.role,
+        shirtNumber: player.shirtNumber,
+        isCaptain: player.isCaptain,
+        isGoalkeeper: player.isGoalkeeper,
+        lineupOrder: player.lineupOrder,
+        absenceReason: player.absenceReason,
+        absenceDetail: player.absenceDetail,
+      });
+    }
+
+    if (rows.length > 0) {
+      await db.matchLineupPlayer.createMany({ data: rows });
+    }
+    lineupCount += 1;
+    playerCount += rows.length;
+  }
+
+  return { lineups: lineupCount, lineupPlayers: playerCount };
+}
+
 async function importPlayers(db, matchId, playerStatistics) {
   await db.matchPlayer.deleteMany({ where: { matchId } });
 
@@ -298,6 +357,84 @@ async function importPlayers(db, matchId, playerStatistics) {
   return {
     players: playerStatistics.players.length,
     statistics: statisticRows.length,
+  };
+}
+
+async function importOddsMarkets(db, matchId, markets) {
+  await db.matchMarket.deleteMany({ where: { matchId } });
+  const bookmakers = new Map();
+  let quoteCount = 0;
+
+  for (const source of markets) {
+    const market = await db.market.upsert({
+      where: { type: source.type },
+      create: { type: source.type, name: source.name },
+      update: { name: source.name },
+    });
+    const matchMarket = await db.matchMarket.create({
+      data: {
+        key: source.key,
+        line: source.line,
+        period: source.period,
+        status: source.eventStatus === "FINISHED" ? "CLOSED" : "OPEN",
+        matchId,
+        marketId: market.id,
+      },
+    });
+    const snapshot = await db.matchOddsSnapshot.create({
+      data: {
+        matchMarketId: matchMarket.id,
+        capturedAt: source.capturedAt,
+        eventStatus: source.eventStatus,
+      },
+    });
+    const options = new Map();
+
+    for (const option of source.options) {
+      const savedOption = await db.matchMarketOption.create({
+        data: {
+          code: option.code,
+          label: option.label,
+          sortOrder: option.sortOrder,
+          matchMarketId: matchMarket.id,
+        },
+      });
+      options.set(option.code, savedOption.id);
+    }
+
+    const rows = [];
+    for (const quote of source.quotes) {
+      let bookmaker = bookmakers.get(quote.bookmaker.externalId);
+      if (!bookmaker) {
+        bookmaker = await db.bookmaker.upsert({
+          where: { externalId: quote.bookmaker.externalId },
+          create: quote.bookmaker,
+          update: {
+            name: quote.bookmaker.name,
+            logo: quote.bookmaker.logo,
+          },
+        });
+        bookmakers.set(quote.bookmaker.externalId, bookmaker);
+      }
+      rows.push({
+        snapshotId: snapshot.id,
+        bookmakerId: bookmaker.id,
+        optionId: options.get(quote.optionCode),
+        odds: quote.odds,
+        status: quote.status,
+      });
+    }
+
+    if (rows.length > 0) {
+      await db.matchOddsQuote.createMany({ data: rows });
+      quoteCount += rows.length;
+    }
+  }
+
+  return {
+    oddsMarkets: markets.length,
+    oddsQuotes: quoteCount,
+    bookmakers: bookmakers.size,
   };
 }
 
@@ -370,6 +507,12 @@ export async function importFlashscoreMatch(db, input, options = {}) {
       const players = enrichedPlayers
         ? await importPlayers(transaction, match.id, enrichedPlayers)
         : { players: 0, statistics: 0 };
+      const lineupResult = data.lineups
+        ? await importLineups(transaction, match.id, data.lineups, teams)
+        : { lineups: 0, lineupPlayers: 0 };
+      const oddsResult = data.oddsMarkets
+        ? await importOddsMarkets(transaction, match.id, data.oddsMarkets)
+        : { oddsMarkets: 0, oddsQuotes: 0, bookmakers: 0 };
       const incidentResult = data.summary
         ? await importIncidents(
             transaction,
@@ -386,6 +529,8 @@ export async function importFlashscoreMatch(db, input, options = {}) {
         awayTeam: awayTeam.name,
         teamStatistics,
         ...players,
+        ...lineupResult,
+        ...oddsResult,
         ...incidentResult,
       };
     },

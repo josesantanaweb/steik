@@ -20,19 +20,20 @@ duplicar períodos, jugadores ni métricas.
 ### Uso
 
 1. Abrir cualquier vista del partido y pulsar **Extraer todo y descargar JSON**.
-2. La extensión recorre automáticamente `Resumen`, los períodos `general`,
-   `1er-tiempo` y `2do-tiempo` de `Estadísticas`, y la categoría `principales`
-   de `Estadísticas de jugador`.
-3. El proceso espera a que cada tabla termine de cargar, combina las cinco
-   capturas y muestra su progreso. No hay que cambiar las pestañas manualmente.
-4. Al completar las cinco capturas descarga una sola vez
+2. La extensión recorre automáticamente `Resumen`, `Alineaciones`, los períodos
+   `general`, `1er-tiempo` y `2do-tiempo` de `Estadísticas`, y la categoría
+   `principales` de `Estadísticas de jugador`.
+3. El proceso espera a que cada tabla termine de cargar, combina las seis vistas
+   y muestra su progreso. No hay que cambiar las pestañas manualmente.
+4. Al completar las cinco capturas obligatorias descarga una sola vez
    `flashscore-<eventId>-completo.json` y restaura la URL original del partido.
 
 Solo se captura la categoría `principales` de jugadores; no se visitan las
-categorías de remates, ataque, pases, defensa, paradas ni general. El proceso
-continúa en segundo plano si se cierra el popup. Si una vista falla, el error
-indica la captura que no pudo completarse y no se descarga un JSON marcado como
-completo.
+categorías de remates, ataque, pases, defensa, paradas ni general. Las
+alineaciones son opcionales: si todavía no están publicadas se omite esa vista y
+el resto continúa. El proceso continúa en segundo plano si se cierra el popup.
+Si una vista obligatoria falla, el error indica la captura que no pudo
+completarse y no se descarga un JSON marcado como completo.
 
 El marcador del primer tiempo se obtiene de `summary.periods`. Las estadísticas
 de equipos por mitades se capturan automáticamente en `1er-tiempo` y
@@ -51,6 +52,33 @@ de equipos por mitades se capturan automáticamente en `1er-tiempo` y
 La fecha conserva el texto original y un valor local normalizado. La importación
 usa `America/Caracas` por defecto; `--timezone` permite indicar otra zona si la
 captura se hizo con una configuración horaria distinta.
+
+### Alineaciones
+
+- Formación de cada equipo cuando está disponible.
+- Titulares, suplentes y ausentes con ID externo y nombre mostrado.
+- Número de camiseta, capitán, portero y orden de aparición.
+- Ausencias normalizadas como `INJURY`, `SUSPENSION`, `ILLNESS`, `OTHER` o
+  `UNKNOWN`, conservando además el texto original de Flashscore.
+- No se guardan las banderas de nacionalidad como fotografías ni se incluyen
+  entrenadores como jugadores.
+
+El bloque `lineups` se importa en modelos separados de `MatchPlayer`. Si no está
+presente, las alineaciones anteriores se conservan; si solo incluye un equipo,
+el otro no se modifica.
+
+### Cuotas finales
+
+- El scraper descubre los mercados y períodos enlazados por Flashscore, sin
+  generar combinaciones que no estén publicadas.
+- Guarda 1X2, totales, hándicaps, ambos marcan, doble oportunidad, empate no
+  válido, marcador correcto, Descanso/Final y Par/Impar cuando estén disponibles.
+- Cada mercado se identifica por tipo, período y línea. Las líneas se conservan
+  como texto para admitir hándicaps compuestos como `-0.5, -1`.
+- Cada casa tiene un `externalId` estable. Cada cuota conserva opción, valor,
+  estado `ACTIVE` o `WITHDRAWN` y `capturedAt`.
+- Solo se guarda una captura final por mercado; reimportar reemplaza ese alcance
+  sin crear un histórico de movimientos.
 
 ### Estadísticas del partido
 
@@ -86,10 +114,12 @@ añade o actualiza sus estadísticas.
 source / schemaVersion / eventId / url / extractedAt
 league.name / league.slug / league.url
 teams.home / teams.away
-score / status
+score / status / round
 summary.matchInfo
 summary.incidents
 statistics[period].sections
+lineups.home / lineups.away / players[]
+oddsMarkets[].options / quotes / bookmaker / capturedAt
 playerStatistics.players[].statistics[metricKey]
 playerStatistics.totalPlayers
 ```
@@ -216,6 +246,25 @@ El importador debe comprobar que `team.externalId` y `side` correspondan al
 equipo local o visitante del partido; no debe crear una participación con un
 equipo ajeno al encuentro.
 
+### MatchLineup y MatchLineupPlayer
+
+`MatchLineup` guarda `matchId`, `teamId`, `side`, `formation` y `extractedAt`,
+con una restricción única por partido y equipo. `MatchLineupPlayer` guarda cada
+titular, suplente o ausente con su `playerId`, dorsal, capitanía, condición de
+portero, orden y datos de ausencia. Su restricción única es
+`[lineupId, playerId]`.
+
+Las relaciones usan cascada desde el partido y la alineación. Al reimportar un
+equipo se actualiza su cabecera y se reemplazan únicamente sus integrantes; las
+participaciones y estadísticas de `MatchPlayer` no se eliminan.
+
+### Bookmaker, MatchOddsSnapshot y MatchOddsQuote
+
+`Bookmaker` conserva la identidad reutilizable de cada casa. `MatchMarketOption`
+define las opciones, mientras `MatchOddsSnapshot` guarda una única captura final
+por `MatchMarket` y `MatchOddsQuote` relaciona captura, casa y opción con su
+valor y estado. La API incluye esa captura como `markets[].oddsSnapshot`.
+
 ### MatchPlayerStatistic
 
 Una fila por participación y métrica. `period` queda en `FULL_TIME` porque el
@@ -332,7 +381,8 @@ El importador debe informar qué entidad falta y no guardar cambios parciales.
 La competición se resuelve desde `league` por slug, ID externo o nombre
 normalizado; `--league` queda como respaldo. La temporada se calcula desde la fecha
 local del partido con corte en julio y `--season` permite sobrescribirla. La jornada
-sigue siendo opcional mediante `--round`.
+se extrae del texto `Jornada N` de la competición y `--round` permite
+sobrescribirla.
 
 ## Importador
 
@@ -355,7 +405,8 @@ Opciones para excepciones:
 - `--league`: ID, slug o ID externo de una liga existente.
 - `--season`: temporada manual, por ejemplo `2026-2027`.
 - `--timezone`: otra zona horaria IANA usada durante la captura.
-- `--round`: si se omite en una reimportación, conserva la jornada previa.
+- `--round`: sobrescribe la jornada del JSON; si ninguna fuente la incluye, una
+  reimportación conserva la jornada previa.
 - `--home-team` / `--away-team`: ID, slug o ID externo del equipo ya registrado;
   permiten vincularlo manualmente cuando el slug del JSON difiere.
 
@@ -370,17 +421,22 @@ Flujo:
 1. Validar el JSON con Zod y exigir los datos base del partido y sus equipos.
 2. Comprobar `source`, `schemaVersion`, `eventId` y la coherencia del marcador.
 3. Resolver la liga desde el JSON, calcular la temporada con corte en julio y usar
-   `America/Caracas` salvo que se indiquen overrides; la jornada es opcional.
+   `America/Caracas` salvo que se indiquen overrides; la jornada se toma del JSON
+   cuando Flashscore la publica.
 4. Resolver ambos equipos por `externalId` antes de modificar datos.
 5. Crear o actualizar `Match` por `externalId`.
 6. Si existe `statistics`, deduplicar y reemplazar las métricas del mismo período.
 7. Si existe `playerStatistics`, hacer upsert de `Player` por `externalId` y de
    `MatchPlayer` por partido y jugador.
 8. Guardar las métricas por `matchPlayerId`, `key` y `period`.
-9. Si existe `summary`, guardar árbitro, estadio, marcador del primer tiempo e
-   incidentes, incluidos sus jugadores.
-10. Ejecutar todo en una transacción y validar `totalPlayers` antes de confirmar.
-11. En reimportaciones, reemplazar los datos derivados del mismo alcance para
+9. Si existe `lineups`, guardar las alineaciones separadamente de las
+   participaciones y estadísticas.
+10. Si existe `oddsMarkets`, reemplazar los mercados del partido y guardar sus
+    capturas finales, casas, opciones y cuotas.
+11. Si existe `summary`, guardar árbitro, estadio, marcador del primer tiempo e
+    incidentes, incluidos sus jugadores.
+12. Ejecutar todo en una transacción y validar `totalPlayers` antes de confirmar.
+13. En reimportaciones, reemplazar los datos derivados del mismo alcance para
     admitir correcciones sin conservar métricas obsoletas.
 
 ## Estadísticas agregadas de equipos
@@ -438,3 +494,4 @@ Para las capturas que incluyan estadísticas de equipos y resumen:
 3. [x] Importador transaccional e idempotente.
 4. [ ] Consultas agregadas y presentación en detalles de partido y equipo.
 5. [ ] Interfaz de carga y resolución manual de entidades cuando sea necesaria.
+6. [x] Scraper por lotes con alineaciones, jornada y cuotas finales por casa.

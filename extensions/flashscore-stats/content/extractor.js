@@ -7,7 +7,7 @@
 
   root.SteikFlashscoreExtractor = api;
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
-  const SCHEMA_VERSION = 2;
+  const SCHEMA_VERSION = 4;
   const MAIN_STATISTICS_SECTION = "Estadísticas principales";
   const ALLOWED_MATCH_STATISTICS = new Set([
     "posesion",
@@ -30,6 +30,94 @@
     "paradas",
     "saques-de-puerta",
   ]);
+
+  const ODDS_MARKETS = {
+    "cuotas-1x2": {
+      type: "FULL_TIME_RESULT",
+      name: "1X2",
+      options: [
+        ["HOME", "1"],
+        ["DRAW", "X"],
+        ["AWAY", "2"],
+      ],
+    },
+    "mas-de-menos-de": {
+      type: "TOTAL_GOALS",
+      name: "Más de/Menos de",
+      options: [
+        ["OVER", "Más de"],
+        ["UNDER", "Menos de"],
+      ],
+      hasLine: true,
+    },
+    "handicap-asiatico": {
+      type: "ASIAN_HANDICAP",
+      name: "Handicap Asiático",
+      options: [
+        ["HOME", "1"],
+        ["AWAY", "2"],
+      ],
+      hasLine: true,
+    },
+    "ambos-equipos-marcaran": {
+      type: "BOTH_TEAMS_SCORE",
+      name: "Ambos equipos marcarán",
+      options: [
+        ["YES", "Sí"],
+        ["NO", "No"],
+      ],
+    },
+    "doble-oportunidad": {
+      type: "DOUBLE_CHANCE",
+      name: "Doble oportunidad",
+      options: [
+        ["HOME_OR_DRAW", "1X"],
+        ["HOME_OR_AWAY", "12"],
+        ["DRAW_OR_AWAY", "X2"],
+      ],
+    },
+    "handicap-europeo": {
+      type: "EUROPEAN_HANDICAP",
+      name: "Handicap europeo",
+      options: [
+        ["HOME", "1"],
+        ["DRAW", "X"],
+        ["AWAY", "2"],
+      ],
+      hasLine: true,
+    },
+    "draw-no-bet": {
+      type: "DRAW_NO_BET",
+      name: "Empate no válido",
+      options: [
+        ["HOME", "1"],
+        ["AWAY", "2"],
+      ],
+    },
+    "marcador-correcto": {
+      type: "CORRECT_SCORE",
+      name: "Marcador correcto",
+      dynamicOptions: true,
+    },
+    "ht-ft": {
+      type: "HALF_TIME_FULL_TIME",
+      name: "Descanso/Final",
+      dynamicOptions: true,
+    },
+    "par-impar": {
+      type: "ODD_EVEN",
+      name: "Par/Impar",
+      options: [
+        ["ODD", "Impar"],
+        ["EVEN", "Par"],
+      ],
+    },
+  };
+  const ODDS_PERIODS = {
+    "tiempo-regular": "FULL_TIME",
+    "1er-tiempo": "FIRST_HALF",
+    "2do-tiempo": "SECOND_HALF",
+  };
 
   const cleanText = (element) =>
     element?.textContent
@@ -170,6 +258,16 @@
     };
   }
 
+  function extractRound(doc) {
+    const competition = [
+      ...doc.querySelectorAll(
+        '[data-testid="wcl-breadcrumbsItem"] a[itemprop="item"]',
+      ),
+    ].at(-1);
+
+    return cleanText(competition).match(/Jornada\s+\d+/i)?.[0] || null;
+  }
+
   function extractTeam(detail, side) {
     const container = detail.querySelector(`.duelParticipant__${side}`);
     const nameElement = container?.querySelector(
@@ -204,6 +302,7 @@
       url: pageUrl,
       extractedAt: new Date().toISOString(),
       league: extractLeague(doc, pageUrl),
+      round: extractRound(doc),
       teams: {
         home: extractTeam(detail, "home"),
         away: extractTeam(detail, "away"),
@@ -532,6 +631,163 @@
     };
   }
 
+  function normalizeAbsenceReason(detail) {
+    const key = slugify(detail);
+    if (key.startsWith("lesion")) return "INJURY";
+    if (key.includes("tarjeta") || key.includes("suspension")) {
+      return "SUSPENSION";
+    }
+    if (key.includes("enfermedad")) return "ILLNESS";
+    return key ? "UNKNOWN" : null;
+  }
+
+  function extractLineupPlayer(element, role, lineupOrder) {
+    const link = element.querySelector('a[href*="/jugador/"]');
+    const externalId =
+      element.getAttribute("data-analytics-player-id") ||
+      link?.getAttribute("href")?.match(/\/jugador\/[^/]+\/([^/]+)/)?.[1] ||
+      null;
+    const name =
+      cleanText(element.querySelector('[class*="wcl-name_"]')) || null;
+    const shirtText = cleanText(
+      element.querySelector('[class*="wcl-number_"]'),
+    );
+    const roleLabels = cleanText(
+      element.querySelector('[class*="wcl-roles_"]'),
+    );
+    const absenceDetail =
+      role === "ABSENT"
+        ? cleanText(element.querySelector('[class*="wcl-description_"]')) ||
+          null
+        : null;
+
+    return {
+      externalId,
+      name,
+      role,
+      shirtNumber: /^\d+$/.test(shirtText) ? Number(shirtText) : null,
+      isCaptain: roleLabels.includes("(C)"),
+      isGoalkeeper: roleLabels.includes("(G)"),
+      lineupOrder,
+      absenceReason: absenceDetail
+        ? normalizeAbsenceReason(absenceDetail)
+        : null,
+      absenceDetail,
+    };
+  }
+
+  function extractLineups(doc, pageUrl) {
+    const detail = doc.querySelector("#detail") || doc;
+    const formationHeader = detail.querySelector(
+      '[class*="fp-headerFormation_"]',
+    );
+    const formations = [...(formationHeader?.children || [])]
+      .map((element) => cleanText(element))
+      .filter((text) => /^\d+(?:\s*-\s*\d+)+$/.test(text))
+      .map((text) => text.replace(/\s+/g, ""));
+    const players = { HOME: [], AWAY: [] };
+    const groupRoles = {
+      "alineaciones-iniciales": "STARTER",
+      suplentes: "SUBSTITUTE",
+      "jugadores-ausentes": "ABSENT",
+    };
+
+    for (const group of detail.querySelectorAll(
+      '[data-testid="wcl-lineupsGroup"]',
+    )) {
+      const title = cleanText(
+        group.querySelector('[data-testid="wcl-headerSection-text"]'),
+      );
+      const role = groupRoles[slugify(title)];
+      if (!role) continue;
+
+      for (const [side, sourceSide] of [
+        ["HOME", "left"],
+        ["AWAY", "right"],
+      ]) {
+        for (const element of group.querySelectorAll(
+          `[data-testid="wcl-lineupsParticipantGeneral-${sourceSide}"]`,
+        )) {
+          const player = extractLineupPlayer(
+            element,
+            role,
+            players[side].length,
+          );
+          if (player.externalId && player.name) players[side].push(player);
+        }
+      }
+    }
+
+    const getLineup = (side, formation) =>
+      players[side].length > 0 || formation
+        ? { side, formation: formation || null, players: players[side] }
+        : null;
+
+    return {
+      ...extractMatchBase(doc, pageUrl),
+      lineups: {
+        extractedAt: new Date().toISOString(),
+        home: getLineup("HOME", formations[0]),
+        away: getLineup("AWAY", formations[1]),
+      },
+    };
+  }
+
+  function validateCapture({ captureType, data }, doc) {
+    const detailText = cleanText(doc?.querySelector("#detail"));
+    if (["loading", "cargando"].includes(slugify(detailText))) {
+      return "La vista todavía está cargando.";
+    }
+
+    if (
+      captureType === "ODDS" &&
+      !data.oddsMarkets.some((market) => market.quotes.length > 0)
+    ) {
+      return "No encontré cuotas publicadas para este mercado.";
+    }
+
+    if (captureType === "STATISTICS") {
+      const period = Object.values(data.statistics)[0];
+      const totalStatistics =
+        period?.sections.reduce(
+          (total, section) => total + section.statistics.length,
+          0,
+        ) || 0;
+      if (totalStatistics === 0) {
+        return "No encontré estadísticas. Espera a que cargue la tabla.";
+      }
+    }
+
+    if (captureType === "PLAYERS" && data.playerStatistics.totalPlayers === 0) {
+      return "No encontré jugadores. Espera a que cargue la tabla.";
+    }
+
+    if (captureType === "LINEUPS" && !data.lineups.home && !data.lineups.away) {
+      return "No encontré alineaciones publicadas para este partido.";
+    }
+
+    if (captureType === "SUMMARY" && !data.status) {
+      return "El resumen todavía no ha cargado el estado del partido.";
+    }
+
+    if (
+      captureType === "SUMMARY" &&
+      ["Finalizado", "Finished"].includes(data.status) &&
+      data.summary.periods.length === 0
+    ) {
+      return "El resumen todavía no ha cargado los períodos del partido.";
+    }
+
+    if (
+      captureType === "SUMMARY" &&
+      (!data.teams.home.name || !data.teams.away.name)
+    ) {
+      return "No encontré el resumen del partido. Recarga la página y vuelve a intentarlo.";
+    }
+
+    return null;
+  }
+
   function mergePlayerStatistics(previous, current) {
     if (!previous) {
       return current;
@@ -576,8 +832,151 @@
     };
   }
 
+  function getOddsRoute(pageUrl) {
+    const match = new URL(pageUrl).pathname.match(
+      /\/cuotas\/([^/]+)(?:\/([^/]+))?\/?$/,
+    );
+    const definition = match ? ODDS_MARKETS[match[1]] : null;
+    if (!definition) return null;
+
+    return {
+      definition,
+      period: ODDS_PERIODS[match[2]] || "FULL_TIME",
+      slug: match[1],
+    };
+  }
+
+  function discoverOddsPages(doc, pageUrl) {
+    const pages = new Map();
+
+    for (const link of doc.querySelectorAll('a[href*="/cuotas/"]')) {
+      const url = new URL(link.getAttribute("href"), pageUrl);
+      url.hash = "";
+      if (getOddsRoute(url.href)) pages.set(url.href, url.href);
+    }
+
+    return [...pages.values()];
+  }
+
+  function normalizeDynamicOption(marketType, value) {
+    if (marketType === "CORRECT_SCORE") return value.replace(":", "-");
+    const sides = { 1: "HOME", X: "DRAW", 2: "AWAY" };
+    return value
+      .split("/")
+      .map((side) => sides[side] || slugify(side).toUpperCase())
+      .join("_");
+  }
+
+  function extractOddsMarkets(doc, pageUrl) {
+    const route = getOddsRoute(pageUrl);
+    if (!route) throw new Error("La URL no contiene un mercado de cuotas");
+
+    const { definition, period } = route;
+    const quotes = [];
+    const options = [];
+
+    for (const row of doc.querySelectorAll(
+      "#detail .ui-table__row, .tabContent__odds-comparison .ui-table__row",
+    )) {
+      const bookmakerElement = row.querySelector(
+        '[data-analytics-element="ODDS_COMPARISONS_BOOKMAKER_CELL"]',
+      );
+      const bookmakerLink = bookmakerElement?.querySelector("a");
+      const bookmakerImage = bookmakerElement?.querySelector("img");
+      const externalId =
+        bookmakerElement?.getAttribute("data-analytics-bookmaker-id") ||
+        bookmakerLink?.getAttribute("href")?.match(/\/bookmaker\/(\d+)/)?.[1];
+      const name =
+        bookmakerLink?.getAttribute("title") || bookmakerImage?.alt || null;
+      if (!externalId || !name) continue;
+
+      const bookmaker = {
+        externalId,
+        name,
+        logo: bookmakerImage?.src || null,
+      };
+      const sourceValue =
+        cleanText(row.querySelector('[data-testid="wcl-oddsValue"]')) || null;
+      const line = definition.hasLine ? sourceValue : null;
+
+      const oddElements = [...row.querySelectorAll(".oddsCell__odd")];
+      oddElements.forEach((element, index) => {
+        const odds = Number(cleanText(element).replace(",", "."));
+        if (!Number.isFinite(odds)) return;
+
+        const option = definition.dynamicOptions
+          ? {
+              code: normalizeDynamicOption(definition.type, sourceValue || ""),
+              label: sourceValue || "",
+            }
+          : {
+              code: definition.options[index]?.[0],
+              label: definition.options[index]?.[1],
+            };
+        if (!option.code) return;
+
+        if (!options.some((existing) => existing.code === option.code)) {
+          options.push({ ...option, sortOrder: options.length });
+        }
+        quotes.push({
+          bookmaker,
+          optionCode: option.code,
+          line,
+          odds,
+          status:
+            element.querySelector(".oddsCell__lineThrough") ||
+            element.title.includes("retiradas")
+              ? "WITHDRAWN"
+              : "ACTIVE",
+        });
+      });
+    }
+
+    const firstRow = doc.querySelector(
+      "#detail .ui-table__row, .tabContent__odds-comparison .ui-table__row",
+    );
+    const eventStatus =
+      firstRow
+        ?.querySelector(
+          '[data-analytics-element="ODDS_COMPARISONS_BOOKMAKER_CELL"]',
+        )
+        ?.getAttribute("data-analytics-event-time")
+        ?.toUpperCase() || "UNKNOWN";
+    const groups = new Map();
+    for (const quote of quotes) {
+      const key = quote.line || "main";
+      if (!groups.has(key)) groups.set(key, { line: quote.line, quotes: [] });
+      const cleanQuote = { ...quote };
+      delete cleanQuote.line;
+      groups.get(key).quotes.push(cleanQuote);
+    }
+
+    return {
+      ...extractMatchBase(doc, pageUrl),
+      oddsMarkets: [...groups.values()].map((group) => ({
+        key: `${definition.type}:${period}:${group.line || "main"}`,
+        type: definition.type,
+        name: definition.name,
+        period,
+        line: group.line,
+        eventStatus,
+        capturedAt: new Date().toISOString(),
+        options,
+        quotes: group.quotes,
+      })),
+    };
+  }
+
   function extractMatchPage(doc, pageUrl) {
     const path = new URL(pageUrl).pathname;
+
+    if (path.includes("/alineaciones")) {
+      return { captureType: "LINEUPS", data: extractLineups(doc, pageUrl) };
+    }
+
+    if (path.includes("/cuotas/")) {
+      return { captureType: "ODDS", data: extractOddsMarkets(doc, pageUrl) };
+    }
 
     if (path.includes("/estadisticas-jugadores")) {
       const capture = extractPlayerStats(doc, pageUrl);
@@ -627,6 +1026,7 @@
       extractedAt: data.extractedAt,
       schemaVersion: data.schemaVersion,
       league: data.league,
+      round: data.round,
       score: data.score,
       source: data.source,
       startTime: data.startTime,
@@ -665,6 +1065,60 @@
         },
         periods: data.summary.periods,
       };
+    }
+
+    if (data.lineups) {
+      const cleanLineup = (lineup) =>
+        lineup
+          ? {
+              side: lineup.side,
+              formation: lineup.formation,
+              players: lineup.players.map((player) => ({
+                externalId: player.externalId,
+                name: player.name,
+                role: player.role,
+                shirtNumber: player.shirtNumber,
+                isCaptain: player.isCaptain,
+                isGoalkeeper: player.isGoalkeeper,
+                lineupOrder: player.lineupOrder,
+                absenceReason: player.absenceReason,
+                absenceDetail: player.absenceDetail,
+              })),
+            }
+          : null;
+
+      clean.lineups = {
+        extractedAt: data.lineups.extractedAt,
+        home: cleanLineup(data.lineups.home),
+        away: cleanLineup(data.lineups.away),
+      };
+    }
+
+    if (data.oddsMarkets) {
+      clean.oddsMarkets = data.oddsMarkets.map((market) => ({
+        key: market.key,
+        type: market.type,
+        name: market.name,
+        period: market.period,
+        line: market.line,
+        eventStatus: market.eventStatus,
+        capturedAt: market.capturedAt,
+        options: market.options.map((option) => ({
+          code: option.code,
+          label: option.label,
+          sortOrder: option.sortOrder,
+        })),
+        quotes: market.quotes.map((quote) => ({
+          bookmaker: {
+            externalId: quote.bookmaker.externalId,
+            name: quote.bookmaker.name,
+            logo: quote.bookmaker.logo,
+          },
+          optionCode: quote.optionCode,
+          odds: quote.odds,
+          status: quote.status,
+        })),
+      }));
     }
 
     if (data.playerStatistics) {
@@ -707,6 +1161,23 @@
         ...cleanPrevious.statistics,
         ...cleanCurrent.statistics,
       },
+      lineups: cleanCurrent.lineups
+        ? {
+            extractedAt: cleanCurrent.lineups.extractedAt,
+            home: cleanCurrent.lineups.home || cleanPrevious.lineups?.home,
+            away: cleanCurrent.lineups.away || cleanPrevious.lineups?.away,
+          }
+        : cleanPrevious.lineups,
+      oddsMarkets: cleanCurrent.oddsMarkets
+        ? [
+            ...new Map(
+              [
+                ...(cleanPrevious.oddsMarkets || []),
+                ...cleanCurrent.oddsMarkets,
+              ].map((market) => [market.key, market]),
+            ).values(),
+          ]
+        : cleanPrevious.oddsMarkets,
       playerStatistics: cleanCurrent.playerStatistics
         ? mergePlayerStatistics(
             cleanPrevious.playerStatistics,
@@ -717,13 +1188,18 @@
   }
 
   return {
+    discoverOddsPages,
+    extractLineups,
     extractMatchPage,
+    extractOddsMarkets,
     extractMatchStats,
     extractMatchSummary,
     extractPlayerStats,
     mergeMatchData,
+    normalizeAbsenceReason,
     parseStartTime,
     parseValue,
     slugify,
+    validateCapture,
   };
 });

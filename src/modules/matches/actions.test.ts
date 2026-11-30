@@ -168,6 +168,9 @@ describe("matches actions", () => {
     );
     expect(include.incidents.include.players.include.player).toBe(true);
     expect(include.statistics.include).toBeUndefined();
+    expect(
+      include.markets.include.oddsSnapshot.include.quotes.include.bookmaker,
+    ).toBe(true);
   });
 
   it("rejects a match with the same home and away team", async () => {

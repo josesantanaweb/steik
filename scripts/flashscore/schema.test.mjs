@@ -21,6 +21,36 @@ describe("FlashscoreMatchSchema", () => {
     expect(result.playerStatistics).toBeUndefined();
   });
 
+  it("accepts optional lineups in schema version 3", () => {
+    const payload = createFlashscorePayload();
+    payload.schemaVersion = 3;
+    payload.lineups = {
+      extractedAt: "2025-11-27T09:15:00.000Z",
+      home: {
+        side: "HOME",
+        formation: "4-3-3",
+        players: [
+          {
+            externalId: "absent-1",
+            name: "Jugador Ausente",
+            role: "ABSENT",
+            shirtNumber: null,
+            isCaptain: false,
+            isGoalkeeper: false,
+            lineupOrder: 0,
+            absenceReason: "INJURY",
+            absenceDetail: "Lesión - rodilla",
+          },
+        ],
+      },
+      away: null,
+    };
+
+    const result = parseFlashscoreMatch(payload);
+
+    expect(result.lineups.home.players[0].absenceReason).toBe("INJURY");
+  });
+
   it("rejects an unsupported schema version", () => {
     const payload = createFlashscorePayload();
     payload.schemaVersion = 1;

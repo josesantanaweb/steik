@@ -3,6 +3,8 @@ import { describe, expect, it } from "vitest";
 import extractor from "./extractor.js";
 
 const {
+  discoverOddsPages,
+  extractLineups,
   extractMatchPage,
   extractMatchStats,
   extractMatchSummary,
@@ -11,6 +13,7 @@ const {
   parseStartTime,
   parseValue,
   slugify,
+  validateCapture,
 } = extractor;
 const pageUrl =
   "https://www.flashscore.com.ve/partido/futbol/psv-M9UEHJWi/real-madrid-W8mj7MDD/resumen/estadisticas/general/?mid=6PURSlmI";
@@ -82,7 +85,7 @@ describe("extractMatchStats", () => {
 
     expect(result).toMatchObject({
       source: "flashscore",
-      schemaVersion: 2,
+      schemaVersion: 4,
       eventId: "6PURSlmI",
       period: "general",
       score: { raw: "5-1", home: 5, away: 1 },
@@ -236,6 +239,42 @@ const summaryHtml = `
 `;
 
 describe("extractMatchSummary", () => {
+  it("waits for periods when a finished match has only rendered its header", () => {
+    const doc = createDocument(`<div id="detail">${matchHeader}</div>`);
+    const capture = extractMatchPage(doc, summaryUrl);
+
+    expect(capture.data.status).toBe("Finalizado");
+    expect(capture.data.summary.periods).toEqual([]);
+    expect(validateCapture(capture, doc)).toBe(
+      "El resumen todavía no ha cargado los períodos del partido.",
+    );
+  });
+
+  it("waits for the match status before accepting the summary", () => {
+    const doc = createDocument(summaryHtml.replace("Finalizado", ""));
+    const capture = extractMatchPage(doc, summaryUrl);
+
+    expect(capture.data.status).toBeNull();
+    expect(validateCapture(capture, doc)).toBe(
+      "El resumen todavía no ha cargado el estado del partido.",
+    );
+  });
+
+  it("rejects a summary while the detail container is still loading", () => {
+    const doc = createDocument('<div id="detail">Loading...</div>');
+    const capture = extractMatchPage(doc, summaryUrl);
+
+    expect(validateCapture(capture, doc)).toBe(
+      "La vista todavía está cargando.",
+    );
+    expect(
+      validateCapture(
+        extractMatchPage(createDocument(summaryHtml), summaryUrl),
+        createDocument(summaryHtml),
+      ),
+    ).toBeNull();
+  });
+
   it("extracts teams, local date and the allowed match information", () => {
     const result = extractMatchSummary(createDocument(summaryHtml), summaryUrl);
 
@@ -257,6 +296,7 @@ describe("extractMatchSummary", () => {
       url: "https://www.flashscore.com.ve/futbol/europa/champions-league/",
     });
     expect(result.competition).toBeUndefined();
+    expect(result.round).toBe("Jornada 5");
     expect(result.summary.matchInfo).toEqual({
       referee: { name: "Eskas E.", country: "Nor" },
       venue: { name: "Estadio Santiago Bernabéu", city: "Madrid" },
@@ -303,6 +343,131 @@ describe("extractMatchSummary", () => {
         { externalId: "hpGfyeg0", role: "OUT" },
       ],
     });
+  });
+});
+
+const lineupGroup = (title, participants) => `
+  <div data-testid="wcl-lineupsGroup">
+    <div data-testid="wcl-headerSection-text">${title}</div>
+    ${participants}
+  </div>
+`;
+const lineupParticipant = ({
+  id,
+  name,
+  side = "left",
+  number = "",
+  roles = "",
+  detail = "",
+  linked = false,
+}) => `
+  <div data-testid="wcl-lineupsParticipantGeneral-${side}" data-analytics-player-id="${linked ? "" : id}">
+    <span class="wcl-number_test">${number}</span>
+    ${
+      linked
+        ? `<a href="/jugador/jugador/${id}/"><span class="wcl-name_test">${name}</span></a>`
+        : `<button><span class="wcl-name_test">${name}</span><div class="wcl-roles_test">${roles}</div></button>`
+    }
+    ${detail ? `<span class="wcl-description_test">${detail}</span>` : ""}
+  </div>
+`;
+const lineupsUrl =
+  "https://www.flashscore.com.ve/partido/futbol/psv-M9UEHJWi/real-madrid-W8mj7MDD/resumen/alineaciones/?mid=6PURSlmI";
+const lineupsHtml = `
+  <div id="detail">
+    ${matchHeader}
+    <div class="fp-headerFormation_test"><span>4 - 3 - 3</span><span>Sistema de juego</span><span>4 - 2 - 3 - 1</span></div>
+    ${lineupGroup(
+      "Alineaciones iniciales",
+      lineupParticipant({
+        id: "starter-1",
+        name: "Dmitrovic M.",
+        number: "13",
+        roles: "(G)",
+      }),
+    )}
+    ${lineupGroup(
+      "Suplentes",
+      lineupParticipant({
+        id: "sub-1",
+        name: "Bauzà R.",
+        side: "right",
+        number: "26",
+      }),
+    )}
+    ${lineupGroup(
+      "Jugadores ausentes",
+      lineupParticipant({
+        id: "absent-1",
+        name: "Cabrera L.",
+        detail: "Tarjeta roja",
+        linked: true,
+      }) +
+        lineupParticipant({
+          id: "absent-2",
+          name: "Kike G.",
+          detail: "Lesión - isquiotibiales",
+          linked: true,
+        }),
+    )}
+    ${lineupGroup("Entrenadores", lineupParticipant({ id: "coach-1", name: "González M.", linked: true }))}
+  </div>
+`;
+
+describe("extractLineups", () => {
+  it("extracts formations, squad roles, shirt numbers and absence details", () => {
+    const result = extractLineups(createDocument(lineupsHtml), lineupsUrl);
+
+    expect(result.lineups.home).toMatchObject({
+      side: "HOME",
+      formation: "4-3-3",
+    });
+    expect(result.lineups.away).toMatchObject({
+      side: "AWAY",
+      formation: "4-2-3-1",
+    });
+    expect(result.lineups.home.players).toEqual([
+      expect.objectContaining({
+        externalId: "starter-1",
+        role: "STARTER",
+        shirtNumber: 13,
+        isGoalkeeper: true,
+        lineupOrder: 0,
+      }),
+      expect.objectContaining({
+        externalId: "absent-1",
+        role: "ABSENT",
+        absenceReason: "SUSPENSION",
+        absenceDetail: "Tarjeta roja",
+      }),
+      expect.objectContaining({
+        externalId: "absent-2",
+        role: "ABSENT",
+        absenceReason: "INJURY",
+        absenceDetail: "Lesión - isquiotibiales",
+      }),
+    ]);
+    expect(result.lineups.away.players).toEqual([
+      expect.objectContaining({ externalId: "sub-1", role: "SUBSTITUTE" }),
+    ]);
+    expect(
+      result.lineups.home.players.some(
+        (player) => player.externalId === "coach-1",
+      ),
+    ).toBe(false);
+    expect(
+      validateCapture({ captureType: "LINEUPS", data: result }),
+    ).toBeNull();
+  });
+
+  it("reports an unpublished lineup without making it a required block", () => {
+    const data = extractLineups(
+      createDocument('<div id="detail"></div>'),
+      lineupsUrl,
+    );
+    expect(validateCapture({ captureType: "LINEUPS", data })).toContain(
+      "No encontré alineaciones",
+    );
   });
 });
 
@@ -385,6 +550,106 @@ describe("extractPlayerStats", () => {
       externalId: "M9UEHJWi",
       side: "AWAY",
     });
+  });
+});
+
+const oddsRow = ({
+  id = "749",
+  name = "Casa",
+  line = "",
+  odds = ["7.00"],
+  withdrawn = false,
+}) => `
+  <div class="ui-table__row">
+    <div data-analytics-element="ODDS_COMPARISONS_BOOKMAKER_CELL" data-analytics-bookmaker-id="${id}" data-analytics-event-time="finished">
+      <a href="/bookmaker/${id}/" title="${name}"><img alt="${name}" src="https://static.flashscore.com/${id}.png" /></a>
+    </div>
+    ${line ? `<span data-testid="wcl-oddsValue">${line}</span>` : ""}
+    ${odds.map((value) => `<a class="oddsCell__odd" title="${withdrawn ? "Cuotas retiradas por la casa de apuestas." : ""}"><span class="${withdrawn ? "oddsCell__lineThrough" : ""}">${value}</span></a>`).join("")}
+  </div>
+`;
+const oddsPage = (content) => `<div id="detail">${matchHeader}${content}</div>`;
+
+describe("extractOddsMarkets", () => {
+  it("extracts every bookmaker and option with withdrawal status", () => {
+    const url =
+      "https://www.flashscore.com.ve/partido/futbol/psv-M9UEHJWi/real-madrid-W8mj7MDD/cuotas/cuotas-1x2/tiempo-regular/?mid=6PURSlmI";
+    const doc = createDocument(
+      oddsPage(
+        oddsRow({ odds: ["7.00", "5.00", "1.41"] }) +
+          oddsRow({
+            id: "1181",
+            name: "Otra casa",
+            odds: ["7.60", "4.70", "1.46"],
+            withdrawn: true,
+          }),
+      ),
+    );
+
+    const capture = extractMatchPage(doc, url);
+
+    expect(capture.captureType).toBe("ODDS");
+    expect(capture.data.oddsMarkets).toHaveLength(1);
+    expect(capture.data.oddsMarkets[0]).toMatchObject({
+      key: "FULL_TIME_RESULT:FULL_TIME:main",
+      period: "FULL_TIME",
+      eventStatus: "FINISHED",
+    });
+    expect(
+      capture.data.oddsMarkets[0].options.map((option) => option.code),
+    ).toEqual(["HOME", "DRAW", "AWAY"]);
+    expect(capture.data.oddsMarkets[0].quotes).toHaveLength(6);
+    expect(capture.data.oddsMarkets[0].quotes[0]).toMatchObject({
+      bookmaker: { externalId: "749", name: "Casa" },
+      optionCode: "HOME",
+      odds: 7,
+      status: "ACTIVE",
+    });
+    expect(capture.data.oddsMarkets[0].quotes[3].status).toBe("WITHDRAWN");
+    expect(validateCapture(capture, doc)).toBeNull();
+  });
+
+  it("creates independent markets for every total line", () => {
+    const url =
+      "https://www.flashscore.com.ve/partido/futbol/psv-M9UEHJWi/real-madrid-W8mj7MDD/cuotas/mas-de-menos-de/tiempo-regular/?mid=6PURSlmI";
+    const result = extractMatchPage(
+      createDocument(
+        oddsPage(
+          oddsRow({ line: "1.5", odds: ["1.18", "4.75"] }) +
+            oddsRow({ line: "2.5", odds: ["1.57", "2.40"] }),
+        ),
+      ),
+      url,
+    );
+
+    expect(result.data.oddsMarkets.map((market) => market.key)).toEqual([
+      "TOTAL_GOALS:FULL_TIME:1.5",
+      "TOTAL_GOALS:FULL_TIME:2.5",
+    ]);
+    expect(
+      result.data.oddsMarkets[0].options.map((option) => option.code),
+    ).toEqual(["OVER", "UNDER"]);
+  });
+
+  it("supports dynamic correct-score options and discovers market links", () => {
+    const url =
+      "https://www.flashscore.com.ve/partido/futbol/psv-M9UEHJWi/real-madrid-W8mj7MDD/cuotas/marcador-correcto/tiempo-regular/?mid=6PURSlmI";
+    const doc = createDocument(
+      oddsPage(
+        oddsRow({ line: "1:0", odds: ["21.00"] }) +
+          oddsRow({ line: "0:1", odds: ["15.00"] }) +
+          '<a href="/partido/futbol/psv-M9UEHJWi/real-madrid-W8mj7MDD/cuotas/doble-oportunidad/?mid=6PURSlmI">Doble oportunidad</a>' +
+          '<a href="/partido/futbol/psv-M9UEHJWi/real-madrid-W8mj7MDD/cuotas/?mid=6PURSlmI">Cuotas</a>',
+      ),
+    );
+
+    const result = extractMatchPage(doc, url);
+    expect(
+      result.data.oddsMarkets[0].quotes.map((quote) => quote.optionCode),
+    ).toEqual(["1-0", "0-1"]);
+    expect(discoverOddsPages(doc, url)).toEqual([
+      "https://www.flashscore.com.ve/partido/futbol/psv-M9UEHJWi/real-madrid-W8mj7MDD/cuotas/doble-oportunidad/?mid=6PURSlmI",
+    ]);
   });
 });
 

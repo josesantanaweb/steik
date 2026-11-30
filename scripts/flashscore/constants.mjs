@@ -1,4 +1,5 @@
-export const SUPPORTED_FLASHSCORE_SCHEMA_VERSION = 2;
+export const SUPPORTED_FLASHSCORE_SCHEMA_VERSION = 4;
+export const COMPATIBLE_FLASHSCORE_SCHEMA_VERSIONS = [2, 3, 4];
 export const DEFAULT_TIME_ZONE = "America/Caracas";
 export const FULL_TIME_PERIOD = "FULL_TIME";
 export const MAIN_STATISTICS_SECTION = "Estadísticas principales";

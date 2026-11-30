@@ -61,6 +61,7 @@ describe("buildCapturePlan", () => {
     expect(plan.originalUrl).toBe(originalUrl);
     expect(plan.steps.map((step) => new URL(step.url).pathname)).toEqual([
       "/partido/futbol/rcd-espanyol-QFfPdh1J/real-madrid-W8mj7MDD/",
+      "/partido/futbol/rcd-espanyol-QFfPdh1J/real-madrid-W8mj7MDD/resumen/alineaciones/",
       "/partido/futbol/rcd-espanyol-QFfPdh1J/real-madrid-W8mj7MDD/resumen/estadisticas/general/",
       "/partido/futbol/rcd-espanyol-QFfPdh1J/real-madrid-W8mj7MDD/resumen/estadisticas/1er-tiempo/",
       "/partido/futbol/rcd-espanyol-QFfPdh1J/real-madrid-W8mj7MDD/resumen/estadisticas/2do-tiempo/",
@@ -80,10 +81,11 @@ describe("buildCapturePlan", () => {
       "https://www.flashscore.com.ve/partido/futbol/rcd-espanyol-QFfPdh1J/real-madrid-W8mj7MDD/?mid=l8fgco7b";
     const plan = buildCapturePlan(defaultUrl);
 
-    expect(plan.steps).toHaveLength(5);
+    expect(plan.steps).toHaveLength(6);
     expect(plan.steps[0].url).toBe(defaultUrl);
-    expect(plan.steps[1].url).toContain("/resumen/estadisticas/general/");
-    expect(plan.steps[4].url).toContain(
+    expect(plan.steps[1].url).toContain("/resumen/alineaciones/");
+    expect(plan.steps[2].url).toContain("/resumen/estadisticas/general/");
+    expect(plan.steps[5].url).toContain(
       "/resumen/estadisticas-jugadores/principales/",
     );
   });
@@ -146,8 +148,8 @@ describe("runAutoExport", () => {
 
     await runAutoExport(api, job, plan);
 
-    expect(api.tabs.sendMessage).toHaveBeenCalledTimes(5);
-    expect(api.tabs.update).toHaveBeenCalledTimes(6);
+    expect(api.tabs.sendMessage).toHaveBeenCalledTimes(6);
+    expect(api.tabs.update).toHaveBeenCalledTimes(7);
     expect(api.downloads.download).toHaveBeenCalledTimes(1);
     expect(api.downloads.download).toHaveBeenCalledWith({
       url: expect.stringMatching(/^data:application\/json;charset=utf-8,/),
@@ -156,20 +158,35 @@ describe("runAutoExport", () => {
     });
     expect(
       api.tabs.sendMessage.mock.calls.every(
-        ([tabId, message]) =>
-          tabId === 23 &&
-          message.waitForData === true &&
-          message.timeoutMs === 30000,
+        ([tabId, message]) => tabId === 23 && message.waitForData === true,
       ),
     ).toBe(true);
+    expect(api.tabs.sendMessage.mock.calls[1][1].timeoutMs).toBe(5000);
     expect(job).toMatchObject({
       status: "completed",
       downloadId: 17,
-      stepIndex: 4,
-      totalSteps: 5,
+      stepIndex: 5,
+      totalSteps: 6,
       originalUrlRestored: true,
     });
     expect(getCurrentUrl()).toBe(originalUrl);
+  });
+
+  it("continues without lineups when Flashscore has not published them", async () => {
+    const { api } = createChromeApi();
+    api.tabs.sendMessage
+      .mockResolvedValueOnce({ success: true, data: completeData })
+      .mockResolvedValueOnce({
+        success: false,
+        error: "No encontré alineaciones publicadas",
+      });
+    const job = { tabId: 23 };
+
+    await runAutoExport(api, job, buildCapturePlan(originalUrl));
+
+    expect(job.status).toBe("completed");
+    expect(job.warnings).toEqual(["No encontré alineaciones publicadas"]);
+    expect(api.downloads.download).toHaveBeenCalledTimes(1);
   });
 
   it("does not download an incomplete file and restores the URL after an error", async () => {

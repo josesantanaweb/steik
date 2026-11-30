@@ -36,6 +36,32 @@ pnpm prisma:db:push
 pnpm prisma:migrate
 ```
 
+## Capturar varios partidos de Flashscore
+
+Crea un JSON con un array de URLs; puedes copiar
+`scripts/flashscore/partidos.example.json`. Después ejecuta desde la raíz:
+
+```bash
+pnpm flashscore:scrape -- ./partidos.json
+```
+
+El scraper usa Chrome mediante Puppeteer y guarda cada partido en
+`output/flashscore/flashscore-<eventId>-completo.json` antes de continuar. Un
+partido fallido no detiene el lote. Las alineaciones se guardan cuando están
+publicadas y su ausencia no invalida el resto de la captura. También descubre
+los mercados de cuotas disponibles y sus períodos, y guarda una captura final
+por mercado con todas las casas, opciones y líneas.
+
+Para guardar e importar cada partido en la misma ejecución:
+
+```bash
+pnpm flashscore:scrape -- ./partidos.json --import
+```
+
+Chrome se detecta automáticamente en las rutas habituales. También puedes usar
+`--chrome-path <ruta>` o `CHROME_PATH`. Consulta todas las opciones con
+`pnpm flashscore:scrape -- --help`.
+
 ## Importar un partido de Flashscore
 
 Guarda el JSON descargado por la extensión y ejecuta desde la raíz:
