@@ -5,5 +5,5 @@ export const PAGE_TITLES = {
   MATCHES: "Próximos partidos",
   MATCH_DETAIL: "Detalle de partido",
   NEW_BET: "Nueva apuesta",
-  HISTORY: "Historial",
+  MY_BETS: "Mis apuestas",
 } as const;

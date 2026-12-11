@@ -9,7 +9,7 @@ describe("BOTTOM_NAV_ITEMS", () => {
       "teams",
       "new-bet",
       "matches",
-      "history",
+      "my-bets",
     ]);
   });
 

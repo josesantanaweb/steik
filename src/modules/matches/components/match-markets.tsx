@@ -10,7 +10,6 @@ interface MarketOption {
   key: string;
   label: string;
   odd: number;
-  detail?: string;
 }
 
 interface Market {
@@ -54,24 +53,24 @@ const getMarkets = (
     key: "total-goals",
     title: "Total de goles",
     options: [
-      { key: "over", label: "Más de", detail: "2.5 Goles", odd: 1.9 },
-      { key: "under", label: "Menos de", detail: "2.5 Goles", odd: 1.9 },
+      { key: "over", label: "+2.5 Goles", odd: 1.9 },
+      { key: "under", label: "-2.5 Goles", odd: 1.9 },
     ],
   },
   {
     key: "home-team-total-goals",
     title: `Total de goles (${homeTeamName})`,
     options: [
-      { key: "over", label: "Más de", detail: "0.5 Goles", odd: 1.1 },
-      { key: "under", label: "Menos de", detail: "0.5 Goles", odd: 6 },
+      { key: "over", label: "+0.5 Goles", odd: 1.1 },
+      { key: "under", label: "-0.5 Goles", odd: 6 },
     ],
   },
   {
     key: "away-team-total-goals",
     title: `Total de goles (${awayTeamName})`,
     options: [
-      { key: "over", label: "Más de", detail: "0.5 Goles", odd: 1.08 },
-      { key: "under", label: "Menos de", detail: "0.5 Goles", odd: 7 },
+      { key: "over", label: "+0.5 Goles", odd: 1.08 },
+      { key: "under", label: "-0.5 Goles", odd: 7 },
     ],
   },
 ];
@@ -121,15 +120,12 @@ export const MatchMarkets = ({
               {market.options.map((option) => {
                 const isSelected = selections[market.key] === option.key;
                 const odd = formatOdd(option.odd);
-                const optionLabel = option.detail
-                  ? `${option.label} ${option.detail}`
-                  : option.label;
 
                 return (
                   <li key={option.key}>
                     <OddsButton
-                      ariaLabel={`${market.title}, ${optionLabel}: ${odd}`}
-                      label={optionLabel}
+                      ariaLabel={`${market.title}, ${option.label}: ${odd}`}
+                      label={option.label}
                       value={odd}
                       isSelected={isSelected}
                       onClick={() => toggleSelection(market.key, option.key)}

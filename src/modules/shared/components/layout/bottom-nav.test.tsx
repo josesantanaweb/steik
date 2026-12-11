@@ -51,7 +51,7 @@ describe("BottomNav", () => {
     expect(screen.getByText("Dashboard")).toBeInTheDocument();
     expect(screen.getByText("Equipos")).toBeInTheDocument();
     expect(screen.getByText("Partidos")).toBeInTheDocument();
-    expect(screen.getByText("Historial")).toBeInTheDocument();
+    expect(screen.getByText("Mis apuestas")).toBeInTheDocument();
   });
 
   it("labels the center button for assistive technology", () => {
@@ -89,7 +89,7 @@ describe("BottomNav", () => {
   it("highlights the active regular item with the primary color", () => {
     renderAt(ROUTES.HISTORY);
 
-    expect(screen.getByRole("link", { name: /Historial/ })).toHaveClass(
+    expect(screen.getByRole("link", { name: /Mis apuestas/ })).toHaveClass(
       "text-primary"
     );
     expect(screen.getByRole("link", { name: /Partidos/ })).toHaveClass(

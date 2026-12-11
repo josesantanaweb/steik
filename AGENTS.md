@@ -68,9 +68,10 @@ src/modules/<name>/
 | `teams` | Team catalog UI and CRUD actions backed by Prisma |
 | `leagues` | League CRUD actions backed by Prisma |
 | `matches` | Match catalog UI and CRUD actions backed by Prisma |
+| `bets` | Mis apuestas summary and filterable history UI |
 | `shared` | Generic infrastructure: UI primitives, layout (`AppLayout`, `Header`, `BottomNav`), guards, stores, utils |
 
-Domain modules for bets and dashboard are not created yet. See `TODO.md`.
+Domain module for dashboard is not created yet. See `TODO.md`.
 
 ### Shared infrastructure (`src/modules/shared/`)
 
@@ -90,7 +91,7 @@ shared/
 
 Defined in `src/constants/navigation.ts` (`BOTTOM_NAV_ITEMS`), rendered by `shared/components/layout/bottom-nav.tsx`.
 
-Order: Dashboard (`/`) · Equipos (`/teams`) · **Nueva apuesta** (`/bets/new`, center diamond button) · Partidos (`/matches`) · Historial (`/history`).
+Order: Dashboard (`/`) · Equipos (`/teams`) · **Nueva apuesta** (`/bets/new`, center diamond button) · Partidos (`/matches`) · Mis apuestas (`/history`).
 
 Icons come from **Lucide React** only.
 

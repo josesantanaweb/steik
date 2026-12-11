@@ -23,7 +23,7 @@ export const OddsButton = ({
       aria-pressed={isSelected}
       onClick={onClick}
       className={cn(
-        "border-stroke bg-canvas/50 focus-visible:ring-primary flex min-h-14 w-full cursor-pointer flex-col items-center justify-center rounded-xl border px-2 py-2 transition-colors focus-visible:ring-2 focus-visible:outline-none",
+        "border-stroke bg-canvas/50 focus-visible:ring-primary flex min-h-10 w-full cursor-pointer items-center justify-between rounded-xl border px-2 py-2 transition-colors focus-visible:ring-2 focus-visible:outline-none",
         isSelected && "border-primary bg-primary",
       )}
     >
@@ -32,7 +32,7 @@ export const OddsButton = ({
       </span>
       <span
         className={cn(
-          "text-base font-semibold text-white",
+          "text-sm font-semibold text-white",
           isSelected && "text-canvas",
         )}
       >

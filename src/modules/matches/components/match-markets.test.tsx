@@ -51,18 +51,18 @@ describe("MatchMarkets", () => {
     expect(screen.getAllByText(/2\.5 Goles/)).toHaveLength(2);
     expect(screen.getAllByText(/0\.5 Goles/)).toHaveLength(4);
     const totalGoalsOption = screen.getByRole("button", {
-      name: "Total de goles, Más de 2.5 Goles: 1.90",
+      name: "Total de goles, +2.5 Goles: 1.90",
     });
     expect(totalGoalsOption).toBeInTheDocument();
     expect(totalGoalsOption.querySelectorAll("span")).toHaveLength(2);
     expect(
       screen.getByRole("button", {
-        name: "Total de goles (Real Madrid), Menos de 0.5 Goles: 6.00",
+        name: "Total de goles (Real Madrid), -0.5 Goles: 6.00",
       }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("button", {
-        name: "Total de goles (Roma), Más de 0.5 Goles: 1.08",
+        name: "Total de goles (Roma), +0.5 Goles: 1.08",
       }),
     ).toBeInTheDocument();
   });
@@ -89,13 +89,13 @@ describe("MatchMarkets", () => {
     renderMatchMarkets();
 
     const matchGoals = screen.getByRole("button", {
-      name: "Total de goles, Más de 2.5 Goles: 1.90",
+      name: "Total de goles, +2.5 Goles: 1.90",
     });
     const homeGoals = screen.getByRole("button", {
-      name: "Total de goles (Real Madrid), Más de 0.5 Goles: 1.10",
+      name: "Total de goles (Real Madrid), +0.5 Goles: 1.10",
     });
     const awayGoals = screen.getByRole("button", {
-      name: "Total de goles (Roma), Menos de 0.5 Goles: 7.00",
+      name: "Total de goles (Roma), -0.5 Goles: 7.00",
     });
 
     await user.click(matchGoals);

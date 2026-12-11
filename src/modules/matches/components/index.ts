@@ -6,6 +6,5 @@ export * from "./match-list";
 export * from "./match-markets";
 export * from "./league-logo";
 export * from "./match-team-side";
-export * from "./odds-grid";
 export * from "./upcoming-match-card";
 export * from "./upcoming-matches";

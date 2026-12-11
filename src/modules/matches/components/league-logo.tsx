@@ -12,7 +12,7 @@ export const LeagueLogo = ({ src, name }: LeagueLogoProps): ReactElement => {
   const [hasError, setHasError] = useState(false);
 
   if (hasError) {
-    return <Trophy size={18} strokeWidth={2} aria-hidden="true" />;
+    return <Trophy size={14} strokeWidth={2} aria-hidden="true" />;
   }
 
   return (

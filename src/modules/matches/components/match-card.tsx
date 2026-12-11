@@ -8,7 +8,6 @@ import { MATCH_LEAGUE_LOGOS, type Match } from "@/modules/matches/types";
 import { formatKickoffDate, formatKickoffTime } from "@/modules/matches/utils";
 import { LeagueLogo } from "./league-logo";
 import { MatchTeamSide } from "./match-team-side";
-import { OddsGrid } from "./odds-grid";
 
 interface MatchCardProps {
   match: Match;
@@ -68,8 +67,6 @@ export const MatchCard = ({
           <MatchTeamSide team={match.awayTeam} />
         </div>
       </div>
-
-      <OddsGrid odds={match.odds} className="pointer-events-none mt-4" />
     </article>
   );
 };

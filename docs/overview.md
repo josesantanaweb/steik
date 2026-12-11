@@ -25,7 +25,7 @@
 | Equipos | `/teams` | Placeholder |
 | Nueva apuesta (botón central) | `/bets/new` | Placeholder |
 | Partidos | `/matches` | Placeholder |
-| Historial | `/history` | Placeholder |
+| Mis apuestas | `/history` | Resumen e historial |
 
 Login (`/login`) y registro (`/register`) están fuera de la barra inferior.
 

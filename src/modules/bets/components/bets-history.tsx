@@ -1,0 +1,47 @@
+"use client";
+
+import { useMemo, useState, type ReactElement } from "react";
+import { BetType, type BetHistoryEntry } from "@/modules/bets/types";
+import { filterBetsByType } from "../utils";
+import { BetHistoryItem } from "./bet-history-item";
+import { BetTypeFilter } from "./bet-type-filter";
+
+interface BetsHistoryProps {
+  bets: BetHistoryEntry[];
+}
+
+export const BetsHistory = ({ bets }: BetsHistoryProps): ReactElement => {
+  const [activeType, setActiveType] = useState<BetType>(BetType.COMBINED);
+  const visibleBets = useMemo(
+    () => filterBetsByType(bets, activeType),
+    [bets, activeType],
+  );
+
+  return (
+    <section aria-label="Historial de apuestas" className="px-5 pb-5">
+      <header className="flex items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <h2 className="text-base font-semibold text-white">Resultados</h2>
+          <span className="bg-surface text-body rounded-sm px-2 py-0.5 text-sm font-medium">
+            {visibleBets.length}
+          </span>
+        </div>
+        <BetTypeFilter value={activeType} onChange={setActiveType} />
+      </header>
+
+      {visibleBets.length > 0 ? (
+        <ul className="mt-2">
+          {visibleBets.map((bet) => (
+            <li key={bet.id}>
+              <BetHistoryItem bet={bet} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="text-body py-10 text-center text-sm">
+          No hay apuestas de este tipo.
+        </p>
+      )}
+    </section>
+  );
+};

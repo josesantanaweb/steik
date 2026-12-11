@@ -27,5 +27,5 @@ export const BOTTOM_NAV_ITEMS: BottomNavItem[] = [
     isCenter: true,
   },
   { key: "matches", label: "Partidos", href: ROUTES.MATCHES, icon: CalendarDays },
-  { key: "history", label: "Historial", href: ROUTES.HISTORY, icon: History },
+  { key: "my-bets", label: "Mis apuestas", href: ROUTES.HISTORY, icon: History },
 ];
