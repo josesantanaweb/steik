@@ -3,6 +3,7 @@
 import { useMemo, useState, type ReactElement } from "react";
 import { BetType, type BetHistoryEntry } from "@/modules/bets/types";
 import { filterBetsByType } from "../utils";
+import { BetDetailModal } from "./bet-detail-modal";
 import { BetHistoryItem } from "./bet-history-item";
 import { BetTypeFilter } from "./bet-type-filter";
 
@@ -12,6 +13,8 @@ interface BetsHistoryProps {
 
 export const BetsHistory = ({ bets }: BetsHistoryProps): ReactElement => {
   const [activeType, setActiveType] = useState<BetType>(BetType.COMBINED);
+  const [selectedBet, setSelectedBet] = useState<BetHistoryEntry | null>(null);
+  const [isDetailOpen, setIsDetailOpen] = useState(false);
   const visibleBets = useMemo(
     () => filterBetsByType(bets, activeType),
     [bets, activeType],
@@ -33,7 +36,13 @@ export const BetsHistory = ({ bets }: BetsHistoryProps): ReactElement => {
         <ul className="mt-2">
           {visibleBets.map((bet) => (
             <li key={bet.id}>
-              <BetHistoryItem bet={bet} />
+              <BetHistoryItem
+                bet={bet}
+                onSelect={(selected) => {
+                  setSelectedBet(selected);
+                  setIsDetailOpen(true);
+                }}
+              />
             </li>
           ))}
         </ul>
@@ -42,6 +51,12 @@ export const BetsHistory = ({ bets }: BetsHistoryProps): ReactElement => {
           No hay apuestas de este tipo.
         </p>
       )}
+
+      <BetDetailModal
+        bet={selectedBet}
+        isOpen={isDetailOpen}
+        onClose={() => setIsDetailOpen(false)}
+      />
     </section>
   );
 };

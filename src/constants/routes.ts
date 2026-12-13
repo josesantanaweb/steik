@@ -4,7 +4,7 @@ export const ROUTES = {
   TEAM_DETAIL: (slug: string) => `/teams/${slug}`,
   MATCHES: "/matches",
   MATCH_DETAIL: (id: string) => `/matches/${id}`,
-  HISTORY: "/history",
+  MY_BETS: "/my-bets",
   NEW_BET: "/bets/new",
   LOGIN: "/login",
   REGISTER: "/register",

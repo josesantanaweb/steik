@@ -91,7 +91,7 @@ shared/
 
 Defined in `src/constants/navigation.ts` (`BOTTOM_NAV_ITEMS`), rendered by `shared/components/layout/bottom-nav.tsx`.
 
-Order: Dashboard (`/`) · Equipos (`/teams`) · **Nueva apuesta** (`/bets/new`, center diamond button) · Partidos (`/matches`) · Mis apuestas (`/history`).
+Order: Dashboard (`/`) · Equipos (`/teams`) · **Nueva apuesta** (`/bets/new`, center diamond button) · Partidos (`/matches`) · Mis apuestas (`/my-bets`).
 
 Icons come from **Lucide React** only.
 

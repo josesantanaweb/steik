@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { getFakeBetHistory } from "../utils";
 import { BetsHistory } from "./bets-history";
@@ -30,6 +30,27 @@ describe("BetsHistory", () => {
     expect(
       screen.queryByText("Real Madrid vs Barcelona"),
     ).not.toBeInTheDocument();
+  });
+
+  it("opens and closes the selected bet detail", async () => {
+    const user = userEvent.setup();
+    render(<BetsHistory bets={getFakeBetHistory()} />);
+
+    await user.click(
+      screen.getByRole("button", {
+        name: "Ver detalle de Real Madrid vs Arsenal, apuesta #1048",
+      }),
+    );
+
+    const dialog = screen.getByRole("dialog", { name: "Detalle de apuesta" });
+    expect(within(dialog).getByText("Real Madrid Gana")).toBeInTheDocument();
+    expect(within(dialog).getByText("$50.00")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Cerrar modal" }));
+
+    await waitFor(() => {
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    });
   });
 
   it("shows an empty state when the selected type has no bets", () => {

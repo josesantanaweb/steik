@@ -17,9 +17,13 @@ export interface BetHistoryEntry {
   date: string;
   day: string;
   month: string;
+  league: string;
+  kickoffTime: string;
   title: string;
   market: string;
+  selection: string;
   reference: number;
   stake: number;
+  odds: number;
   status: BetHistoryStatus;
 }

@@ -1,3 +1,4 @@
+export * from "./bottom-sheet-modal";
 export * from "./logo";
 export * from "./avatar";
 export * from "./input";

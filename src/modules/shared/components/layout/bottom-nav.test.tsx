@@ -41,7 +41,7 @@ describe("BottomNav", () => {
       ROUTES.TEAMS,
       ROUTES.NEW_BET,
       ROUTES.MATCHES,
-      ROUTES.HISTORY,
+      ROUTES.MY_BETS,
     ]);
   });
 
@@ -87,7 +87,7 @@ describe("BottomNav", () => {
   });
 
   it("highlights the active regular item with the primary color", () => {
-    renderAt(ROUTES.HISTORY);
+    renderAt(ROUTES.MY_BETS);
 
     expect(screen.getByRole("link", { name: /Mis apuestas/ })).toHaveClass(
       "text-primary"

@@ -20,6 +20,6 @@ describe("isActiveRoute", () => {
   });
 
   it("does not match unrelated routes", () => {
-    expect(isActiveRoute("/history", "/teams")).toBe(false);
+    expect(isActiveRoute("/my-bets", "/teams")).toBe(false);
   });
 });

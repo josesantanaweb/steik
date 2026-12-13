@@ -25,7 +25,7 @@
 | Equipos | `/teams` | Placeholder |
 | Nueva apuesta (botón central) | `/bets/new` | Placeholder |
 | Partidos | `/matches` | Placeholder |
-| Mis apuestas | `/history` | Resumen e historial |
+| Mis apuestas | `/my-bets` | Resumen e historial |
 
 Login (`/login`) y registro (`/register`) están fuera de la barra inferior.
 
@@ -35,7 +35,7 @@ Login (`/login`) y registro (`/register`) están fuera de la barra inferior.
 src/
 ├── app/
 │   ├── (auth)/          # login, register
-│   ├── (main)/          # dashboard, teams, matches, history, bets/new
+│   ├── (main)/          # dashboard, teams, matches, my-bets, bets/new
 │   └── api/auth/        # login, register, me, google
 ├── constants/           # config, rutas, assets, navegación
 ├── lib/                 # db (Prisma), auth (JWT), api (fetch), pagination
