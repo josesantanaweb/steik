@@ -31,17 +31,17 @@ export const BetHistoryItem = ({
         <span aria-hidden="true" className="bg-stroke h-full w-px" />
 
         <span className="min-w-0">
-          <span className="block text-sm leading-snug font-semibold text-white sm:text-base">
+          <span className="block text-base leading-snug font-semibold text-white">
             {bet.title}
           </span>
-          <span className="text-body mt-1 block truncate text-xs sm:text-sm">
+          <span className="text-body mt-1 block truncate text-xs">
             {bet.market} · #{bet.reference}
           </span>
         </span>
 
         <span className="flex flex-col items-end justify-center gap-1">
           <BetStatusBadge status={bet.status} />
-          <span className="text-body text-xs whitespace-nowrap sm:text-sm">
+          <span className="text-body text-xs whitespace-nowrap">
             {formatPrice(bet.stake)} Apostados
           </span>
         </span>
