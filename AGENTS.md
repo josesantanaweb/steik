@@ -69,9 +69,8 @@ src/modules/<name>/
 | `leagues` | League CRUD actions backed by Prisma |
 | `matches` | Match catalog UI and CRUD actions backed by Prisma |
 | `bets` | Mis apuestas summary and filterable history UI |
+| `dashboard` | Overview metrics, earnings chart, stake advisor and top teams |
 | `shared` | Generic infrastructure: UI primitives, layout (`AppLayout`, `Header`, `BottomNav`), guards, stores, utils |
-
-Domain module for dashboard is not created yet. See `TODO.md`.
 
 ### Shared infrastructure (`src/modules/shared/`)
 
@@ -148,6 +147,7 @@ src/
 | State — client | Zustand |
 | Validation | Zod |
 | Icons | Lucide React |
+| Charts | Recharts |
 | Linting | ESLint (next/core-web-vitals + typescript + prettier) |
 | Formatting | Prettier — semicolons, double quotes, trailing commas, tailwindcss plugin |
 | Font | Outfit (`next/font/google` → `--font-sans`) |

@@ -8,6 +8,27 @@ describe("formatPrice", () => {
     );
   });
 
+  it("formats prices without grouping when requested", () => {
+    expect(
+      formatPrice(1000, {
+        locale: "en-US",
+        currency: "USD",
+        useGrouping: false,
+      }),
+    ).toBe("$1000.00");
+  });
+
+  it("supports whole dollar amounts", () => {
+    expect(
+      formatPrice(50000, {
+        locale: "en-US",
+        currency: "USD",
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0,
+      }),
+    ).toBe("$50,000");
+  });
+
   it("uses Mexican pesos by default", () => {
     expect(formatPrice(20)).toBe("$20.00");
   });

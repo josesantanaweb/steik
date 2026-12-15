@@ -5,6 +5,9 @@ type PriceValue = Decimal | number | null | undefined;
 type FormatPriceOptions = {
   locale?: string;
   currency?: string;
+  useGrouping?: boolean;
+  minimumFractionDigits?: number;
+  maximumFractionDigits?: number;
 };
 
 export function formatPrice(
@@ -15,12 +18,19 @@ export function formatPrice(
   const num = Number(price);
   if (Number.isNaN(num)) return "";
 
-  const { locale = "es-MX", currency = "MXN" } = options;
+  const {
+    locale = "es-MX",
+    currency = "MXN",
+    useGrouping = true,
+    minimumFractionDigits = 2,
+    maximumFractionDigits = 2,
+  } = options;
 
   return new Intl.NumberFormat(locale, {
     style: "currency",
     currency,
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
+    minimumFractionDigits,
+    maximumFractionDigits,
+    useGrouping,
   }).format(num);
 }

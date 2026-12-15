@@ -16,12 +16,13 @@
 | Estado cliente | Zustand |
 | Validación | Zod |
 | Iconos | Lucide React |
+| Gráficas | Recharts |
 
 ## Navegación (barra inferior)
 
 | Pestaña | Ruta | Estado |
 |---|---|---|
-| Dashboard | `/` | Placeholder |
+| Dashboard | `/` | Resumen, gráfica de ganancias y mejores equipos |
 | Equipos | `/teams` | Placeholder |
 | Nueva apuesta (botón central) | `/bets/new` | Placeholder |
 | Partidos | `/matches` | Placeholder |
