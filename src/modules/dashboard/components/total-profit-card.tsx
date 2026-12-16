@@ -12,12 +12,12 @@ export const TotalProfitCard = ({
   profitChange,
 }: TotalProfitCardProps): ReactElement => {
   return (
-    <article className="border-stroke bg-surface rounded-2xl border p-5">
+    <article className="border-stroke bg-surface rounded-2xl border p-5 h-18 flex flex-col justify-center">
       <h2 className="text-body text-xs font-semibold uppercase">
         Beneficio total
       </h2>
       <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <p className="text-xl leading-none font-bold tracking-tight text-white">
+        <p className="text-lg leading-none font-bold tracking-tight text-white">
           {formatPrice(totalProfit, {
             locale: "en-US",
             currency: "USD",

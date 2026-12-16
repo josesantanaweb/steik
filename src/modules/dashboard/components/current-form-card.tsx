@@ -17,12 +17,12 @@ export const CurrentFormCard = ({
   ).length;
 
   return (
-    <article className="border-stroke bg-surface flex items-center justify-between gap-4 rounded-2xl border p-5">
+    <article className="border-stroke bg-surface flex items-center justify-between gap-4 rounded-2xl border p-5 h-18">
       <div>
         <h2 className="text-body text-xs font-semibold uppercase">
           Forma actual
         </h2>
-        <p className="mt-2 text-xl leading-none font-bold text-white uppercase">
+        <p className="mt-2 text-lg leading-none font-bold text-white capitalize">
           {wins} ganadas
         </p>
       </div>

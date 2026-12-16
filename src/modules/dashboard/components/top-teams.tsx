@@ -12,10 +12,10 @@ export const TopTeams = ({ teams }: TopTeamsProps): ReactElement => {
   return (
     <section
       aria-labelledby="top-teams-title"
-      className="border-stroke bg-surface rounded-2xl border px-5 py-3 flex flex-col gap-3"
+      className="border-stroke bg-surface rounded-2xl border p-5 flex flex-col gap-6"
     >
       <div className="flex items-center justify-between gap-4">
-        <h2 id="top-teams-title" className="text-xl font-semibold text-white">
+        <h2 id="top-teams-title" className="text-lg font-semibold text-white">
           Mejores equipos
         </h2>
         <p className="text-body text-right text-xs font-medium">
@@ -23,13 +23,12 @@ export const TopTeams = ({ teams }: TopTeamsProps): ReactElement => {
         </p>
       </div>
 
-      <ul className="flex flex-col gap-2">
-        {teams.map((team, index) => (
+      <ul className="flex flex-col gap-3">
+        {teams.map((team) => (
           <li
             key={team.id}
             className={cn(
               "flex items-center gap-3",
-              index < teams.length - 1 && "border-stroke border-b pb-2",
             )}
           >
             <TeamLogo src={team.logo} name={team.name} className="size-12" />

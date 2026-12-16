@@ -63,7 +63,7 @@ export const BottomNav = (): ReactElement => {
   return (
     <nav
       aria-label="Navegación principal"
-      className="fixed right-0 bottom-5 left-0 z-50 mx-auto w-[90%] md:max-w-md"
+      className="fixed right-0 bottom-0 left-0 z-50 mx-auto w-[90%] md:max-w-md"
     >
       <ul className="bg-surface border-stroke relative flex h-15 items-center border-t px-2">
         {BOTTOM_NAV_ITEMS.map((item) => {

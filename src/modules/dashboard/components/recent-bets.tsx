@@ -17,10 +17,10 @@ export const RecentBets = ({ bets }: RecentBetsProps): ReactElement => {
   return (
     <section
       aria-labelledby="recent-bets-title"
-      className="border-stroke bg-surface rounded-2xl border p-5"
+      className="border-stroke bg-surface rounded-2xl border p-5 flex flex-col gap-5"
     >
       <div className="flex items-center justify-between gap-4">
-        <h2 id="recent-bets-title" className="text-xl font-semibold text-white">
+        <h2 id="recent-bets-title" className="text-lg font-semibold text-white">
           Apuestas recientes
         </h2>
         <Link
@@ -31,7 +31,7 @@ export const RecentBets = ({ bets }: RecentBetsProps): ReactElement => {
         </Link>
       </div>
 
-      <ul className="mt-2">
+      <ul className="flex flex-col gap-4">
         {bets.map((bet) => (
           <li key={bet.id}>
             <BetHistoryItem

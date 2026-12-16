@@ -17,11 +17,11 @@ export const PageTitle = ({
 }: PageTitleProps): ReactElement => {
   return (
     <div
-      className={cn("flex items-center gap-3 px-5 py-5", className)}
+      className={cn("flex items-center gap-3 p-5", className)}
       {...props}
     >
       {showBackButton && <BackButton />}
-      <h1 className="min-w-0 flex-1 text-xl leading-7 font-semibold text-white">
+      <h1 className="min-w-0 flex-1 text-2xl leading-7 font-semibold text-white">
         {title}
       </h1>
       {action}

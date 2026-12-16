@@ -8,12 +8,12 @@ interface YieldCardProps {
 
 export const YieldCard = ({ value }: YieldCardProps): ReactElement => {
   return (
-    <article className="border-stroke bg-surface flex items-center justify-between rounded-2xl border p-5">
+    <article className="bg-surface p-5 h-18 flex  border border-stroke rounded-2xl flex-col justify-center">
       <div>
         <h2 className="text-body text-xs font-semibold uppercase">
           Rendimiento
         </h2>
-        <p className="text-primary mt-2 text-xl leading-none font-bold">
+        <p className="text-primary mt-2 text-lg leading-none font-bold">
           {value > 0 ? "+" : ""}
           {formatPercentage(value, 2)}
         </p>

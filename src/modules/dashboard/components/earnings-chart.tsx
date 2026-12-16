@@ -28,11 +28,11 @@ export const EarningsChart = ({
   return (
     <section
       aria-labelledby="earnings-title"
-      className="border-stroke bg-surface rounded-2xl border p-5"
+      className="border-stroke bg-surface rounded-2xl border p-5 flex flex-col"
     >
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 id="earnings-title" className="text-xl font-semibold text-white">
+          <h2 id="earnings-title" className="text-lg font-semibold text-white">
             Ganancias
           </h2>
           <p className="text-body text-xs font-medium">Performance</p>
@@ -64,7 +64,7 @@ export const EarningsChart = ({
       <div
         role="img"
         aria-label={`Ganancias del período ${selectedPeriod?.label ?? period}`}
-        className="mt-5 h-56 w-full"
+        className="h-56 w-full"
       >
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={earnings[period]}>

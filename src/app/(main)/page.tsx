@@ -27,8 +27,8 @@ export default function DashboardPage() {
 
   return (
     <>
-      <PageTitle title={PAGE_TITLES.DASHBOARD} className="pb-2" />
-      <div className="flex flex-col gap-4 px-5 pb-5">
+      <PageTitle title={PAGE_TITLES.DASHBOARD} />
+      <div className="flex flex-col gap-4 px-5">
         <DashboardStats data={overview} />
         <EarningsChart earnings={earnings} />
         <StakeAdvisor recommendation={stakeRecommendation} />

@@ -13,21 +13,21 @@ export const DailyEfficiency = ({
   return (
     <section
       aria-labelledby="daily-efficiency-title"
-      className="border-stroke bg-surface rounded-2xl border p-5"
+      className="border-stroke bg-surface rounded-2xl border p-5 flex flex-col gap-6"
     >
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex items-center justify-between">
         <h2
           id="daily-efficiency-title"
-          className="text-xl font-semibold text-white"
+          className="text-lg font-semibold text-white"
         >
           Eficiencia diaria
         </h2>
-        <CalendarDays aria-hidden="true" className="text-body size-5" />
+        <CalendarDays aria-hidden="true" className="text-body size-4" />
       </div>
 
       <ol
         aria-label="Eficiencia por día de la semana"
-        className="mt-6 grid grid-cols-7 gap-2"
+        className="grid grid-cols-7 gap-2"
       >
         {efficiency.map((point) => (
           <li
@@ -55,7 +55,7 @@ export const DailyEfficiency = ({
         ))}
       </ol>
 
-      <div className="border-stroke mt-7 flex flex-wrap items-center justify-between gap-3 border-t pt-4">
+      <div className="border-stroke flex flex-wrap items-center justify-between gap-3 border-t pt-4">
         <span className="text-body flex items-center gap-2 text-xs font-medium">
           <span
             aria-hidden="true"

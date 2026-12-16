@@ -16,41 +16,45 @@ export const StakeAdvisor = ({
   return (
     <section
       aria-labelledby="stake-advisor-title"
-      className="bg-primary text-canvas rounded-2xl p-5"
+      className="bg-primary text-canvas rounded-2xl p-5 flex flex-col gap-3"
     >
       <div className="flex items-center gap-2">
         <AlertTriangle aria-hidden="true" className="size-4" />
         <p className="text-xs font-semibold uppercase">Asesor de apuesta</p>
       </div>
-      <h2 id="stake-advisor-title" className="mt-3 text-2xl font-bold">
-        Recomendación de stake
-      </h2>
-      <p className="mt-2 text-sm">
-        Basado en tu saldo actual ({formatPrice(recommendation.bankroll, {
-          locale: "en-US",
-          currency: "USD",
-          minimumFractionDigits: 0,
-          maximumFractionDigits: 0,
-        })}) y un {formatPercentage(recommendation.weeklyWinRate)} de aciertos
-        esta semana.
-      </p>
+      <div className="flex flex-col">
+        <h2 id="stake-advisor-title" className="text-xl font-bold">
+          Recomendación de stake
+        </h2>
+        <p className="text-sm">
+          Basado en tu saldo actual (
+          {formatPrice(recommendation.bankroll, {
+            locale: "en-US",
+            currency: "USD",
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 0,
+          })}
+          ) y un {formatPercentage(recommendation.weeklyWinRate)} de aciertos
+          esta semana.
+        </p>
+      </div>
 
-      <div className="bg-canvas/30 mt-5 rounded-xl p-4">
-        <p className="text-primary text-3xl font-bold">
+      <div className="bg-canvas/40 rounded-xl p-4 h-18 flex flex-col justify-center">
+        <p className="text-primary text-2xl font-bold">
           {formatPrice(recommendation.amount, {
             locale: "en-US",
             currency: "USD",
             useGrouping: false,
           })}
         </p>
-        <p className="text-primary mt-1 text-xs font-semibold uppercase">
+        <p className="text-primary text-xs font-semibold uppercase">
           Valor de unidad {recommendation.unitMultiplier}X
         </p>
       </div>
 
       <Link
         href={ROUTES.NEW_BET}
-        className="focus-visible:ring-canvas mt-4 flex items-center justify-center rounded-lg bg-white px-4 py-3 text-center text-sm font-bold uppercase outline-none transition-colors hover:bg-white/90 focus-visible:ring-2"
+        className="focus-visible:ring-canvas flex items-center justify-center rounded-lg bg-white px-4 py-3 text-center text-sm font-bold uppercase outline-none transition-colors hover:bg-white/90 focus-visible:ring-2"
       >
         Aplicar a la próxima apuesta
       </Link>
