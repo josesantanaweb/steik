@@ -71,7 +71,7 @@ export const BetTypeFilter = ({
         <div
           role="listbox"
           aria-label="Tipos de apuesta"
-          className="bg-surface border-stroke absolute top-[calc(100%+4px)] right-0 z-50 min-w-full overflow-hidden rounded-lg border py-1 shadow-lg"
+          className="bg-surface border-stroke absolute top-[calc(100%+4px)] right-0 z-50 min-w-full overflow-hidden rounded-lg border shadow-lg"
         >
           {BET_TYPE_OPTIONS.map((option) => (
             <button

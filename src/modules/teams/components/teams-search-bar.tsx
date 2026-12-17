@@ -60,7 +60,7 @@ export const TeamsSearchBar = ({
         aria-label="Buscar equipos"
         onChange={(event) => onValueChange(event.target.value)}
         onKeyDown={handleKeyDown}
-        className="min-w-0 flex-1 bg-transparent p-0 text-lg leading-7 text-white outline-none [&::-webkit-search-cancel-button]:appearance-none placeholder:text-body"
+        className="min-w-0 flex-1 bg-transparent p-0 text-base leading-7 text-white outline-none [&::-webkit-search-cancel-button]:appearance-none placeholder:text-body"
       />
       <button
         type="button"

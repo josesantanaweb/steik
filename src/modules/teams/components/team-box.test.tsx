@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import type { Team } from "@/modules/teams/types";
-import { TeamCard } from "./team-card";
+import { TeamBox } from "./team-box";
 
 const team: Team = {
   id: "arsenal-id",
@@ -12,10 +12,10 @@ const team: Team = {
   form: [],
 };
 
-describe("TeamCard", () => {
+describe("TeamBox", () => {
   it("renders the team name and its league label", () => {
     render(
-      <TeamCard team={team} isFavorite={false} onToggleFavorite={vi.fn()} />,
+      <TeamBox team={team} isFavorite={false} onToggleFavorite={vi.fn()} />,
     );
 
     expect(
@@ -26,7 +26,7 @@ describe("TeamCard", () => {
 
   it("shows the logo image", () => {
     render(
-      <TeamCard team={team} isFavorite={false} onToggleFavorite={vi.fn()} />,
+      <TeamBox team={team} isFavorite={false} onToggleFavorite={vi.fn()} />,
     );
 
     expect(screen.getByRole("img", { name: "Arsenal" })).toHaveAttribute(
@@ -37,7 +37,7 @@ describe("TeamCard", () => {
 
   it("offers to add the team to favorites when not favorite", () => {
     render(
-      <TeamCard team={team} isFavorite={false} onToggleFavorite={vi.fn()} />,
+      <TeamBox team={team} isFavorite={false} onToggleFavorite={vi.fn()} />,
     );
 
     expect(
@@ -46,7 +46,7 @@ describe("TeamCard", () => {
   });
 
   it("offers to remove the team from favorites when favorite", () => {
-    render(<TeamCard team={team} isFavorite onToggleFavorite={vi.fn()} />);
+    render(<TeamBox team={team} isFavorite onToggleFavorite={vi.fn()} />);
 
     expect(
       screen.getByRole("button", { name: "Quitar Arsenal de favoritos" }),
@@ -55,7 +55,7 @@ describe("TeamCard", () => {
 
   it("links to the team detail page", () => {
     render(
-      <TeamCard team={team} isFavorite={false} onToggleFavorite={vi.fn()} />,
+      <TeamBox team={team} isFavorite={false} onToggleFavorite={vi.fn()} />,
     );
 
     expect(
@@ -66,7 +66,7 @@ describe("TeamCard", () => {
   it("calls onToggleFavorite with the team id", () => {
     const onToggleFavorite = vi.fn();
     render(
-      <TeamCard
+      <TeamBox
         team={team}
         isFavorite={false}
         onToggleFavorite={onToggleFavorite}

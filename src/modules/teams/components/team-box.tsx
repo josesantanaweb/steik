@@ -9,17 +9,17 @@ import type { Team } from "@/modules/teams/types";
 import { TeamLogo } from "./team-logo";
 import { TeamFormBars } from "./team-form-bars";
 
-interface TeamCardProps {
+interface TeamBoxProps {
   team: Team;
   isFavorite: boolean;
   onToggleFavorite: (teamId: string) => void;
 }
 
-export const TeamCard = ({
+export const TeamBox = ({
   team,
   isFavorite,
   onToggleFavorite,
-}: TeamCardProps): ReactElement => {
+}: TeamBoxProps): ReactElement => {
   return (
     <article className="border-stroke bg-surface relative flex items-center gap-4 rounded-2xl border p-4">
       <Link
@@ -28,15 +28,19 @@ export const TeamCard = ({
         className="absolute inset-0 rounded-2xl focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-canvas focus-visible:outline-none"
       />
 
-      <TeamLogo
-        src={team.logo}
-        name={team.name}
-        className="pointer-events-none"
-      />
+      <div className="flex items-center gap-2 flex-1 min-w-0 ">
+        <TeamLogo
+          src={team.logo}
+          name={team.name}
+          className="pointer-events-none"
+        />
 
-      <div className="pointer-events-none flex min-w-0 flex-1 flex-col">
-        <h2 className="truncate font-semibold text-white">{team.name}</h2>
-        <span className="text-body truncate text-sm">{team.league.name}</span>
+        <div className="pointer-events-none flex flex-col">
+          <h2 className="truncate font-semibold text-white text-sm">
+            {team.name}
+          </h2>
+          <span className="text-body truncate text-xs">{team.league.name}</span>
+        </div>
       </div>
 
       <TeamFormBars results={team.form} className="pointer-events-none" />
@@ -52,7 +56,7 @@ export const TeamCard = ({
         size={20}
         strokeWidth={2}
         aria-hidden="true"
-        className="pointer-events-none text-white"
+        className="pointer-events-none text-body"
       />
     </article>
   );

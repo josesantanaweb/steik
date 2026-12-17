@@ -7,6 +7,7 @@ export * from "./team-form-bars";
 export * from "./recent-form";
 export * from "./recommended-market";
 export * from "./team-statistics";
-export * from "./team-card";
+export * from "./team-box";
+export * from "./team-box-skeleton";
 export * from "./team-detail-card";
 export * from "./team-list";

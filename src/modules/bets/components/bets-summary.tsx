@@ -17,14 +17,11 @@ export const BetsSummary = ({
       <div className="bg-primary text-canvas relative overflow-hidden rounded-[28px]">
         <div className="px-4 pt-4">
           <div className="flex items-center justify-between gap-4">
-            <p className="text-sm font-bold tracking-widest uppercase">
+            <p className="text-xs font-bold tracking-widest uppercase">
               Dinero en juego
             </p>
-            <p className="text-xs tracking-widest uppercase">
-              Resumen
-            </p>
           </div>
-          <p className="mt-2 text-4xl leading-none font-bold tracking-tight">
+          <p className="mt-2 text-3xl leading-none font-bold tracking-tight">
             {formatPrice(moneyInPlay)}
           </p>
         </div>
@@ -42,11 +39,11 @@ export const BetsSummary = ({
 
         <div className="grid grid-cols-2 p-4">
           <div className="pr-5">
-            <p className="text-sm uppercase font-semibold">Balance</p>
+            <p className="text-xs uppercase font-semibold">Balance</p>
             <p className="text-2xl font-bold">{formatPrice(balance)}</p>
           </div>
           <div className="border-canvas/30 border-l pl-4">
-            <p className="text-sm uppercase font-semibold">Apuestas</p>
+            <p className="text-xs uppercase font-semibold">Apuestas</p>
             <p className="text-2xl font-bold">{betsCount}</p>
           </div>
         </div>

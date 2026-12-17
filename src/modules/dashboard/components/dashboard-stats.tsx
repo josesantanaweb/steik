@@ -13,7 +13,7 @@ export const DashboardStats = ({
   data,
 }: DashboardStatsProps): ReactElement => {
   return (
-    <section aria-label="Resumen general" className="flex flex-col gap-4">
+    <section aria-label="Resumen general" className="flex flex-col gap-3">
       <TotalProfitCard
         totalProfit={data.totalProfit}
         profitChange={data.profitChange}

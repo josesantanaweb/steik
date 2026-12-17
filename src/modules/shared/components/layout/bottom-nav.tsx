@@ -28,8 +28,8 @@ const NavLink = ({ item, isActive }: NavItemProps): ReactElement => {
         isActive ? "text-primary" : "text-body hover:text-white"
       )}
     >
-      <Icon size={22} strokeWidth={2} />
-      <span className="text-[11px] font-medium">{item.label}</span>
+      <Icon size={20} strokeWidth={2} />
+      <span className="text-[10px] font-medium">{item.label}</span>
     </Link>
   );
 };
@@ -43,13 +43,13 @@ const CenterButton = ({ item, isActive }: NavItemProps): ReactElement => {
       aria-label={item.label}
       aria-current={isActive ? "page" : undefined}
       className={cn(
-        "group relative -top-8 flex h-14 w-14 items-center justify-center rounded-2xl",
+        "group relative -top-7 flex size-12 items-center justify-center rounded-2xl",
         FOCUS_RING
       )}
     >
       <span className="from-secondary to-primary absolute inset-0 rotate-45 rounded-2xl bg-linear-to-t shadow-[0_8px_24px_rgba(152,237,32,0.3)] transition-transform group-active:scale-95" />
       <Icon
-        size={26}
+        size={22}
         strokeWidth={2.5}
         className="text-canvas relative z-10"
       />

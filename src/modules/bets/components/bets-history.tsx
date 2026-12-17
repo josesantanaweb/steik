@@ -21,11 +21,11 @@ export const BetsHistory = ({ bets }: BetsHistoryProps): ReactElement => {
   );
 
   return (
-    <section aria-label="Historial de apuestas" className="px-5 pb-5">
+    <section aria-label="Historial de apuestas" className="px-5 pb-5 flex flex-col gap-4">
       <header className="flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <h2 className="text-base font-semibold text-white">Resultados</h2>
-          <span className="bg-surface text-body rounded-sm px-2 py-0.5 text-sm font-medium">
+          <span className="bg-stroke text-body rounded-md px-2 py-0.5 text-xs font-medium">
             {visibleBets.length}
           </span>
         </div>
@@ -33,7 +33,7 @@ export const BetsHistory = ({ bets }: BetsHistoryProps): ReactElement => {
       </header>
 
       {visibleBets.length > 0 ? (
-        <ul className="mt-2">
+        <ul className="flex flex-col gap-4">
           {visibleBets.map((bet) => (
             <li key={bet.id}>
               <BetHistoryItem

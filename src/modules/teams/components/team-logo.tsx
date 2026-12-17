@@ -21,8 +21,8 @@ export const TeamLogo = ({
   return (
     <span
       className={cn(
-        "border-stroke bg-canvas flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-full border",
-        showImage ? 'border-transparent' : "border-stroke",
+        "border-stroke  flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-full border",
+        showImage ? 'border-transparent' : "border-stroke bg-canvas",
         className
       )}
     >

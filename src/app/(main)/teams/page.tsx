@@ -77,23 +77,18 @@ export default function TeamsPage(): ReactElement {
         onLeagueChange={setActiveLeague}
       />
 
-      {isLoading && (
-        <p className="text-body px-5 py-10 text-center text-sm">
-          Cargando equipos…
-        </p>
-      )}
-
       {isError && (
         <p className="text-error px-5 py-10 text-center text-sm">
           No se pudieron cargar los equipos.
         </p>
       )}
 
-      {!isLoading && !isError && (
+      {!isError && (
         <TeamList
           teams={visibleTeams}
           favoriteIds={favoriteIds}
           onToggleFavorite={toggleFavorite}
+          isLoading={isLoading}
         />
       )}
     </>

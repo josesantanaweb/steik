@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
+import { TEAM_LIST_SKELETON_COUNT } from "@/constants";
 import type { Team } from "@/modules/teams/types";
 import { TeamList } from "./team-list";
 
@@ -23,7 +24,28 @@ const teams: Team[] = [
 ];
 
 describe("TeamList", () => {
-  it("renders one card per team", () => {
+  it("shows team box skeletons while loading", () => {
+    render(
+      <TeamList
+        teams={[]}
+        favoriteIds={new Set()}
+        onToggleFavorite={vi.fn()}
+        isLoading
+      />,
+    );
+
+    expect(
+      screen.getByRole("list", { name: "Cargando equipos" }),
+    ).toHaveAttribute("aria-busy", "true");
+    expect(screen.getAllByRole("listitem", { hidden: true })).toHaveLength(
+      TEAM_LIST_SKELETON_COUNT,
+    );
+    expect(
+      screen.queryByText("No hay equipos para este filtro."),
+    ).not.toBeInTheDocument();
+  });
+
+  it("renders one box per team", () => {
     render(
       <TeamList
         teams={teams}
