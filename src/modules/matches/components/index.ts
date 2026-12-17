@@ -4,7 +4,7 @@ export * from "./match-card";
 export * from "./match-detail-card";
 export * from "./match-list";
 export * from "./match-markets";
-export * from "./league-logo";
+export * from "./market-card";
 export * from "./match-team-side";
 export * from "./upcoming-match-card";
 export * from "./upcoming-matches";

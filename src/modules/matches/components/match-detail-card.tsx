@@ -2,8 +2,7 @@ import type { ReactElement } from "react";
 import { Calendar, MapPin } from "lucide-react";
 import { MATCH_LEAGUE_LOGOS, type Match } from "@/modules/matches/types";
 import { formatKickoffDate, formatKickoffTime } from "@/modules/matches/utils";
-import { FavoriteButton } from "@/modules/shared/components/ui";
-import { LeagueLogo } from "./league-logo";
+import { FavoriteButton, LeagueInfo } from "@/modules/shared/components/ui";
 import { MatchTeamSide } from "./match-team-side";
 
 interface MatchDetailCardProps {
@@ -23,13 +22,11 @@ export const MatchDetailCard = ({
     <article className="bg-surface border-stroke relative flex flex-col rounded-xl border">
       <div className="flex flex-col items-center gap-3 p-4">
         <div className="flex w-full items-center justify-between">
-          <div className="pointer-events-none flex items-center gap-1">
-            <LeagueLogo
-              src={MATCH_LEAGUE_LOGOS[match.league]}
-              name={match.competition}
-            />
-            <p className="text-body text-base">{match.competition}</p>
-          </div>
+          <LeagueInfo
+            src={MATCH_LEAGUE_LOGOS[match.league]}
+            name={match.competition}
+            className="pointer-events-none"
+          />
           <FavoriteButton
             name={matchLabel}
             isFavorite={isFavorite}

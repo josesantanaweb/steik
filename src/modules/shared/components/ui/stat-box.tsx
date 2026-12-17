@@ -17,14 +17,14 @@ export const StatBox = ({
   return (
     <div
       className={cn(
-        "border-stroke bg-surface flex flex-col items-start gap-1 rounded-xl border p-3",
+        "border-stroke bg-surface flex flex-col items-start rounded-xl border px-3 py-2",
         className,
       )}
     >
-      <p className="text-body text-xs font-semibold uppercase">{label}</p>
+      <p className="text-body text-xs font-semibold uppercase truncate">{label}</p>
       <h4
         className={cn(
-          "text-xl font-semibold",
+          "text-base font-semibold",
           highlight ? "text-primary" : "text-white",
         )}
       >

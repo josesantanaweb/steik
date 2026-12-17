@@ -49,6 +49,18 @@ export interface MatchOdds {
   away: number;
 }
 
+export interface MarketOption {
+  key: string;
+  label: string;
+  odd: number;
+}
+
+export interface Market {
+  key: string;
+  title: string;
+  options: MarketOption[];
+}
+
 export interface Match {
   id: string;
   league: MatchCompetitionLeague;

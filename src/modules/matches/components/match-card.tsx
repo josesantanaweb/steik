@@ -3,10 +3,9 @@
 import type { ReactElement } from "react";
 import Link from "next/link";
 import { ROUTES } from "@/constants";
-import { FavoriteButton } from "@/modules/shared/components/ui";
+import { FavoriteButton, LeagueInfo } from "@/modules/shared/components/ui";
 import { MATCH_LEAGUE_LOGOS, type Match } from "@/modules/matches/types";
 import { formatKickoffDate, formatKickoffTime } from "@/modules/matches/utils";
-import { LeagueLogo } from "./league-logo";
 import { MatchTeamSide } from "./match-team-side";
 
 interface MatchCardProps {
@@ -31,13 +30,12 @@ export const MatchCard = ({
       />
 
       <header className="flex items-center justify-between">
-        <div className="text-body pointer-events-none flex items-center gap-1 text-sm">
-          <LeagueLogo
-            src={MATCH_LEAGUE_LOGOS[match.league]}
-            name={match.competition}
-          />
-          <span>{match.competition}</span>
-        </div>
+        <LeagueInfo
+          src={MATCH_LEAGUE_LOGOS[match.league]}
+          name={match.competition}
+          className="pointer-events-none"
+          nameClassName="text-sm"
+        />
         <FavoriteButton
           name={matchLabel}
           isFavorite={isFavorite}
@@ -46,12 +44,12 @@ export const MatchCard = ({
         />
       </header>
 
-      <div className="pointer-events-none mt-4 flex items-start">
-        <div className="flex min-w-0 flex-1">
+      <div className="pointer-events-none mt-4 grid grid-cols-3 items-start">
+        <div className="flex min-w-0 justify-center">
           <MatchTeamSide team={match.homeTeam} />
         </div>
 
-        <div className="flex w-28 shrink-0 flex-col items-center gap-1 text-center">
+        <div className="flex shrink-0 flex-col items-center gap-1 text-center">
           <time
             dateTime={match.kickoff}
             className="text-base font-semibold text-white"
@@ -63,7 +61,7 @@ export const MatchCard = ({
           </span>
         </div>
 
-        <div className="flex min-w-0 flex-1">
+        <div className="flex min-w-0 justify-center">
           <MatchTeamSide team={match.awayTeam} />
         </div>
       </div>

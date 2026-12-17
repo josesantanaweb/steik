@@ -18,13 +18,13 @@ export const TeamStatistics = ({
 }: TeamStatisticsProps): ReactElement => {
   return (
     <div className={cn("flex flex-col gap-3", className)}>
-      <h4 className="text-lg font-semibold text-white uppercase">{title}</h4>
+      <h4 className="text-base font-semibold text-white uppercase">{title}</h4>
 
-      <div className="bg-surface border-stroke flex flex-col items-center gap-6 rounded-xl border p-4">
+      <div className="bg-surface border-stroke flex flex-col items-center gap-4 rounded-xl border p-4">
         {stats.map((stat) => (
-          <div key={stat.key} className="flex w-full flex-col items-center gap-3">
+          <div key={stat.key} className="flex w-full flex-col items-center gap-2">
             <div className="flex w-full items-center justify-between">
-              <h5 className="text-base font-semibold text-white uppercase">
+              <h5 className="text-sm font-semibold text-white">
                 {stat.label}
               </h5>
               <p className="text-base font-semibold text-white">

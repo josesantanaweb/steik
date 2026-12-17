@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactElement } from "react";
-import { FavoriteButton } from "@/modules/shared/components/ui";
+import { FavoriteButton, LeagueInfo } from "@/modules/shared/components/ui";
 import type { Team } from "@/modules/teams/types";
 import { TeamLogo } from "./team-logo";
 
@@ -19,22 +19,15 @@ export const TeamDetailCard = ({
   leagueLogo,
 }: TeamDetailCardProps): ReactElement => {
   return (
-    <article className="border-stroke bg-surface relative flex h-44 flex-col items-center justify-center rounded-xl border p-4">
+    <article className="border-stroke bg-surface relative flex flex-col items-center justify-center rounded-xl border p-4 pt-8">
       <div className="absolute inset-x-0 top-0 flex items-center justify-between px-3 py-3">
-        <div className="flex items-center gap-2">
-          {leagueLogo && (
-            <div className="size-6">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={leagueLogo}
-                alt={team.league.name}
-                loading="lazy"
-                className="size-full object-contain p-1"
-              />
-            </div>
-          )}
-          <p className="text-body text-base">{team.league.name}</p>
-        </div>
+        <LeagueInfo
+          src={leagueLogo}
+          name={team.league.name}
+          className="gap-2"
+          logoClassName="size-5"
+          nameClassName="text-sm"
+        />
 
         <FavoriteButton
           name={team.name}
@@ -44,8 +37,8 @@ export const TeamDetailCard = ({
       </div>
 
       <div className="flex flex-col items-center gap-1">
-        <TeamLogo src={team.logo} name={team.name} className="size-20" />
-        <h2 className="text-xl font-semibold text-white">{team.name}</h2>
+        <TeamLogo src={team.logo} name={team.name} className="size-18" />
+        <h2 className="text-lg font-semibold text-white">{team.name}</h2>
       </div>
     </article>
   );

@@ -3,10 +3,9 @@
 import type { ReactElement } from "react";
 import Link from "next/link";
 import { ROUTES } from "@/constants";
-import { FavoriteButton } from "@/modules/shared/components/ui";
+import { FavoriteButton, LeagueInfo } from "@/modules/shared/components/ui";
 import { MATCH_LEAGUE_LOGOS, type Match } from "@/modules/matches/types";
 import { formatKickoffDate, formatKickoffTime } from "@/modules/matches/utils";
-import { LeagueLogo } from "./league-logo";
 import { MatchTeamSide } from "./match-team-side";
 
 interface UpcomingMatchCardProps {
@@ -31,13 +30,12 @@ export const UpcomingMatchCard = ({
       />
 
       <div className="flex w-full items-center justify-between">
-        <div className="pointer-events-none flex items-center gap-1">
-          <LeagueLogo
-            src={MATCH_LEAGUE_LOGOS[match.league]}
-            name={match.competition}
-          />
-          <p className="text-body text-base">{match.competition}</p>
-        </div>
+        <LeagueInfo
+          src={MATCH_LEAGUE_LOGOS[match.league]}
+          name={match.competition}
+          className="pointer-events-none"
+          nameClassName="text-sm"
+        />
 
         <FavoriteButton
           name={matchLabel}

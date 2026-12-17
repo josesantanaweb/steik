@@ -36,7 +36,7 @@ export const TeamBox = ({
         />
 
         <div className="pointer-events-none flex flex-col">
-          <h2 className="truncate font-semibold text-white text-sm">
+          <h2 className="truncate font-semibold text-white text-sm max-w-30">
             {team.name}
           </h2>
           <span className="text-body truncate text-xs">{team.league.name}</span>

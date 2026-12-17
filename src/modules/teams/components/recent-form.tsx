@@ -42,7 +42,7 @@ export const FormBadge = ({
       role="img"
       aria-label={label}
       className={cn(
-        "flex h-10 w-10 items-center justify-center rounded-lg border text-lg font-semibold",
+        "flex size-8 items-center justify-center rounded-lg border text-base font-semibold",
         resultClassName,
         className,
       )}
@@ -65,7 +65,7 @@ export const RecentForm = ({
 }: RecentFormProps): ReactElement => {
   return (
     <div className={cn("flex flex-col gap-3", className)}>
-      <h4 className="text-lg font-semibold text-white uppercase">{title}</h4>
+      <h4 className="text-base font-semibold text-white uppercase">{title}</h4>
       <div className="flex items-center gap-2">
         {results.map((result, index) => (
           <FormBadge key={index} result={result} />

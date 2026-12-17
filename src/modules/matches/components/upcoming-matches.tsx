@@ -22,7 +22,7 @@ export const UpcomingMatches = ({
 }: UpcomingMatchesProps): ReactElement => {
   return (
     <div className={cn("flex flex-col gap-3", className)}>
-      <h4 className="text-lg font-semibold text-white uppercase">{title}</h4>
+      <h4 className="text-base font-semibold text-white uppercase">{title}</h4>
 
       {matches.length === 0 ? (
         <p className="text-body text-sm">No hay próximos partidos.</p>

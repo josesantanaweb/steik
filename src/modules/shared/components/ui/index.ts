@@ -1,5 +1,6 @@
 export * from "./bottom-sheet-modal";
 export * from "./logo";
+export * from "./league-info";
 export * from "./avatar";
 export * from "./input";
 export * from "./button";

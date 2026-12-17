@@ -1,22 +1,8 @@
 "use client";
 
 import { useState, type ReactElement } from "react";
-import type { MatchOdds } from "@/modules/matches/types";
-import { formatOdd } from "@/modules/matches/utils";
-import { OddsButton } from "@/modules/shared/components/ui/odds-button";
-import { cn } from "@/modules/shared/utils/cn";
-
-interface MarketOption {
-  key: string;
-  label: string;
-  odd: number;
-}
-
-interface Market {
-  key: string;
-  title: string;
-  options: MarketOption[];
-}
+import type { Market, MatchOdds } from "@/modules/matches/types";
+import { MarketCard } from "./market-card";
 
 const getMarkets = (
   odds: MatchOdds,
@@ -99,42 +85,18 @@ export const MatchMarkets = ({
 
   return (
     <section aria-labelledby="markets-title" className="flex flex-col gap-3">
-      <h2 id="markets-title" className="text-lg font-semibold uppercase">
+      <h2 id="markets-title" className="text-base font-semibold uppercase">
         Mercados
       </h2>
 
       <div className="flex flex-col gap-3">
         {getMarkets(odds, homeTeamName, awayTeamName).map((market) => (
-          <article
+          <MarketCard
             key={market.key}
-            className="border-stroke bg-surface flex flex-col gap-4 rounded-2xl border p-5"
-          >
-            <h3 className="text-sm font-semibold">{market.title}</h3>
-
-            <ul
-              className={cn(
-                "grid gap-3",
-                market.options.length === 2 ? "grid-cols-2" : "grid-cols-3",
-              )}
-            >
-              {market.options.map((option) => {
-                const isSelected = selections[market.key] === option.key;
-                const odd = formatOdd(option.odd);
-
-                return (
-                  <li key={option.key}>
-                    <OddsButton
-                      ariaLabel={`${market.title}, ${option.label}: ${odd}`}
-                      label={option.label}
-                      value={odd}
-                      isSelected={isSelected}
-                      onClick={() => toggleSelection(market.key, option.key)}
-                    />
-                  </li>
-                );
-              })}
-            </ul>
-          </article>
+            market={market}
+            selectedOption={selections[market.key]}
+            onToggleSelection={toggleSelection}
+          />
         ))}
       </div>
     </section>
